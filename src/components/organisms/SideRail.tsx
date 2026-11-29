@@ -6,7 +6,6 @@ import {
 	Home,
 	Layers,
 	Send,
-	Sparkles,
 	Sun,
 	UserCircle,
 	type LucideIcon,
@@ -17,7 +16,6 @@ const railLinks: LinkItem[] = [
 	{ label: 'Home', href: '#home', icon: Home },
 	{ label: 'About', href: '#about', icon: UserCircle },
 	{ label: 'Work', href: '#work', icon: BriefcaseBusiness },
-	{ label: 'Services', href: '#services', icon: Sparkles },
 	{ label: 'Stack', href: '#tech-stack', icon: Layers },
 	{ label: 'Contact', href: '#contact', icon: Send },
 ];
