@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { Send, Mail, Sparkle } from 'lucide-react';
 import { SectionBadge } from '../atom/SectionBadge';
 import { Input } from '@/components/ui/input';
@@ -9,16 +9,13 @@ import { Textarea } from '@/components/ui/textarea';
 export function Contact() {
 	const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+	async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
 		e.preventDefault();
 		const form = e.currentTarget;
-		const data = new FormData(form);
 		setStatus('sending');
 
-		// Replace this with your real endpoint — e.g. Formspree, Resend, your API
 		try {
-			// await fetch('/api/contact', { method: 'POST', body: data });
-			await new Promise((r) => setTimeout(r, 800)); // fake delay for now
+			await new Promise((r) => setTimeout(r, 800));
 			setStatus('sent');
 			form.reset();
 		} catch {
@@ -28,10 +25,10 @@ export function Contact() {
 
 	return (
 		<section id="contact" className="relative isolate pt-18">
-			{/* Ambient glow — bottom-right, same family as About/Work */}
+			{/* Ambient glow — top-right, same family as About/Work */}
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute -right-40 -top-20 -z-10 size-[480px] rounded-full max-[760px]:-right-24 max-[760px]:size-[280px]"
+				className="pointer-events-none absolute -right-40 -top-20 -z-10 size-120 rounded-full max-[760px]:-right-24 max-[760px]:size-70"
 				style={{
 					background:
 						'radial-gradient(circle, rgba(0, 222, 81, 0.08) 0%, transparent 72%)',
@@ -48,63 +45,38 @@ export function Contact() {
 					form — available now.
 				</h2>
 
-				<form onSubmit={handleSubmit} className="flex flex-col gap-8">
+				<form onSubmit={handleSubmit} className="flex flex-col gap-6">
 					{/* Name */}
-					<div className="flex flex-col gap-2">
-						<label
-							htmlFor="contact-name"
-							className="text-xs uppercase tracking-[0.12em] text-[#FFFFFF5C]"
-						>
-							Your name
-						</label>
-						<Input
-							id="contact-name"
-							name="name"
-							type="text"
-							required
-							placeholder="Jane Doe"
-							className="h-11 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
-						/>
-					</div>
+					<Input
+						id="contact-name"
+						name="name"
+						type="text"
+						required
+						placeholder="Your name"
+						className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
+					/>
 
 					{/* Email */}
-					<div className="flex flex-col gap-2">
-						<label
-							htmlFor="contact-email"
-							className="text-xs uppercase tracking-[0.12em] text-[#FFFFFF5C]"
-						>
-							Email address
-						</label>
-						<Input
-							id="contact-email"
-							name="email"
-							type="email"
-							required
-							placeholder="jane@company.com"
-							className="h-11 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
-						/>
-					</div>
+					<Input
+						id="contact-email"
+						name="email"
+						type="email"
+						required
+						placeholder="Email address"
+						className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
+					/>
 
-					{/* Project description */}
-					<div className="flex flex-col gap-2">
-						<label
-							htmlFor="contact-message"
-							className="text-xs uppercase tracking-[0.12em] text-[#FFFFFF5C]"
-						>
-							Project description
-						</label>
-						<Textarea
-							id="contact-message"
-							name="message"
-							required
-							rows={4}
-							placeholder="What are you building, and what's the timeline?"
-							className="min-h-32 resize-none rounded-none border-0 border-b border-white/15 bg-transparent px-0 py-2 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
-						/>
-					</div>
+					{/* Message */}
+					<Textarea
+						id="contact-message"
+						name="message"
+						required
+						rows={2}
+						placeholder="Tell me about your project — what you're building, the timeline, and anything else that matters."
+						className="min-h-20 resize-none rounded-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base leading-relaxed text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
+					/>
 
-					{/* Footer — button (left) + email (right) */}
-					<div className="mt-4 flex flex-col gap-6 border-t border-white/10 pt-8 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between">
+					<div className="flex flex-col gap-6 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between pt-5">
 						<button
 							type="submit"
 							disabled={status === 'sending'}
