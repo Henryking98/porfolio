@@ -168,7 +168,7 @@
 
 /* html holds the background so the fixed video can show through body */
 html {
-	scroll-behavior: smooth;
+	/* scroll-behavior: smooth; */
 	background: var(--hero-bg);
 }
 body {
