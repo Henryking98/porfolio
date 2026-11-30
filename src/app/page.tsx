@@ -7,6 +7,7 @@ import { TechStack } from '@/components/sections/TechStack';
 import { Testimonials } from '@/components/sections/Testimonial';
 import { VideoBackground } from '@/components/molecules/VideoBackground';
 import { Contact } from '@/components/sections/Contact';
+import { FlipShowcase } from '@/components/sections/FlipShowcase';
 
 export default function Home() {
 	return (
@@ -24,6 +25,7 @@ export default function Home() {
 				<div className="mx-auto w-full max-w-177">
 					<Hero />
 					<About />
+                    {/* <FlipShowcase /> */}
 					<WorkHighLights />
 					<TechStack />
 					<Testimonials />

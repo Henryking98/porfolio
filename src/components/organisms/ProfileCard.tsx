@@ -74,6 +74,12 @@ export function ProfileCard() {
 				</ul>
 
 				<div className="absolute bottom-9.5 left-9.5 right-9.5">
+					{/* <h4 className="text-[#FFFFFFB8] pb-4 tracking-[-0.02em] font-medium font-apfel leading-[1.1]">
+						<span className="block text-[32px]">Senior Frontend</span>
+						<span className="block text-[28px] text-[#FFFFFF8F]">
+							&amp; Mobile Engineer
+						</span>
+					</h4> */}
 					<h4 className="text-[#FFFFFFB8] pb-4 tracking-[-0.02em] font-medium font-apfel text-[32px] leading-normal">
 						Senior Frontend Engineer
 					</h4>

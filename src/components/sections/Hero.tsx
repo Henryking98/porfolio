@@ -1,31 +1,31 @@
 'use client';
 
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useTextReveal } from '@/hooks/useTextReveal';
+
+gsap.registerPlugin(ScrollTrigger);
+
 const highlights = [
-	{
-		value: '7+ years',
-		label: 'Building & shipping products',
-	},
-	{
-		value: 'Web & Mobile',
-		label: 'Cross-platform development',
-	},
-	{
-		value: 'API & Data',
-		label: 'Backend integrations',
-	},
-	{
-		value: 'Real-time',
-		label: 'Live & streaming experiences',
-	},
+	{ value: '7+ years', label: 'Building & shipping products' },
+	{ value: 'Web & Mobile', label: 'Cross-platform development' },
+	{ value: 'API & Data', label: 'Backend integrations' },
+	{ value: 'Real-time', label: 'Live & streaming experiences' },
 ];
 
 export function Hero() {
+	const headlineRef = useTextReveal<HTMLHeadingElement>({
+		trigger: 'mount',
+		delay: 0.2,
+	});
+
 	return (
 		<section id="home" className="relative min-h-svh pt-18 max-[760px]:pt-8">
-			<h1 className="mb-8 flex flex-col font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
-				<span>I turn product ideas into</span>
-				<span>dependable web &amp; mobile</span>
-				<span>experiences.</span>
+			<h1
+				ref={headlineRef}
+				className="mb-8 font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]"
+			>
+				I turn product ideas into dependable web &amp; mobile experiences.
 			</h1>
 
 			<p className="mb-16 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
