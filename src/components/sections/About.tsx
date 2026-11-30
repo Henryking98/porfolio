@@ -3,9 +3,18 @@
 import { MapPin, Target, CircleDot, UserCircle } from 'lucide-react';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useTextReveal } from '@/hooks/useTextReveal';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 export function About() {
 	const headingRef = useTextReveal<HTMLHeadingElement>();
+
+	const p1Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0 });
+	const p2Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.05 });
+	const p3Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.1 });
+	const p4Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.15 });
+	const p5Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.2 });
+
+	const dlRef = useScrollReveal<HTMLDListElement>({ direction: 'bottom', delay: 0.25 });
 
 	return (
 		<div id="about" className="relative">
@@ -20,14 +29,14 @@ export function About() {
 				</h4>
 
 				<div className="text-[#FFFFFF8F] space-y-6 leading-relaxed">
-					<p>
+					<p ref={p1Ref}>
 						I approach frontend engineering as more than turning designs into functional
 						screens. I care about what happens behind every interaction — how data moves
 						through an application, how different parts of a system communicate, and how
 						the experience holds up when real users depend on it.
 					</p>
 
-					<p>
+					<p ref={p2Ref}>
 						Building a property rental mobile app that connects tenants, landlords,
 						agents, and lawyers means bringing multiple parts of the rental journey into
 						one product. Property discovery, map integration, rental requests,
@@ -36,7 +45,7 @@ export function About() {
 						together.
 					</p>
 
-					<p>
+					<p ref={p3Ref}>
 						I&apos;m drawn to products where state has to stay coherent under real
 						conditions — building a structured learning platform where lessons unlock
 						only after the previous one is completed, integrating an AI that evaluates
@@ -45,21 +54,21 @@ export function About() {
 						business context so the conversation feels ongoing rather than generic.
 					</p>
 
-					<p>
+					<p ref={p4Ref}>
 						My focus is on building maintainable, reliable, and intuitive products. I
 						pay attention to API integration, state management, asynchronous operations,
 						error handling, performance, and the small interactions that make software
 						feel dependable.
 					</p>
 
-					<p>
+					<p ref={p5Ref}>
 						I enjoy working with teams that value thoughtful engineering, clear
 						communication, maintainable code, and products built to solve meaningful
 						problems.
 					</p>
 				</div>
 
-				<dl className="mt-12 flex flex-col gap-6">
+				<dl ref={dlRef} className="mt-12 flex flex-col gap-6">
 					<div>
 						<dt className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FFFFFF5C] mb-2">
 							<MapPin size={12} aria-hidden="true" />
