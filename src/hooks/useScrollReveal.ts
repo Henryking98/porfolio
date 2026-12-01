@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 type Direction = 'right' | 'left' | 'bottom' | 'top' | 'zoom';
+type Mode = 'scrub' | 'toggle';
 
 interface UseScrollRevealOptions {
 	direction?: Direction;
@@ -13,6 +14,7 @@ interface UseScrollRevealOptions {
 	delay?: number;
 	start?: string;
 	end?: string;
+	mode?: Mode;
 }
 
 export function useScrollReveal<T extends HTMLElement>(options: UseScrollRevealOptions = {}) {
@@ -25,6 +27,7 @@ export function useScrollReveal<T extends HTMLElement>(options: UseScrollRevealO
 		delay = 0,
 		start = 'top 95%',
 		end = 'bottom bottom',
+		mode = 'scrub',
 	} = options;
 
 	useEffect(() => {
@@ -56,24 +59,32 @@ export function useScrollReveal<T extends HTMLElement>(options: UseScrollRevealO
 					break;
 			}
 
+			const scrollTriggerConfig =
+				mode === 'scrub'
+					? {
+							trigger: el,
+							scrub,
+							once: true,
+							start,
+							end,
+						}
+					: {
+							trigger: el,
+							start,
+							toggleActions: 'play none none none',
+						};
+
 			gsap.from(el, {
 				...from,
 				duration: 0.8,
 				ease: 'power3.out',
 				delay,
-				scrollTrigger: {
-					trigger: el,
-					scrub,
-					once: true,
-					toggleActions: 'play none none none',
-					start,
-					end,
-				},
+				scrollTrigger: scrollTriggerConfig,
 			});
 		}, el);
 
 		return () => ctx.revert();
-	}, [direction, distance, scrub, delay, start, end]);
+	}, [direction, distance, scrub, delay, start, end, mode]);
 
 	return ref;
 }

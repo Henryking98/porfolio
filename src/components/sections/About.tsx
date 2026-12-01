@@ -8,6 +8,11 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 export function About() {
 	const headingRef = useTextReveal<HTMLHeadingElement>();
 
+	const badgeRef = useScrollReveal<HTMLDivElement>({
+		mode: 'toggle',
+		start: 'top 96%',
+	});
+
 	const p1Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0 });
 	const p2Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.05 });
 	const p3Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.1 });
@@ -19,7 +24,9 @@ export function About() {
 	return (
 		<div id="about" className="relative">
 			<div className="pt-5">
-				<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
+				<div ref={badgeRef}>
+					<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
+				</div>
 
 				<h4
 					ref={headingRef}
