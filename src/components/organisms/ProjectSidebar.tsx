@@ -562,7 +562,7 @@ export function ProjectSidebar() {
 								/>
 							</div>
 
-							{/* Strong gradient overlay */}
+							{/* gradient overlay */}
 							<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0f0f0f] from-5% via-[#0f0f0f]/85 via-40% to-transparent to-70%" />
 
 							{/* Content */}
