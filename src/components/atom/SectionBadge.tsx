@@ -14,7 +14,7 @@ export function SectionBadge({ label, icon: Icon, className, iconClassName }: Se
 	return (
 		<div
 			className={cn(
-				'inline-flex items-center gap-1 rounded-full bg-linear-to-b from-white/8 to-white/4 py-1.5 pr-3 pl-2 mb-8 text-sm font-medium uppercase tracking-[-0.005em]',
+				'inline-flex items-center gap-1 rounded-full bg-linear-to-b from-white/8 to-white/4 py-1.5 pr-3 pl-2 mb-8 text-xs font-medium uppercase tracking-[-0.005em]',
 				className,
 			)}
 		>

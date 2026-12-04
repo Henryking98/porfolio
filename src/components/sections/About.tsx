@@ -22,8 +22,8 @@ export function About() {
 	const dlRef = useScrollReveal<HTMLDListElement>({ direction: 'bottom', delay: 0.25 });
 
 	return (
-		<div id="about" className="relative">
-			<div className="pt-5">
+		<div id="about" className="relative pt-5">
+			<div>
 				<div ref={badgeRef}>
 					<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
 				</div>
