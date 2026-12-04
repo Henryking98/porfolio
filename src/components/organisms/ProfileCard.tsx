@@ -5,23 +5,46 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { Separator } from '../ui/separator';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { StatusLine } from '../atom/StatusLine';
+import { useWorkStore } from '@/stores/workStore';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 
 const socialLinks = [
-	{
-		name: 'LinkedIn',
-		url: 'https://linkedin.com/in/your-handle',
-		icon: FaLinkedinIn,
-	},
-	{
-		name: 'GitHub',
-		url: 'https://github.com/your-handle',
-		icon: FaGithub,
-	},
+	{ name: 'LinkedIn', url: 'https://linkedin.com/in/your-handle', icon: FaLinkedinIn },
+	{ name: 'GitHub', url: 'https://github.com/your-handle', icon: FaGithub },
 ];
 
 export function ProfileCard() {
+	const activeProject = useWorkStore((s) => s.activeProject);
+	const containerRef = useRef<HTMLElement>(null);
+
+	// Fade out when a project becomes active
+	useEffect(() => {
+		const el = containerRef.current;
+		if (!el) return;
+
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			gsap.set(el, {
+				opacity: activeProject ? 0 : 1,
+				visibility: activeProject ? 'hidden' : 'visible',
+			});
+			return;
+		}
+
+		gsap.killTweensOf(el);
+
+		if (activeProject) {
+			gsap.to(el, { opacity: 0, visibility: 'hidden', duration: 0.4, ease: 'power2.inOut' });
+		} else {
+			gsap.to(el, { opacity: 1, visibility: 'visible', duration: 0.5, ease: 'power2.out' });
+		}
+	}, [activeProject]);
+
 	return (
-		<aside className="relative flex h-full flex-col rounded-[24px] bg-linear-to-b from-white/8 to-white/4 p-1.5 shadow-[0_0.5px_0.5px_0_rgba(0,0,0,0.0588),0_1px_1px_-0.5px_rgba(0,0,0,0.0588),0_3px_3px_-1.5px_rgba(0,0,0,0.0588),0_5px_5px_-2.5px_rgba(0,0,0,0.1216),inset_0_0.5px_0.5px_0_rgba(255,255,255,0.0784),inset_0_1px_3px_0_rgba(255,255,255,0.0314),inset_0_-4px_12px_0_rgba(255,255,255,0.0392)] backdrop-blur-md">
+		<aside
+			ref={containerRef}
+			className="relative flex h-full flex-col rounded-[24px] bg-linear-to-b from-white/8 to-white/4 p-1.5 shadow-[0_0.5px_0.5px_0_rgba(0,0,0,0.0588),0_1px_1px_-0.5px_rgba(0,0,0,0.0588),0_3px_3px_-1.5px_rgba(0,0,0,0.0588),0_5px_5px_-2.5px_rgba(0,0,0,0.1216),inset_0_0.5px_0.5px_0_rgba(255,255,255,0.0784),inset_0_1px_3px_0_rgba(255,255,255,0.0314),inset_0_-4px_12px_0_rgba(255,255,255,0.0392)] backdrop-blur-md"
+		>
 			<div className="relative z-0 w-full flex-1 min-h-0 overflow-hidden rounded-[18px] bg-[#0f0f0f]">
 				<div className="relative h-full w-full overflow-hidden rounded-[18px]">
 					<Image
@@ -38,7 +61,6 @@ export function ProfileCard() {
 					<div>
 						<StatusLine height={260} width={32} className="grayscale" />
 					</div>
-
 					<p className="pointer-events-none absolute inset-0 z-3 inline-flex flex-col items-center justify-center gap-2 text-[rgba(255,255,255,0.72)]">
 						<span
 							className="text-sm font-medium tracking-normal"
@@ -74,12 +96,6 @@ export function ProfileCard() {
 				</ul>
 
 				<div className="absolute bottom-9.5 left-9.5 right-9.5">
-					{/* <h4 className="text-[#FFFFFFB8] pb-4 tracking-[-0.02em] font-medium font-apfel leading-[1.1]">
-						<span className="block text-[32px]">Senior Frontend</span>
-						<span className="block text-[28px] text-[#FFFFFF8F]">
-							&amp; Mobile Engineer
-						</span>
-					</h4> */}
 					<h4 className="text-[#FFFFFFB8] pb-4 tracking-[-0.02em] font-medium font-apfel text-[32px] leading-normal">
 						Senior Frontend Engineer
 					</h4>
@@ -89,12 +105,12 @@ export function ProfileCard() {
 					</p>
 					<Separator className="bg-[#FFFFFF14] my-8 h-px" />
 
-					<div className="flex items-center gap-2 border-[rgba(255,255,255,.11)]">
+					<div className="flex items-center gap-2">
 						<a className="flex h-10 aspect-[1] items-center justify-center rounded-full bg-[#00de51]">
-							<ArrowUpRight size={18} className="text-[#0F0F0F]" />
+							 <ArrowUpRight size={18} className="text-[#0F0F0F]" />
 						</a>
 						<span className="flex h-10 items-center justify-center rounded-[28px] px-5 text-sm bg-[#00de51] text-[#0F0F0F] font-medium">
-							Let&apos;s talk
+							 Let&apos;s talk
 						</span>
 						<a
 							className="ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"

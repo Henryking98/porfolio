@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface UseStaggerRevealOptions {
 	distance?: number;
@@ -26,15 +25,12 @@ export function useStaggerReveal<T extends HTMLElement>(options: UseStaggerRevea
 	} = options;
 
 	useEffect(() => {
-		gsap.registerPlugin(ScrollTrigger);
-
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		const el = ref.current;
 		if (!el) return;
 
 		const ctx = gsap.context(() => {
-			// Animate the direct children of the wrapper
 			const children = el.children;
 			if (!children || children.length === 0) return;
 

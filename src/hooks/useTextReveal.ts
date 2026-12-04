@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitType from 'split-type';
 
 type Trigger = 'mount' | 'scroll';
@@ -33,9 +32,6 @@ export function useTextReveal<T extends HTMLElement>(options: UseTextRevealOptio
 	} = options;
 
 	useEffect(() => {
-		// Register on the client only
-		gsap.registerPlugin(ScrollTrigger);
-
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		const el = ref.current;

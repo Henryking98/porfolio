@@ -2,10 +2,13 @@
 
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
 	useEffect(() => {
-		// Respect OS-level motion preferences
 		const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (prefersReduced) return;
 
@@ -17,7 +20,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			touchMultiplier: 1.5,
 		});
 
-		// Handle anchor links (#work, #about) — Lenis needs to intercept these
+		// Keep ScrollTrigger in sync with Lenis
+		lenis.on('scroll', ScrollTrigger.update);
+
+		// Drive Lenis from GSAP's ticker (single RAF loop for both)
+		const tick = (time: number) => lenis.raf(time * 1000);
+		gsap.ticker.add(tick);
+		gsap.ticker.lagSmoothing(0);
+
+		// Anchor links
 		function handleAnchorClick(e: MouseEvent) {
 			const target = e.target as HTMLElement;
 			const anchor = target.closest('a[href^="#"]');
@@ -32,17 +43,16 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			e.preventDefault();
 			lenis.scrollTo(element as HTMLElement, { offset: -20 });
 		}
-
 		document.addEventListener('click', handleAnchorClick);
 
-		function raf(time: number) {
-			lenis.raf(time);
-			requestAnimationFrame(raf);
-		}
-		requestAnimationFrame(raf);
+		// Re-measure once fonts/images have shifted layout
+		const refreshId = setTimeout(() => ScrollTrigger.refresh(), 200);
 
 		return () => {
+			clearTimeout(refreshId);
 			document.removeEventListener('click', handleAnchorClick);
+			gsap.ticker.remove(tick);
+			lenis.off('scroll', ScrollTrigger.update);
 			lenis.destroy();
 		};
 	}, []);
