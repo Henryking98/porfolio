@@ -86,7 +86,7 @@ export function ProfileCard() {
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={social.name}
-									className="size-10 flex items-center justify-center p-2 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)] shadow-[0px_0.5px_0.5px_0px_rgba(0,0,0,0.0588235294),0px_1px_1px_-0.5px_rgba(0,0,0,0.0588235294),0px_3px_3px_-1.5px_rgba(0,0,0,0.0588235294),0px_5px_5px_-2.5px_rgba(0,0,0,0.1215686275),0px_0.5px_0.5px_0px_rgba(255,255,255,0.0784313725)_inset,0px_1px_3px_0px_rgba(255,255,255,0.031372549)_inset,0px_-4px_12px_0px_rgba(255,255,255,0.0392156863)_inset] backdrop-blur-md"
+									className="cursor__hoverable size-10 flex items-center justify-center p-2 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)] shadow-[0px_0.5px_0.5px_0px_rgba(0,0,0,0.0588235294),0px_1px_1px_-0.5px_rgba(0,0,0,0.0588235294),0px_3px_3px_-1.5px_rgba(0,0,0,0.0588235294),0px_5px_5px_-2.5px_rgba(0,0,0,0.1215686275),0px_0.5px_0.5px_0px_rgba(255,255,255,0.0784313725)_inset,0px_1px_3px_0px_rgba(255,255,255,0.031372549)_inset,0px_-4px_12px_0px_rgba(255,255,255,0.0392156863)_inset] backdrop-blur-md"
 								>
 									<Icon className="h-5 w-5" />
 								</a>
@@ -113,7 +113,7 @@ export function ProfileCard() {
 							 Let&apos;s talk
 						</span>
 						<a
-							className="ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"
+							className="cursor__hoverable magnetic ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"
 							href="/resume.pdf"
 							target="_blank"
 							rel="noopener noreferrer"

@@ -5,6 +5,7 @@ import '@fontsource/apfel-grotezk/700.css';
 import './globals.css';
 import CustomScrollbar from '@/components/molecules/CustomScrollbar';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
+import { Cursor } from '@/components/molecules/Cursor';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
 			<body className="min-h-full flex flex-col">
+				<Cursor />
 				<CustomScrollbar />
 				<SmoothScrollProvider>{children}</SmoothScrollProvider>
 			</body>
