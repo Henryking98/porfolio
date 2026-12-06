@@ -5,8 +5,7 @@ import '@fontsource/apfel-grotezk/700.css';
 import './globals.css';
 import CustomScrollbar from '@/components/molecules/CustomScrollbar';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
-import { Cursor } from '@/components/molecules/Cursor';
-import { SmokeCursor } from '@/components/molecules/SmokeCursor';
+import { Cursor, SmokeCursor } from '@/components/cursor';
 
 const inter = Inter({
 	variable: '--font-inter',

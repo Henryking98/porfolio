@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useMagneticEffects } from '@/hooks/useMagneticEffects';
-import { CURSOR_MOVE_EVENT, type CursorPosition } from './cursorEvents';
+import { CURSOR_MOVE_EVENT, type CursorPosition } from './cursor-events';
 
 export function Cursor() {
 	const cursorRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export function Cursor() {
 	return (
 		<div
 			ref={cursorRef}
-			className="cursor pointer-events-none fixed left-0 top-0 z-[9999] size-6 rounded-full mix-blend-difference will-change-transform"
+			className="cursor pointer-events-none fixed left-0 top-0 z-9999 size-6 rounded-full mix-blend-difference will-change-transform"
 			style={{ backgroundColor: 'rgba(245, 245, 240, 0.4)' }}
 			aria-hidden="true"
 		/>

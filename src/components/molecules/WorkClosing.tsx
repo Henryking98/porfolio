@@ -13,7 +13,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 	const descriptionRef = useRef<HTMLParagraphElement>(null);
 	const ctaRef = useRef<HTMLAnchorElement>(null);
 
-	// Bridge the forwarded ref to our internal ref
+	// Bridge the forwarded ref to internal ref
 	const setRefs = (node: HTMLElement | null) => {
 		innerRef.current = node;
 		if (typeof ref === 'function') ref(node);

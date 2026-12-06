@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { CURSOR_MOVE_EVENT, type CursorPosition } from './cursorEvents';
+import { CURSOR_MOVE_EVENT, type CursorPosition } from './cursor-events';
 
 export function SmokeCursor() {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -22,8 +22,6 @@ export function SmokeCursor() {
 			try {
 				const mod = await import('webgl-fluid-custom');
 				if (destroyed) return;
-
-				// Factory call — Gt is a function, not a class. No `new`.
 				mod.default(canvas, {
 					IMMEDIATE: false,
 					TRIGGER: 'hover',
@@ -62,7 +60,6 @@ export function SmokeCursor() {
 
 					canvas.dispatchEvent(
 						new MouseEvent('mousemove', {
-							bubbles: true,
 							clientX: x,
 							clientY: y,
 						}),
