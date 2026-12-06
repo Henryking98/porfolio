@@ -6,6 +6,7 @@ import './globals.css';
 import CustomScrollbar from '@/components/molecules/CustomScrollbar';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { Cursor } from '@/components/molecules/Cursor';
+import { SmokeCursor } from '@/components/molecules/SmokeCursor';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
-			<body className="min-h-full flex flex-col">
+			<body className="isolate min-h-full flex flex-col">
+				<SmokeCursor />
 				<Cursor />
 				<CustomScrollbar />
 				<SmoothScrollProvider>{children}</SmoothScrollProvider>

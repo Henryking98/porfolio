@@ -270,6 +270,10 @@ button {
 		radial-gradient(ellipse at 58% 35%, rgba(60, 60, 60, 0.09), transparent 34%), transparent;
 }
 
+.magnetic {
+  will-change: transform;
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;

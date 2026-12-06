@@ -12,7 +12,7 @@ import { Testimonials } from '@/components/sections/Testimonial';
 export default function Home() {
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip pb-18">
-			<VideoBackground />
+			{/* <VideoBackground /> */}
 			<div className="fixed left-0 top-0 z-40 h-svh w-[min(40vw,520px)] p-5 py-7.5 max-[1200px]:w-[42vw] max-[760px]:static max-[760px]:h-150 max-[760px]:w-full max-[760px]:p-0 max-[760px]:mb-6">
 				<ProfileCard />
 			</div>
