@@ -58,7 +58,9 @@ export function Cursor() {
 				width: 70,
 				height: 70,
 				backgroundColor: 'rgba(245, 245, 240, 0.2)',
-				boxShadow: '0 0 32px 8px rgba(245, 245, 240, 0.15)',
+				boxShadow: '0 0 48px 12px rgba(245, 245, 240, 0.3)', // ← stronger, matches smoke vibe
+
+				// boxShadow: '0 0 32px 8px rgba(245, 245, 240, 0.15)',
 				duration: 0.4,
 				ease: 'power2.out',
 			});
