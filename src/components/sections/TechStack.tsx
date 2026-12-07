@@ -86,7 +86,6 @@ export function TechStack() {
 				const chips = card.querySelectorAll('[data-chip]');
 				const summary = card.querySelector('[data-summary]');
 
-				// Per-card timeline: card → chips → summary, all tied to this card's scroll trigger
 				const tl = gsap.timeline({
 					scrollTrigger: {
 						trigger: card,

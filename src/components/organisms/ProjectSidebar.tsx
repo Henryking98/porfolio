@@ -602,7 +602,7 @@ export function ProjectSidebar() {
 										<a
 											href={project.href}
 											aria-label={`View ${project.title}`}
-											className="group flex h-10 aspect-[1] items-center justify-center rounded-full bg-[#00de51] transition-transform duration-200 hover:scale-105"
+											className="cursor__hoverable group flex h-10 aspect-[1] items-center justify-center rounded-full bg-[#00de51] transition-transform duration-200 hover:scale-105"
 										>
 											<ArrowUpRight
 												size={18}
@@ -611,13 +611,13 @@ export function ProjectSidebar() {
 										</a>
 										<a
 											href={project.href}
-											className="flex h-10 items-center justify-center rounded-[28px] px-5 text-sm bg-[#00de51] text-[#0F0F0F]! font-medium transition-all duration-200 hover:bg-[#00de51]/90"
+											className="magnetic cursor__hoverable flex h-10 items-center justify-center rounded-[28px] px-5 text-sm bg-[#00de51] text-[#0F0F0F]! font-medium transition-all duration-200 hover:bg-[#00de51]/90"
 										>
 											Read Case Study
 										</a>
 										<a
 											href="#contact"
-											className="ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf] transition-colors duration-200 hover:text-[#00de51]"
+											className="cursor__hoverable ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf] transition-colors duration-200 hover:text-[#00de51]"
 										>
 											Let&apos;s talk
 										</a>
