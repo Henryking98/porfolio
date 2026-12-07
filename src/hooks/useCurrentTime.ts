@@ -17,7 +17,6 @@ export function useCurrentTime() {
 			timeoutId = window.setTimeout(tick, msUntilNextMinute);
 		};
 
-		// Run immediately (next tick of the event loop, so not synchronous)
 		timeoutId = window.setTimeout(tick, 0);
 
 		return () => {

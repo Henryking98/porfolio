@@ -20,10 +20,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			touchMultiplier: 1.5,
 		});
 
-		// Keep ScrollTrigger in sync with Lenis
 		lenis.on('scroll', ScrollTrigger.update);
 
-		// Drive Lenis from GSAP's ticker (single RAF loop for both)
 		const tick = (time: number) => lenis.raf(time * 1000);
 		gsap.ticker.add(tick);
 		gsap.ticker.lagSmoothing(0);
@@ -41,11 +39,23 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			if (!element) return;
 
 			e.preventDefault();
-			lenis.scrollTo(element as HTMLElement, { offset: -20 });
+
+			// Compute distance and scale duration
+			const targetY = (element as HTMLElement).getBoundingClientRect().top + window.scrollY;
+			const currentY = window.scrollY;
+			const distance = Math.abs(targetY - currentY);
+
+			// 0.8s for short jumps, up to 2.5s for long jumps
+			const duration = Math.min(2.5, Math.max(0.8, distance / 2000));
+
+			lenis.scrollTo(element as HTMLElement, {
+				offset: -20,
+				duration,
+				easing: (t) => 1 - Math.pow(1 - t, 3), 
+			});
 		}
 		document.addEventListener('click', handleAnchorClick);
 
-		// Re-measure once fonts/images have shifted layout
 		const refreshId = setTimeout(() => ScrollTrigger.refresh(), 200);
 
 		return () => {
