@@ -1,3 +1,5 @@
+'use client';
+
 import { About } from '@/components/sections/About';
 import { Hero } from '@/components/sections/Hero';
 import { ProfileCard } from '@/components/organisms/ProfileCard';
@@ -8,8 +10,13 @@ import { TechStack } from '@/components/sections/TechStack';
 import { Contact } from '@/components/sections/Contact';
 import { VideoBackground } from '@/components/molecules/VideoBackground';
 import { Testimonials } from '@/components/sections/Testimonial';
+import { useCurrentTime } from '@/hooks/useCurrentTime';
+import { formatClock } from '@/lib/format-date';
 
 export default function Home() {
+	const now = useCurrentTime();
+	const clock = now ? formatClock(now) : null;
+
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip pb-18">
 			<VideoBackground />
@@ -19,9 +26,18 @@ export default function Home() {
 
 			<ProjectSidebar />
 
-			<div className="fixed top-13 right-8 z-10 text-end text-sm font-medium text-[#FFFFFF8F] max-[760px]:hidden">
-				<p>Sun, Nov 15</p>
-				<p>23:47</p>
+			<div className="absolute top-13 right-8 z-10 text-end text-sm font-medium text-[#FFFFFF8F] max-[760px]:hidden">
+				{clock ? (
+					<>
+						<p>{clock.date}</p>
+						<p>{clock.time}</p>
+					</>
+				) : (
+					<>
+						<p>&nbsp;</p>
+						<p>&nbsp;</p>
+					</>
+				)}
 			</div>
 
 			<SideRail />

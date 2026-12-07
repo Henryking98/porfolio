@@ -141,7 +141,7 @@ export function Testimonials() {
 							type="button"
 							onClick={showPrevious}
 							aria-label="Show previous testimonial"
-							className="grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-colors hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51] cursor-pointer"
+							className="cursor__hoverable grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-colors hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51]"
 						>
 							<ChevronLeft aria-hidden="true" size={18} />
 						</button>
@@ -149,7 +149,7 @@ export function Testimonials() {
 							type="button"
 							onClick={showNext}
 							aria-label="Show next testimonial"
-							className="grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-colors hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51] cursor-pointer"
+							className="cursor__hoverable grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-colors hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51]"
 						>
 							<ChevronRight aria-hidden="true" size={18} />
 						</button>
