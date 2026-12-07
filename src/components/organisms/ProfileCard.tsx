@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { Separator } from '../ui/separator';
 import { ArrowUpRight, FileText } from 'lucide-react';
@@ -73,7 +74,9 @@ export function ProfileCard() {
 				</div>
 
 				<div className="absolute top-9.5 left-9.5">
-					<Image src="/assets/images/logo2.png" alt="" width={40} height={40} />
+					<Link href="/" className="cursor__hoverable">
+						<Image src="/assets/images/logo2.png" alt="" width={40} height={40} />
+					</Link>
 				</div>
 
 				<ul className="absolute top-9.5 right-9.5 grid items-center gap-2">
@@ -86,7 +89,7 @@ export function ProfileCard() {
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={social.name}
-									className="magnetic cursor__hoverable size-10 flex items-center justify-center p-2 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)] shadow-[0px_0.5px_0.5px_0px_rgba(0,0,0,0.0588235294),0px_1px_1px_-0.5px_rgba(0,0,0,0.0588235294),0px_3px_3px_-1.5px_rgba(0,0,0,0.0588235294),0px_5px_5px_-2.5px_rgba(0,0,0,0.1215686275),0px_0.5px_0.5px_0px_rgba(255,255,255,0.0784313725)_inset,0px_1px_3px_0px_rgba(255,255,255,0.031372549)_inset,0px_-4px_12px_0px_rgba(255,255,255,0.0392156863)_inset] backdrop-blur-md"
+									className="cursor__hoverable size-10 flex items-center justify-center p-2 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.04)_100%)] shadow-[0px_0.5px_0.5px_0px_rgba(0,0,0,0.0588235294),0px_1px_1px_-0.5px_rgba(0,0,0,0.0588235294),0px_3px_3px_-1.5px_rgba(0,0,0,0.0588235294),0px_5px_5px_-2.5px_rgba(0,0,0,0.1215686275),0px_0.5px_0.5px_0px_rgba(255,255,255,0.0784313725)_inset,0px_1px_3px_0px_rgba(255,255,255,0.031372549)_inset,0px_-4px_12px_0px_rgba(255,255,255,0.0392156863)_inset] backdrop-blur-md"
 								>
 									<Icon className="h-5 w-5" />
 								</a>
@@ -105,15 +108,37 @@ export function ProfileCard() {
 					</p>
 					<Separator className="bg-[#FFFFFF14] my-8 h-px" />
 
-					<div className="flex items-center gap-2">
+					{/* <div className="flex items-center gap-2">
 						<a className="flex h-10 aspect-[1] items-center justify-center rounded-full bg-[#00de51]">
-							 <ArrowUpRight size={18} className="text-[#0F0F0F]" />
+							<ArrowUpRight size={18} className="text-[#0F0F0F]" />
 						</a>
 						<span className="flex h-10 items-center justify-center rounded-[28px] px-5 text-sm bg-[#00de51] text-[#0F0F0F] font-medium">
-							 Let&apos;s talk
+							Let&apos;s talk
 						</span>
 						<a
-							className="cursor__hoverable magnetic ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"
+							className="ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"
+							href="/resume.pdf"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<FileText size={17} />
+							View Resume
+						</a>
+					</div> */}
+
+					<div className="flex items-center gap-2">
+						<a
+							href="#contact"
+							className="cursor__hoverable group inline-flex items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-6 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
+						>
+							Let&apos;s talk
+							<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
+								<ArrowUpRight size={18} />
+							</span>
+						</a>
+
+						<a
+							className="cursor__hoverable ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf]"
 							href="/resume.pdf"
 							target="_blank"
 							rel="noopener noreferrer"

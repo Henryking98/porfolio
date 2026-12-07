@@ -8,7 +8,6 @@ import { CURSOR_MOVE_EVENT, type CursorPosition } from './cursor-events';
 export function Cursor() {
 	const cursorRef = useRef<HTMLDivElement>(null);
 
-	// Attached magnetic behavior
 	useMagneticEffects(cursorRef);
 
 	useEffect(() => {
@@ -17,12 +16,12 @@ export function Cursor() {
 		const cursor = cursorRef.current;
 		if (!cursor) return;
 
-		gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+		// Center + scale from center for click feedback
+		gsap.set(cursor, { xPercent: -50, yPercent: -50, transformOrigin: 'center center' });
 
 		let positionFrame = 0;
 		const publishPosition = () => {
 			if (positionFrame) return;
-
 			positionFrame = window.requestAnimationFrame(() => {
 				positionFrame = 0;
 				const rect = cursor.getBoundingClientRect();
@@ -50,6 +49,7 @@ export function Cursor() {
 			yTo(e.clientY);
 		};
 
+		// Hover effects
 		const over = (e: MouseEvent) => {
 			const target = (e.target as HTMLElement).closest('.cursor__hoverable');
 			if (!target) return;
@@ -58,9 +58,7 @@ export function Cursor() {
 				width: 70,
 				height: 70,
 				backgroundColor: 'rgba(245, 245, 240, 0.2)',
-				boxShadow: '0 0 48px 12px rgba(245, 245, 240, 0.3)', // ← stronger, matches smoke vibe
-
-				// boxShadow: '0 0 32px 8px rgba(245, 245, 240, 0.15)',
+				boxShadow: '0 0 32px 8px rgba(245, 245, 240, 0.15)',
 				duration: 0.4,
 				ease: 'power2.out',
 			});
@@ -70,7 +68,6 @@ export function Cursor() {
 			const target = (e.target as HTMLElement).closest('.cursor__hoverable');
 			if (!target) return;
 
-			// Don't shrink if we're just moving between children of the same hoverable
 			const related = e.relatedTarget as HTMLElement | null;
 			if (related && target.contains(related)) return;
 
@@ -84,15 +81,63 @@ export function Cursor() {
 			});
 		};
 
+		// Click feedback
+		const handleDown = () => {
+			gsap.to(cursor, { scale: 0.85, duration: 0.15, ease: 'power2.out' });
+		};
+		const handleUp = () => {
+			gsap.to(cursor, { scale: 1, duration: 0.25, ease: 'power2.out' });
+		};
+
+		// Hide when mouse leaves window
+		const handleLeave = () => {
+			gsap.to(cursor, { opacity: 0, duration: 0.2 });
+		};
+		const handleEnter = () => {
+			gsap.to(cursor, { opacity: 1, duration: 0.2 });
+		};
+
+		// Hide on form inputs — native I-beam takes over
+		const handleInputHover = (e: MouseEvent) => {
+			const target = (e.target as HTMLElement).closest(
+				'input, textarea, select, [contenteditable="true"]',
+			);
+			if (!target) return;
+			gsap.to(cursor, { opacity: 0, duration: 0.2 });
+			document.body.style.cursor = 'text';
+		};
+
+		const handleInputOut = (e: MouseEvent) => {
+			const target = (e.target as HTMLElement).closest(
+				'input, textarea, select, [contenteditable="true"]',
+			);
+			if (!target) return;
+			gsap.to(cursor, { opacity: 1, duration: 0.2 });
+			document.body.style.cursor = '';
+		};
+
 		window.addEventListener('mousemove', move);
 		document.addEventListener('mouseover', over);
 		document.addEventListener('mouseout', out);
+		window.addEventListener('mousedown', handleDown);
+		window.addEventListener('mouseup', handleUp);
+		document.addEventListener('mouseleave', handleLeave);
+		document.addEventListener('mouseenter', handleEnter);
+		document.addEventListener('mouseover', handleInputHover);
+		document.addEventListener('mouseout', handleInputOut);
 
 		return () => {
 			window.removeEventListener('mousemove', move);
 			document.removeEventListener('mouseover', over);
 			document.removeEventListener('mouseout', out);
+			window.removeEventListener('mousedown', handleDown);
+			window.removeEventListener('mouseup', handleUp);
+			document.removeEventListener('mouseleave', handleLeave);
+			document.removeEventListener('mouseenter', handleEnter);
+			document.removeEventListener('mouseover', handleInputHover);
+			document.removeEventListener('mouseout', handleInputOut);
 			window.cancelAnimationFrame(positionFrame);
+			document.body.style.cursor = '';
 			gsap.killTweensOf(cursor);
 		};
 	}, []);
