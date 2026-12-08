@@ -12,6 +12,10 @@ declare global {
 		href: string;
 		icon: ComponentType<{ size?: number }>;
 	};
+
+	interface Window {
+		_mouseTilt?: { mx: number; my: number };
+	}
 }
 
 export {};
