@@ -5,8 +5,6 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
 	useEffect(() => {
 		const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

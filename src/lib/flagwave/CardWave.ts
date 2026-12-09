@@ -1,0 +1,260 @@
+import * as THREE from 'three';
+import { VERTEX_SHADER, FRAGMENT_SHADER } from './shaders';
+
+export type Stage = {
+	renderer: THREE.WebGLRenderer;
+	scene: THREE.Scene;
+	camera: THREE.PerspectiveCamera;
+	canvas: HTMLCanvasElement;
+};
+
+function easeInOutCubic(x: number) {
+	return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+export class CardWave {
+	private cardEl: HTMLElement;
+	private stage: Stage;
+	private thumb: HTMLElement | null;
+	private img: HTMLImageElement | null;
+
+	mesh: THREE.Mesh | null = null;
+	restX: Float32Array | null = null;
+	restY: Float32Array | null = null;
+	lastW = 0;
+	lastH = 0;
+	texReady = false;
+
+	// state machine
+	running = false; // intro playing
+	hover = false; // hovering
+	pointerInside = false; // raw pointer state
+	hoverQueued = false; // hover requested while intro was running
+	settling = false; // transitioning out of hover
+	settleFrom = 0;
+	settleT = 0;
+	settleStart = 0;
+	startTime = 0;
+	curWAmt = 0;
+	curWaveT = 0;
+
+	private _onEnter: () => void;
+	private _onLeave: () => void;
+
+	constructor(cardEl: HTMLElement, stage: Stage) {
+		this.cardEl = cardEl;
+		this.stage = stage;
+		this.thumb = cardEl.querySelector<HTMLElement>('.card-thumb');
+		this.img = this.thumb?.querySelector<HTMLImageElement>('img') ?? null;
+
+		this._onEnter = () => this.startHover();
+		this._onLeave = () => this.stopHover();
+
+		this.build();
+		this.bindHover();
+	}
+
+	build() {
+		if (!this.thumb || !this.img) return;
+		const rect = this.thumb.getBoundingClientRect();
+		const w = rect.width;
+		const h = rect.height;
+		if (w < 2 || h < 2) return;
+
+		this.lastW = w;
+		this.lastH = h;
+
+		const geo = new THREE.PlaneGeometry(w, h, 32, 24);
+		const pos = geo.attributes.position as THREE.BufferAttribute;
+		this.restX = new Float32Array(pos.count);
+		this.restY = new Float32Array(pos.count);
+		for (let i = 0; i < pos.count; i++) {
+			this.restX[i] = pos.getX(i);
+			this.restY[i] = pos.getY(i);
+		}
+
+		const loader = new THREE.TextureLoader();
+		const texture = loader.load(this.img.currentSrc || this.img.src, () => {
+			this.texReady = true;
+			this.img!.style.visibility = 'hidden';
+		});
+		texture.minFilter = THREE.LinearFilter;
+		texture.magFilter = THREE.LinearFilter;
+		texture.generateMipmaps = false;
+
+		const material = new THREE.ShaderMaterial({
+			uniforms: {
+				map: { value: texture },
+				alpha: { value: 1 },
+				uSize: { value: new THREE.Vector2(w, h) },
+				uRadius: { value: 8 },
+			},
+			vertexShader: VERTEX_SHADER,
+			fragmentShader: FRAGMENT_SHADER,
+			transparent: true,
+			side: THREE.DoubleSide,
+			depthTest: false,
+			depthWrite: false,
+		});
+
+		this.mesh = new THREE.Mesh(geo, material);
+		this.stage.scene.add(this.mesh);
+		this.updatePosition();
+	}
+
+	bindHover() {
+		this.cardEl.addEventListener('mouseenter', this._onEnter);
+		this.cardEl.addEventListener('mouseleave', this._onLeave);
+	}
+
+	unbindHover() {
+		this.cardEl.removeEventListener('mouseenter', this._onEnter);
+		this.cardEl.removeEventListener('mouseleave', this._onLeave);
+	}
+
+	updatePosition() {
+		if (!this.mesh || !this.thumb) return;
+		const rect = this.thumb.getBoundingClientRect();
+		const worldX = rect.left + rect.width / 2 - window.innerWidth / 2;
+		const worldY = window.innerHeight / 2 - (rect.top + rect.height / 2);
+		this.mesh.position.set(worldX, worldY, 0);
+	}
+
+	applyWave(amt: number, time: number) {
+		if (!this.mesh || !this.restX || !this.restY) return;
+		const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
+		const h = this.lastH;
+		const w = this.lastW;
+
+		for (let i = 0; i < pos.count; i++) {
+			const rx = this.restX[i];
+			const ry = this.restY[i];
+			const normalizedY = 1 - (ry / h + 0.5);
+			const wave =
+				amt * normalizedY * Math.sin(normalizedY * Math.PI * 1.2 - 1.8 * time) * w * 0.04;
+			pos.setXYZ(i, rx, ry, wave);
+		}
+		pos.needsUpdate = true;
+	}
+
+	runIntro() {
+		if (!this.texReady) {
+			// wait until texture loads; try again next frame
+			return;
+		}
+		this.hover = false;
+		this.settling = false;
+		this.running = true;
+		this.startTime = performance.now();
+	}
+
+	startHover() {
+		this.pointerInside = true;
+		if (!this.texReady) return;
+
+		if (this.running && !this.hover) {
+			// intro is still playing — queue hover for when it finishes
+			this.hoverQueued = true;
+			return;
+		}
+
+		this.hoverQueued = false;
+		this.hover = true;
+		this.settling = false;
+		this.running = true;
+		this.startTime = performance.now();
+	}
+
+	stopHover() {
+		this.pointerInside = false;
+		this.hoverQueued = false;
+
+		if (!this.mesh || !this.texReady) return;
+		if (this.running && !this.hover) return; // intro finishing on its own
+
+		this.hover = false;
+		this.running = false;
+		this.settling = true;
+		this.settleFrom = this.curWAmt;
+		this.settleT = this.curWaveT;
+		this.settleStart = performance.now();
+	}
+
+	tick(now: number): boolean {
+		if (!this.mesh || !this.texReady) return false;
+
+		if (this.running) {
+			const elapsed = now - this.startTime;
+
+			if (this.hover) {
+				// hover mode: continuous small wave, 3s loop
+				const p = (elapsed % 3000) / 3000;
+				const amt = 0.18 * Math.sin(Math.PI * p);
+				const phase = p * Math.PI * 2;
+				this.curWAmt = amt;
+				this.curWaveT = phase;
+				this.applyWave(amt, phase);
+				return true;
+			}
+
+			// intro mode
+			const p = Math.min(elapsed / 3000, 1);
+			const amt = easeInOutCubic(Math.sin(Math.PI * p));
+			const phase = p * Math.PI * 2.2;
+			this.curWAmt = amt;
+			this.curWaveT = phase;
+			this.applyWave(amt, phase);
+
+			if (elapsed >= 3000) {
+				this.applyWave(0, 0);
+				this.curWAmt = 0;
+				this.curWaveT = 0;
+
+				// transition: hover if queued, else settle to flat
+				if (this.hoverQueued && this.pointerInside) {
+					this.hoverQueued = false;
+					this.hover = true;
+					this.running = true;
+					this.settling = false;
+					this.startTime = now;
+				} else {
+					this.hoverQueued = false;
+					this.running = false;
+					this.settling = true;
+					this.settleFrom = 0;
+					this.settleT = 0;
+					this.settleStart = now;
+				}
+			}
+			return true;
+		}
+
+		if (this.settling) {
+			const dur = this.hover ? 500 : 300;
+			const p = Math.min((now - this.settleStart) / dur, 1);
+			const amt = this.settleFrom * (1 - easeInOutCubic(p));
+			this.curWAmt = amt;
+			this.applyWave(amt, this.settleT);
+			if (p >= 1) {
+				this.settling = false;
+				this.curWAmt = 0;
+				this.applyWave(0, 0);
+			}
+			return true;
+		}
+
+		return false;
+	}
+
+	dispose() {
+		this.unbindHover();
+		if (!this.mesh) return;
+		this.stage.scene.remove(this.mesh);
+		this.mesh.geometry.dispose();
+		const mat = this.mesh.material as THREE.ShaderMaterial;
+		const tex = mat.uniforms.map.value as THREE.Texture | null;
+		tex?.dispose();
+		mat.dispose();
+		this.mesh = null;
+	}
+}

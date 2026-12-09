@@ -280,8 +280,27 @@ button {
 	border: 0;
 }
 
+/* ─── Project card reveal ─── */
+.project-card {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card.card-revealed {
+  opacity: 1;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 @media (max-width: 760px) {
 	.desktop-break {
 		display: none;
 	}
 }
+
