@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useFloatImages } from '@/hooks/useFloatImages';
+import { useLogoBands } from '@/hooks/useLogoBands';
 import { WorkLogo } from './WorkLogo';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,14 +28,74 @@ export function WorkIntro() {
 	const progressRef = useRef(0);
 
 	useFloatImages(stageRef, progressRef);
+	useLogoBands(progressRef);
 
 	useGSAP(
 		() => {
 			const stage = stageRef.current;
 			if (!stage) return;
 
-            const st = ScrollTrigger.create({
-				trigger: stageRef.current,
+			// ── 8c-1: SVG entrance slide-in (page load) ──
+			const t1 = stage.querySelector<SVGElement>('[data-logo="t1"]');
+			const t2 = stage.querySelector<SVGElement>('[data-logo="t2"]');
+			const t3 = stage.querySelector<SVGElement>('[data-logo="t3"]');
+
+			if (t1 && t2 && t3) {
+				const entrance = [
+					{ el: t3, x: -120, y: 0, rotX: 0, rotY: -60, rotZ: 28, delay: 0 },
+					{ el: t1, x: 120, y: 0, rotX: 0, rotY: 60, rotZ: -32, delay: 200 },
+					{ el: t2, x: 0, y: 80, rotX: -50, rotY: 0, rotZ: -24, delay: 400 },
+				];
+
+				entrance.forEach(({ el, x, y, rotX, rotY, rotZ, delay }) => {
+					gsap.set(el, {
+						x,
+						y,
+						rotationX: rotX,
+						rotationY: rotY,
+						rotation: rotZ,
+						scale: 1.5,
+						autoAlpha: 0,
+						transformOrigin: '50% 50%',
+					});
+
+					gsap.to(el, {
+						x: 0,
+						y: 0,
+						rotationX: 0,
+						rotationY: 0,
+						rotation: 0,
+						scale: 1,
+						autoAlpha: 1,
+						duration: 0.7,
+						delay: delay / 1000,
+						ease: 'power3.out',
+					});
+				});
+			}
+
+			// ── 8c-2: Stroke draw-in ──
+			const drawPaths = stage.querySelectorAll<SVGPathElement>('path[data-draw]');
+			drawPaths.forEach((path, i) => {
+				const len = path.getTotalLength();
+				if (!len || !isFinite(len)) return;
+
+				gsap.set(path, {
+					strokeDasharray: len,
+					strokeDashoffset: len,
+				});
+
+				gsap.to(path, {
+					strokeDashoffset: 0,
+					duration: 0.9,
+					delay: i * 0.2,
+					ease: 'power2.inOut',
+				});
+			});
+
+			// ── Existing pin / progress ScrollTrigger ──
+			const st = ScrollTrigger.create({
+				trigger: stage,
 				start: 'top top',
 				end: '+=100%',
 				pin: true,
@@ -43,18 +104,6 @@ export function WorkIntro() {
 				invalidateOnRefresh: true,
 				onUpdate: (self) => {
 					progressRef.current = self.progress;
-				},
-			});
-
-			gsap.to('.logo-t-path', {
-				opacity: 1,
-				duration: 0.6,
-				stagger: 0.1,
-				scrollTrigger: {
-					trigger: stage,
-					start: 'top top',
-					end: '30% top',
-					scrub: 1,
 				},
 			});
 
@@ -68,8 +117,11 @@ export function WorkIntro() {
 	return (
 		<div
 			ref={stageRef}
+			id="page-header-pin"
 			className="relative flex h-svh w-full flex-col items-center justify-center overflow-hidden px-6 text-center"
 		>
+			<div id="header-dot" />
+
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
 				{projects.map((src, i) => (
 					<div
@@ -108,69 +160,3 @@ export function WorkIntro() {
 		</div>
 	);
 }
-// 'use client';
-
-// import { useRef } from 'react';
-// import Image from 'next/image';
-// import { ArrowDown } from 'lucide-react';
-// import { useFloatImages } from '@/hooks/useFloatImages';
-
-// const projects = [
-// 	'/assets/images/work-1.webp',
-// 	'/assets/images/work-2.webp',
-// 	'/assets/images/work-3.png',
-// 	'/assets/images/work-1.webp',
-// 	'/assets/images/work-2.webp',
-// 	'/assets/images/work-3.png',
-// 	// '/assets/images/work-1.webp',
-// 	// '/assets/images/work-2.webp',
-// 	// '/assets/images/work-3.png',
-// 	// '/assets/images/work-1.webp',
-// 	// '/assets/images/work-2.webp',
-// 	// '/assets/images/work-3.png',
-// ];
-
-// export function WorkIntro() {
-// 	const stageRef = useRef<HTMLDivElement>(null);
-// 	useFloatImages(stageRef);
-
-// 	return (
-// 		<div
-// 			ref={stageRef}
-// 			className="relative flex h-svh w-full flex-col items-center justify-center overflow-hidden px-6 text-center"
-// 		>
-// 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
-// 				{projects.map((src, i) => (
-// 					<div
-// 						key={i}
-// 						className="ft absolute left-0 top-0 h-28.5 w-42.5 overflow-hidden rounded-lg will-change-transform"
-// 						style={{ opacity: 0 }}
-// 					>
-// 						<Image
-// 							src={src}
-// 							alt=""
-// 							width={170}
-// 							height={114}
-// 							className="h-full w-full object-cover"
-// 						/>
-// 					</div>
-// 				))}
-// 			</div>
-
-// 			<div className="relative z-20">
-// 				<h1 className="mb-6 font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
-// 					My Work
-// 				</h1>
-// 				<p className="max-w-xl text-base leading-relaxed text-[#FFFFFF8F]">
-// 					A collection of projects I&apos;ve designed and built end to end.
-// 				</p>
-// 			</div>
-
-// 			<div className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2">
-// 				<div className="grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-linear-to-b from-white/8 to-white/4 backdrop-blur-md">
-// 					<ArrowDown size={18} className="animate-bounce text-[#FFFFFF8F]" />
-// 				</div>
-// 			</div>
-// 		</div>
-// 	);
-// }

@@ -201,7 +201,6 @@ button {
 	}
 }
 
-
 .about-glow {
 	border-radius: 50%;
 	filter: blur(90px);
@@ -265,7 +264,7 @@ button {
 }
 
 .magnetic {
-  will-change: transform;
+	will-change: transform;
 }
 
 .sr-only {
@@ -282,20 +281,37 @@ button {
 
 /* ─── Project card reveal ─── */
 .project-card {
-  opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+	opacity: 0;
+	transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card.card-revealed {
-  opacity: 1;
+	opacity: 1;
 }
 
+#header-dot {
+	clip-path: circle(50%);
+	background: #080808;
+	transform-origin: 50%;
+	z-index: -1;
+	pointer-events: none;
+	will-change: transform, top, left;
+	isolation: isolate;
+	backface-visibility: hidden;
+	border-radius: 160px;
+	width: 320px;
+	height: 320px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	transform: translate(-50%, -50%);
+}
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
-    opacity: 1;
-    transition: none;
-  }
+	.project-card {
+		opacity: 1;
+		transition: none;
+	}
 }
 
 @media (max-width: 760px) {
@@ -303,4 +319,3 @@ button {
 		display: none;
 	}
 }
-

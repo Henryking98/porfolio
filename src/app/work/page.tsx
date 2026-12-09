@@ -3,6 +3,7 @@
 import { CardWaveCanvas } from '@/components/organisms/work/CardWaveCanvas';
 import { ProjectCards } from '@/components/organisms/work/ProjectCards';
 import { WorkIntro } from '@/components/organisms/work/WorkIntro';
+import { LineCanvas } from '@/components/organisms/work/LineCanvas';
 
 export default function WorksPage() {
 	return (
@@ -10,6 +11,7 @@ export default function WorksPage() {
 			<WorkIntro />
 			<ProjectCards />
 			<CardWaveCanvas />
+			<LineCanvas />
 		</main>
 	);
 }
