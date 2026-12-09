@@ -39,14 +39,18 @@ export function LineCanvas() {
 			const W = window.innerWidth;
 			const H = window.innerHeight;
 
-			const originX = W / 2;
-			const originY = layout.pinBottomY;
+			const originX = layout.origin.x;
+			const originY = layout.origin.y;
 
-			const [line1, line2, line3] = buildLinePoints(layout.dots, originX, originY, W);
-
-			const gates = layout.dots.map(
-				(d) => (d.dotY - originY) / (layout.dots[layout.dots.length - 1].dotY - originY),
+			const [line1, line2, line3] = buildLinePoints(
+				layout.dots,
+				originX,
+				originY,
+				W,
+				window.scrollX,
 			);
+			const lines = [line1, line2, line3];
+			const lastDotY = layout.dots[layout.dots.length - 1].dotY;
 
 			const startTime = performance.now();
 
@@ -58,6 +62,41 @@ export function LineCanvas() {
 				lastDraw = now;
 
 				const scrollY = window.scrollY;
+				const scrollX = window.scrollX;
+				const logoRect = layout.origin.el.getBoundingClientRect();
+				const sharedOrigin = {
+					x: logoRect.left + logoRect.width / 2 + scrollX,
+					y: logoRect.bottom + scrollY,
+				};
+				const totalDistance = Math.max(1, lastDotY - sharedOrigin.y);
+				const gates = layout.dots.map((d) => (d.dotY - sharedOrigin.y) / totalDistance);
+
+				for (const line of lines) {
+					let previousY = sharedOrigin.y;
+					for (let i = 0; i < line.length; i++) {
+						const point = line[i];
+						if (i === 0) {
+							point.x = sharedOrigin.x;
+							point.y = sharedOrigin.y;
+						} else if (i % 2 === 1) {
+							point.y = previousY + (line[i + 1].y - previousY) * 0.5;
+						} else {
+							previousY = point.y;
+						}
+						point.t = (point.y - sharedOrigin.y) / totalDistance;
+					}
+
+					for (let i = 0; i < line.length; i++) {
+						const previous = line[i - 1] ?? line[i];
+						const next = line[i + 1] ?? line[i];
+						const dx = next.x - previous.x;
+						const dy = next.y - previous.y;
+						const length = Math.hypot(dx, dy) || 1;
+						line[i].nx = dx / length;
+						line[i].ny = dy / length;
+					}
+				}
+
 				const maxT = Math.max(
 					0,
 					Math.min(
@@ -65,14 +104,6 @@ export function LineCanvas() {
 						(scrollY - layout.scrollStart) / (layout.scrollEnd - layout.scrollStart),
 					),
 				);
-
-				if (Math.random() < 0.05)
-					console.log('DEBUG', {
-						scrollY,
-						maxT: maxT.toFixed(3),
-						scrollStart: layout.scrollStart,
-						scrollEnd: layout.scrollEnd,
-					});
 
 				// Time for the "alive" shimmer — seconds since mount
 				const waveTime = (now - startTime) / 1000;
@@ -83,14 +114,13 @@ export function LineCanvas() {
 				const warped2 = warpLine(line2, W, 2.3, waveTime, gates);
 				const warped3 = warpLine(line3, W, 3.7, waveTime, gates);
 
-				drawLine(ctx, warped1, maxT, scrollY, W, H);
-				drawLine(ctx, warped2, maxT, scrollY, W, H);
-				drawLine(ctx, warped3, maxT, scrollY, W, H);
+				drawLine(ctx, warped1, maxT, scrollX, scrollY, W, H);
+				drawLine(ctx, warped2, maxT, scrollX, scrollY, W, H);
+				drawLine(ctx, warped3, maxT, scrollX, scrollY, W, H);
 
 				// Dots fade in as their t value reaches maxT
-				const lastDotY = layout.dots[layout.dots.length - 1].dotY;
 				const dotPoints = layout.dots.map((d) => {
-					const dotT = (d.dotY - originY) / (lastDotY - originY);
+					const dotT = (d.dotY - sharedOrigin.y) / totalDistance;
 					return {
 						x: d.dotX,
 						y: d.dotY,
@@ -98,7 +128,7 @@ export function LineCanvas() {
 					};
 				});
 
-				drawDots(ctx, dotPoints, scrollY, W, H);
+				drawDots(ctx, dotPoints, scrollX, scrollY, W, H);
 			};
 
 			raf = requestAnimationFrame(draw);

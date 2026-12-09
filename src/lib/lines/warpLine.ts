@@ -23,7 +23,9 @@ export function warpLine(
 	const amplitude = 0.022 * canvasWidth;
 	const phaseOffset = 0.5 * time + 2.1 * seed;
 
-	return points.map((p) => {
+	return points.map((p, index) => {
+		if (index === 0) return { ...p };
+
 		// Suppress warp near gates (so the line goes straight into the dot)
 		let gateScale = 1;
 		for (let i = 0; i < gates.length; i++) {

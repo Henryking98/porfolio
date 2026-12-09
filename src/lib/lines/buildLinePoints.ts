@@ -14,6 +14,7 @@ export function buildLinePoints(
 	originX: number,
 	originY: number,
 	canvasWidth: number,
+	viewportLeft = 0,
 ): [LinePoint[], LinePoint[], LinePoint[]] {
 	// Three offset ratios per dot, staggered (matches reference `n[0..2]`)
 	const spread = 0.15 + Math.random() * 0.13;
@@ -40,9 +41,12 @@ export function buildLinePoints(
 		const midY = prevY + (dot.dotY - prevY) * 0.5;
 
 		// midpoints at three different horizontal positions
-		const mid1X = canvasWidth * n1 + (dot.dotX - canvasWidth * n1) * 0.3;
-		const mid2X = canvasWidth * n2 + (dot.dotX - canvasWidth * n2) * 0.3;
-		const mid3X = canvasWidth * n3 + (dot.dotX - canvasWidth * n3) * 0.3;
+		const mid1BaseX = viewportLeft + canvasWidth * n1;
+		const mid2BaseX = viewportLeft + canvasWidth * n2;
+		const mid3BaseX = viewportLeft + canvasWidth * n3;
+		const mid1X = mid1BaseX + (dot.dotX - mid1BaseX) * 0.3;
+		const mid2X = mid2BaseX + (dot.dotX - mid2BaseX) * 0.3;
+		const mid3X = mid3BaseX + (dot.dotX - mid3BaseX) * 0.3;
 
 		// t: progress along the whole line (0 = origin, 1 = last dot)
 		const midT = (midY - originY) / totalDistance;

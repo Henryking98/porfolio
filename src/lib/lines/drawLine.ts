@@ -3,8 +3,7 @@
  * Port of the reference's eU().
  *
  * Points are {x, y, t}. We only draw points with t <= maxT.
- * viewportY: the scroll offset (so lines are in page coords but
- *            drawn in viewport coords).
+ * viewportX and viewportY are the scroll offsets for page-space points.
  */
 export type DrawPoint = { x: number; y: number; t: number };
 
@@ -12,6 +11,7 @@ export function drawLine(
 	ctx: CanvasRenderingContext2D,
 	points: DrawPoint[],
 	maxT: number,
+	viewportX: number,
 	viewportY: number,
 	canvasWidth: number,
 	canvasHeight: number,
@@ -31,10 +31,10 @@ export function drawLine(
 	for (let i = 0; i < points.length; i++) {
 		const p = points[i];
 		if (p.t > maxT) break;
-		const x = p.x;
+		const x = p.x - viewportX;
 		const y = p.y - viewportY;
 		// Clip to canvas bounds
-		if (x < -10 || x > canvasWidth + 10) {
+		if (x < -10 || x > canvasWidth + 10 || y < -10 || y > canvasHeight + 10) {
 			drawing = false;
 			continue;
 		}

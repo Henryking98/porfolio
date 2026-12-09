@@ -9,7 +9,7 @@
 
 export type CardDot = {
 	el: HTMLElement;
-	dotX: number; // viewport coords — center of .card-thumb
+	dotX: number; // page coordinate
 	dotY: number;
 	lineT: number; // 0 → 1 progress of the line reaching this dot
 	opacity: number; // 0 → 1 fade in when line arrives
@@ -19,7 +19,11 @@ export type CardDot = {
 
 export type LineLayout = {
 	dots: CardDot[];
-	pinBottomY: number; // where the lines originate (page coord)
+	origin: {
+		el: HTMLElement;
+		x: number;
+		y: number;
+	};
 	lastDotY: number; // last card's dot Y (page coord)
 	scrollStart: number; // scrollY when lines begin drawing
 	scrollEnd: number; // scrollY when lines finish
@@ -35,8 +39,11 @@ export function buildDots(): LineLayout | null {
 	const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
 	if (!cards.length) return null;
 
-	// Scroll offset — where we are currently
 	const scrollY = window.scrollY;
+	const scrollX = window.scrollX;
+
+	const logoEl = document.querySelector<HTMLElement>('#logo-circle');
+	if (!logoEl) return null;
 
 	// ── 1. Build dots from each card's thumb ──
 	const dots: CardDot[] = cards.map((card) => {
@@ -44,9 +51,8 @@ export function buildDots(): LineLayout | null {
 		const rect = thumb.getBoundingClientRect();
 		return {
 			el: card,
-			dotX: rect.left + rect.width / 2,
+			dotX: rect.left + rect.width / 2 + scrollX,
 			dotY: rect.top + scrollY,
-			// dotY: rect.top + rect.height / 2 + scrollY, // page coords
 			lineT: 0,
 			opacity: 0,
 			phase: Math.random() * Math.PI * 2,
@@ -54,21 +60,18 @@ export function buildDots(): LineLayout | null {
 		};
 	});
 
-	// ── 2. Compute pin-bottom (where lines originate) ──
-	// The pin bottom is the viewport height (since the pin holds
-	// WorkIntro at top:top for one viewport of scroll). But we want
-	// it in page coords. Pin bottom = after WorkIntro + its spacer.
-	const logoEl = document.querySelector<HTMLElement>('#logo-circle');
-	let pinBottomY = window.innerHeight / 2;
-	if (logoEl) {
-		const logoRect = logoEl.getBoundingClientRect();
-		pinBottomY = logoRect.top + logoRect.height / 2 + scrollY;
-	}
+	// ── 2. Store the logo center in page coordinates ──
+	const logoRect = logoEl.getBoundingClientRect();
+	const origin = {
+		el: logoEl,
+		x: logoRect.left + logoRect.width / 2 + scrollX,
+		y: logoRect.top + logoRect.height / 2 + scrollY,
+	};
 
 	// ── 3. Compute scroll range ──
-	// Lines start drawing when the pin bottom is at viewport bottom,
+	// Lines start drawing when the logo origin reaches the viewport bottom,
 	// and finish when the last card bottom reaches viewport top.
-	const scrollStart = Math.max(0, pinBottomY - window.innerHeight);
+	const scrollStart = Math.max(0, origin.y - window.innerHeight);
 	const lastCard = cards[cards.length - 1];
 	const lastCardRect = lastCard.getBoundingClientRect();
 	const lastCardBottomY = lastCardRect.bottom + scrollY;
@@ -76,7 +79,7 @@ export function buildDots(): LineLayout | null {
 
 	return {
 		dots,
-		pinBottomY,
+		origin,
 		lastDotY: dots[dots.length - 1].dotY,
 		scrollStart,
 		scrollEnd,
