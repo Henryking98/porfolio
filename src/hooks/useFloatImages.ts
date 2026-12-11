@@ -25,6 +25,8 @@ type FloatState = {
 const FIRST_START = 0.12; // progress when tile 0 leaves
 const LAST_START = 0.7; // progress when last tile leaves
 const DURATION = 0.25;
+const SHRINK_SHIFT_UP = 20;
+
 
 export function useFloatImages(
 	containerRef: React.RefObject<HTMLDivElement | null>,
@@ -172,7 +174,9 @@ export function useFloatImages(
 				}
 
 				const targetX = W / 2 - tileW / 2;
-				const targetY = H / 2 - tileH / 2;
+                const targetY = H / 2 - SHRINK_SHIFT_UP - tileH / 2;
+
+				// const targetY = H / 2 - tileH / 2;
 
 				const eased = localProgress * localProgress * (3 - 2 * localProgress);
 				const x = s.startX + (targetX - s.startX) * eased;

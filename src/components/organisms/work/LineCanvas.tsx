@@ -66,7 +66,7 @@ export function LineCanvas() {
 				const logoRect = layout.origin.el.getBoundingClientRect();
 				const sharedOrigin = {
 					x: logoRect.left + logoRect.width / 2 + scrollX,
-					y: logoRect.bottom + scrollY,
+					y: logoRect.top + 180 + scrollY,
 				};
 				const totalDistance = Math.max(1, lastDotY - sharedOrigin.y);
 				const gates = layout.dots.map((d) => (d.dotY - sharedOrigin.y) / totalDistance);

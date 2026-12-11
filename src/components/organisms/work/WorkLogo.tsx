@@ -2,7 +2,7 @@ export function WorkLogo() {
 	return (
 		<div
 			id="logo-circle"
-			className="relative flex h-80 w-80 items-center justify-center pointer-events-none z-20 shrink-0 will-change-transform"
+			className="relative flex h-60 w-60 items-center justify-center pointer-events-none z-20 shrink-0 will-change-transform"
 		>
 			<div className="absolute inset-0 z-1 h-full w-full pointer-events-none translate-x-[5%]">
 				<svg

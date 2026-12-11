@@ -33,6 +33,7 @@ export type LineLayout = {
  * Build the dots from all `.project-card` elements on the page.
  * Returns the layout data the drawing loop will consume.
  */
+
 export function buildDots(): LineLayout | null {
 	if (typeof window === 'undefined') return null;
 
@@ -65,7 +66,7 @@ export function buildDots(): LineLayout | null {
 	const origin = {
 		el: logoEl,
 		x: logoRect.left + logoRect.width / 2 + scrollX,
-		y: logoRect.top + logoRect.height / 2 + scrollY,
+		y: logoRect.top + 180 + scrollY,
 	};
 
 	// ── 3. Compute scroll range ──
