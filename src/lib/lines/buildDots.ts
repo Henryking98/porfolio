@@ -67,21 +67,34 @@ export function buildDots(): LineLayout | null {
 	const pinSpacer = pinStage?.parentElement;
 	const pinStagePageTop =
 		pinStage && pinStageRect
-			? (pinSpacer?.classList.contains('pin-spacer')
-					? pinSpacer.getBoundingClientRect().top + scrollY
-					: pinStageRect.top + scrollY)
+			? pinSpacer?.classList.contains('pin-spacer')
+				? pinSpacer.getBoundingClientRect().top + scrollY
+				: pinStageRect.top + scrollY
 			: null;
-	const origin = {
-		el: logoEl,
-		x: logoRect.left + logoRect.width / 2 + scrollX,
-		y:
-			pinStagePageTop !== null && pinStage && pinStageRect
-				? pinStagePageTop +
-					pinStage.offsetHeight +
-					(logoRect.top - pinStageRect.top) +
-					logoRect.height / 2
-				: logoRect.top + logoRect.height / 2 + scrollY,
-	};
+
+     const origin = {
+			el: logoEl,
+			x: logoRect.left + logoRect.width / 2 + scrollX,
+			y:
+				pinStagePageTop !== null && pinStage && pinStageRect
+					? pinStagePageTop +
+						pinStage.offsetHeight +
+						(logoRect.top - pinStageRect.top) +
+						180
+					: logoRect.top + 180 + scrollY,
+		};       
+
+	// const origin = {
+	// 	el: logoEl,
+	// 	x: logoRect.left + logoRect.width / 2 + scrollX,
+	// 	y:
+	// 		pinStagePageTop !== null && pinStage && pinStageRect
+	// 			? pinStagePageTop +
+	// 				pinStage.offsetHeight +
+	// 				(logoRect.top - pinStageRect.top) +
+	// 				logoRect.height / 2
+	// 			: logoRect.top + logoRect.height / 2 + scrollY,
+	// };
 
 	// ── Start after the pinned intro releases; finish at the final dot. ──
 	const scrollStart =

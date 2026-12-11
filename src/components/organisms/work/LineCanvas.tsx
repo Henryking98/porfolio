@@ -60,11 +60,16 @@ export function LineCanvas() {
 			const scrollX = window.scrollX;
 			const scrollY = window.scrollY;
 			const totalDistance = Math.max(1, currentLayout.scrollEnd - currentLayout.origin.y);
+
 			const scrollSinceRelease = Math.max(0, scrollY - currentLayout.scrollStart);
 			const leadDistance = Math.max(1, H * 0.45);
 			const leadProgress = Math.min(1, scrollSinceRelease / leadDistance);
 			const easedLead = leadDistance * leadProgress * leadProgress * (3 - 2 * leadProgress);
-			const revealY = currentLayout.scrollStart + scrollSinceRelease + easedLead;
+
+			// At pin release (scrollSinceRelease = 0), revealY = origin.y → maxT = 0.
+			// As scroll grows, revealY grows proportionally.
+			const revealY = currentLayout.origin.y + scrollSinceRelease + easedLead;
+
 			const maxT = Math.max(
 				0,
 				Math.min(1, (revealY - currentLayout.origin.y) / totalDistance),
