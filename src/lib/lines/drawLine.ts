@@ -1,8 +1,8 @@
 /**
- * 9b — draw a warped line on the 2D canvas.
- * Port of the reference's eU().
+ * draw a warped line on the 2D canvas.
  *
- * Points are {x, y, t}. We only draw points with t <= maxT.
+ * Points are densely sampled and ordered by progress. Partial paths end at
+ * the exact current progress, even when that falls between two samples.
  * viewportX and viewportY are the scroll offsets for page-space points.
  */
 export type DrawPoint = { x: number; y: number; t: number };
@@ -16,34 +16,41 @@ export function drawLine(
 	canvasWidth: number,
 	canvasHeight: number,
 ): void {
-	if (!points.length || maxT <= 0) return;
+	if (points.length < 2 || maxT <= 0) return;
 
 	ctx.save();
-    ctx.strokeStyle = 'rgba(255, 60, 60, 1)';
-	// ctx.strokeStyle = 'rgba(48,54,64,1)';
+	ctx.beginPath();
+	ctx.rect(0, 0, canvasWidth, canvasHeight);
+	ctx.clip();
+
+	ctx.strokeStyle = 'rgba(255, 60, 60, 1)';
 	ctx.lineWidth = 1;
 	ctx.lineCap = 'round';
 	ctx.lineJoin = 'round';
 	ctx.globalAlpha = 1;
 	ctx.beginPath();
 
-	let drawing = false;
-	for (let i = 0; i < points.length; i++) {
-		const p = points[i];
-		if (p.t > maxT) break;
-		const x = p.x - viewportX;
-		const y = p.y - viewportY;
-		// Clip to canvas bounds
-		if (x < -10 || x > canvasWidth + 10 || y < -10 || y > canvasHeight + 10) {
-			drawing = false;
+	const first = points[0];
+	ctx.moveTo(first.x - viewportX, first.y - viewportY);
+
+	for (let i = 1; i < points.length; i++) {
+		const previous = points[i - 1];
+		const point = points[i];
+		if (point.t <= maxT) {
+			ctx.lineTo(point.x - viewportX, point.y - viewportY);
 			continue;
 		}
-		if (drawing) ctx.lineTo(x, y);
-		else {
-			ctx.moveTo(x, y);
-			drawing = true;
+
+		const progressSpan = point.t - previous.t;
+		if (progressSpan > 0 && maxT > previous.t) {
+			const ratio = (maxT - previous.t) / progressSpan;
+			const x = previous.x + (point.x - previous.x) * ratio;
+			const y = previous.y + (point.y - previous.y) * ratio;
+			ctx.lineTo(x - viewportX, y - viewportY);
 		}
+		break;
 	}
-	if (drawing) ctx.stroke();
+
+	ctx.stroke();
 	ctx.restore();
 }

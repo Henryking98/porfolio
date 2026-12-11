@@ -7,6 +7,8 @@ import { warpLine } from '@/lib/lines/warpLine';
 import { drawLine } from '@/lib/lines/drawLine';
 import { drawDots } from '@/lib/lines/drawDots';
 
+const lineSeeds = [1.0, 2.3, 3.7] as const;
+
 export function LineCanvas() {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -17,9 +19,11 @@ export function LineCanvas() {
 		if (!ctx) return;
 
 		let raf = 0;
-		let lastDraw = 0;
+		let layout: ReturnType<typeof buildDots> = null;
+		let lines: ReturnType<typeof buildLinePoints> | null = null;
+		const startTime = performance.now();
 
-		const resize = () => {
+		const measure = () => {
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
 			const w = window.innerWidth;
 			const h = window.innerHeight;
@@ -28,114 +32,74 @@ export function LineCanvas() {
 			canvas.style.width = `${w}px`;
 			canvas.style.height = `${h}px`;
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+			layout = buildDots();
+			lines = layout
+				? buildLinePoints(
+						layout.dots,
+						layout.origin.x,
+						layout.origin.y,
+						w,
+						window.scrollX,
+						layout.origin.y,
+						layout.scrollEnd,
+					)
+				: null;
 		};
-		resize();
 
-		// Wait for layout (pin, cards) to settle, then draw
-		const init = () => {
-			const layout = buildDots();
-			if (!layout) return;
+		const draw = () => {
+			raf = requestAnimationFrame(draw);
 
+			const currentLayout = layout;
+			const currentLines = lines;
+			if (!currentLayout || !currentLines) return;
+
+			const now = performance.now();
 			const W = window.innerWidth;
 			const H = window.innerHeight;
-
-			const originX = layout.origin.x;
-			const originY = layout.origin.y;
-
-			const [line1, line2, line3] = buildLinePoints(
-				layout.dots,
-				originX,
-				originY,
-				W,
-				window.scrollX,
+			const scrollX = window.scrollX;
+			const scrollY = window.scrollY;
+			const totalDistance = Math.max(1, currentLayout.scrollEnd - currentLayout.origin.y);
+			const scrollSinceRelease = Math.max(0, scrollY - currentLayout.scrollStart);
+			const leadDistance = Math.max(1, H * 0.45);
+			const leadProgress = Math.min(1, scrollSinceRelease / leadDistance);
+			const easedLead = leadDistance * leadProgress * leadProgress * (3 - 2 * leadProgress);
+			const revealY = currentLayout.scrollStart + scrollSinceRelease + easedLead;
+			const maxT = Math.max(
+				0,
+				Math.min(1, (revealY - currentLayout.origin.y) / totalDistance),
 			);
-			const lines = [line1, line2, line3];
-			const lastDotY = layout.dots[layout.dots.length - 1].dotY;
+			const gates = currentLayout.dots.map(
+				(dot) => (dot.dotY - currentLayout.origin.y) / totalDistance,
+			);
+			const waveTime = (now - startTime) / 1000;
 
-			const startTime = performance.now();
+			ctx.clearRect(0, 0, W, H);
 
-			const draw = () => {
-				raf = requestAnimationFrame(draw);
+			for (let i = 0; i < currentLines.length; i++) {
+				const warped = warpLine(currentLines[i], W, lineSeeds[i], waveTime, gates);
+				drawLine(ctx, warped, maxT, scrollX, scrollY, W, H);
+			}
 
-				const now = performance.now();
-				if (now - lastDraw < 30) return;
-				lastDraw = now;
-
-				const scrollY = window.scrollY;
-				const scrollX = window.scrollX;
-				const logoRect = layout.origin.el.getBoundingClientRect();
-				const sharedOrigin = {
-					x: logoRect.left + logoRect.width / 2 + scrollX,
-					y: logoRect.top + 180 + scrollY,
+			const dotPoints = currentLayout.dots.map((dot) => {
+				const dotT = (dot.dotY - currentLayout.origin.y) / totalDistance;
+				return {
+					x: dot.dotX,
+					y: dot.dotY,
+					opacity: dotT <= maxT ? 1 : 0,
 				};
-				const totalDistance = Math.max(1, lastDotY - sharedOrigin.y);
-				const gates = layout.dots.map((d) => (d.dotY - sharedOrigin.y) / totalDistance);
+			});
 
-				for (const line of lines) {
-					let previousY = sharedOrigin.y;
-					for (let i = 0; i < line.length; i++) {
-						const point = line[i];
-						if (i === 0) {
-							point.x = sharedOrigin.x;
-							point.y = sharedOrigin.y;
-						} else if (i % 2 === 1) {
-							point.y = previousY + (line[i + 1].y - previousY) * 0.5;
-						} else {
-							previousY = point.y;
-						}
-						point.t = (point.y - sharedOrigin.y) / totalDistance;
-					}
-
-					for (let i = 0; i < line.length; i++) {
-						const previous = line[i - 1] ?? line[i];
-						const next = line[i + 1] ?? line[i];
-						const dx = next.x - previous.x;
-						const dy = next.y - previous.y;
-						const length = Math.hypot(dx, dy) || 1;
-						line[i].nx = dx / length;
-						line[i].ny = dy / length;
-					}
-				}
-
-				const maxT = Math.max(
-					0,
-					Math.min(
-						1,
-						(scrollY - layout.scrollStart) / (layout.scrollEnd - layout.scrollStart),
-					),
-				);
-
-				// Time for the "alive" shimmer — seconds since mount
-				const waveTime = (now - startTime) / 1000;
-
-				ctx.clearRect(0, 0, W, H);
-
-				const warped1 = warpLine(line1, W, 1.0, waveTime, gates);
-				const warped2 = warpLine(line2, W, 2.3, waveTime, gates);
-				const warped3 = warpLine(line3, W, 3.7, waveTime, gates);
-
-				drawLine(ctx, warped1, maxT, scrollX, scrollY, W, H);
-				drawLine(ctx, warped2, maxT, scrollX, scrollY, W, H);
-				drawLine(ctx, warped3, maxT, scrollX, scrollY, W, H);
-
-				// Dots fade in as their t value reaches maxT
-				const dotPoints = layout.dots.map((d) => {
-					const dotT = (d.dotY - sharedOrigin.y) / totalDistance;
-					return {
-						x: d.dotX,
-						y: d.dotY,
-						opacity: dotT <= maxT ? 1 : 0,
-					};
-				});
-
-				drawDots(ctx, dotPoints, scrollX, scrollY, W, H);
-			};
-
-			raf = requestAnimationFrame(draw);
+			drawDots(ctx, dotPoints, scrollX, scrollY, W, H);
 		};
 
+		// Wait for the pin and card layout to settle before measuring paths.
+		const init = () => {
+			measure();
+			raf = requestAnimationFrame(draw);
+		};
 		const timer = setTimeout(init, 600);
-		const onResize = () => resize();
+		const onResize = () => measure();
 		window.addEventListener('resize', onResize);
 
 		return () => {

@@ -1,5 +1,5 @@
 /**
- * 9b — draw the circle dots at each card's thumb center.
+ * draw the circle dots at each card's thumb center.
  * Port of the reference's dot drawing inside to().
  */
 export type DotPoint = {
