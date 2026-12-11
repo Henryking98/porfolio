@@ -23,7 +23,7 @@ export function drawLine(
 	ctx.rect(0, 0, canvasWidth, canvasHeight);
 	ctx.clip();
 
-	ctx.strokeStyle = 'rgba(255, 60, 60, 1)';
+	ctx.strokeStyle = 'rgba(74, 85, 96, 1)'; // #4a5560 — matches logo stroke
 	ctx.lineWidth = 1;
 	ctx.lineCap = 'round';
 	ctx.lineJoin = 'round';

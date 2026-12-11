@@ -60,16 +60,11 @@ export function LineCanvas() {
 			const scrollX = window.scrollX;
 			const scrollY = window.scrollY;
 			const totalDistance = Math.max(1, currentLayout.scrollEnd - currentLayout.origin.y);
-
 			const scrollSinceRelease = Math.max(0, scrollY - currentLayout.scrollStart);
 			const leadDistance = Math.max(1, H * 0.45);
 			const leadProgress = Math.min(1, scrollSinceRelease / leadDistance);
 			const easedLead = leadDistance * leadProgress * leadProgress * (3 - 2 * leadProgress);
-
-			// At pin release (scrollSinceRelease = 0), revealY = origin.y → maxT = 0.
-			// As scroll grows, revealY grows proportionally.
 			const revealY = currentLayout.origin.y + scrollSinceRelease + easedLead;
-
 			const maxT = Math.max(
 				0,
 				Math.min(1, (revealY - currentLayout.origin.y) / totalDistance),
@@ -79,11 +74,71 @@ export function LineCanvas() {
 			);
 			const waveTime = (now - startTime) / 1000;
 
+			// Cap fade-in: appears only after user scrolls a bit past pin release.
+			// ramps 0 → 1 over the first 20% of the reveal.
+			const CAP_FADE_START = 0.0025;
+			const CAP_FADE_END = 0.05;
+			const capOpacity = Math.max(
+				0,
+				Math.min(1, (maxT - CAP_FADE_START) / (CAP_FADE_END - CAP_FADE_START)),
+			);
+
 			ctx.clearRect(0, 0, W, H);
 
+			// Warp each line once, then use the SAME warped array for both drawing
+			// and the cap position — guarantees the cap sits exactly at the tip.
+			const warpedLines: ReturnType<typeof warpLine>[] = [];
 			for (let i = 0; i < currentLines.length; i++) {
 				const warped = warpLine(currentLines[i], W, lineSeeds[i], waveTime, gates);
+				warpedLines.push(warped);
 				drawLine(ctx, warped, maxT, scrollX, scrollY, W, H);
+			}
+
+			// Leading-edge caps — same color family as the line, faded in.
+			if (capOpacity > 0 && maxT > 0 && maxT < 1) {
+				for (let i = 0; i < warpedLines.length; i++) {
+					const warped = warpedLines[i];
+
+					// Find the exact tip on the WARPED line (the line the user sees)
+					let tipPrev = warped[0];
+					let tipNext = warped[0];
+					for (let p = 1; p < warped.length; p++) {
+						if (warped[p].t > maxT) {
+							tipPrev = warped[p - 1];
+							tipNext = warped[p];
+							break;
+						}
+						tipPrev = warped[p];
+						tipNext = warped[p];
+					}
+
+					// Interpolate the exact tip position at t = maxT
+					const span = tipNext.t - tipPrev.t;
+					const ratio = span > 0 ? (maxT - tipPrev.t) / span : 0;
+					const tipX = tipPrev.x + (tipNext.x - tipPrev.x) * ratio;
+					const tipY = tipPrev.y + (tipNext.y - tipPrev.y) * ratio;
+
+					const vx = tipX - scrollX;
+					const vy = tipY - scrollY;
+
+					// Soft halo — same hue as line, very low opacity
+					ctx.save();
+					ctx.fillStyle = 'rgba(74, 85, 96, 0.35)';
+					ctx.globalAlpha = capOpacity;
+					ctx.beginPath();
+					ctx.arc(vx, vy, 5, 0, 2 * Math.PI);
+					ctx.fill();
+					ctx.restore();
+
+					// Core dot — same color as line, slightly brighter
+					ctx.save();
+					ctx.fillStyle = 'rgba(120, 140, 165, 1)';
+					ctx.globalAlpha = capOpacity;
+					ctx.beginPath();
+					ctx.arc(vx, vy, 2.5, 0, 2 * Math.PI);
+					ctx.fill();
+					ctx.restore();
+				}
 			}
 
 			const dotPoints = currentLayout.dots.map((dot) => {
@@ -98,7 +153,6 @@ export function LineCanvas() {
 			drawDots(ctx, dotPoints, scrollX, scrollY, W, H);
 		};
 
-		// Wait for the pin and card layout to settle before measuring paths.
 		const init = () => {
 			measure();
 			raf = requestAnimationFrame(draw);
