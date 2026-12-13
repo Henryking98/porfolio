@@ -22,11 +22,10 @@ type FloatState = {
 	hadConverged: boolean;
 };
 
-const FIRST_START = 0.12; // progress when tile 0 leaves
+const FIRST_START = 0.12;// progress when tile 0 leaves
 const LAST_START = 0.7; // progress when last tile leaves
 const DURATION = 0.25;
-const SHRINK_SHIFT_UP = 20;
-
+const SHRINK_SHIFT_UP = 50;
 
 export function useFloatImages(
 	containerRef: React.RefObject<HTMLDivElement | null>,
@@ -78,44 +77,47 @@ export function useFloatImages(
 			const H = window.innerHeight;
 			const progress = progressRef.current;
 
+			// Read logo center each frame — this tracks the logo as layout changes
+			const logoEl = document.querySelector<HTMLElement>('#logo-circle');
+			let logoCx = W / 2;
+			let logoCy = H / 2;
+			if (logoEl) {
+				const r = logoEl.getBoundingClientRect();
+				logoCx = r.left + r.width / 2;
+				logoCy = r.top + r.height / 2;
+			}
+
 			for (let i = 0; i < statesRef.current.length; i++) {
 				const s = statesRef.current[i];
 				const tileW = s.el.offsetWidth;
 				const tileH = s.el.offsetHeight;
 
-				// ─── per-tile stagger ───
-                const denom = Math.max(1, statesRef.current.length - 1);
+				const denom = Math.max(1, statesRef.current.length - 1);
 				const startAt = FIRST_START + (i / denom) * (LAST_START - FIRST_START);
 				const localProgress = Math.max(0, Math.min(1, (progress - startAt) / DURATION));
 				const tileIsConverging = localProgress > 0;
 
-				// ─── tile left converge mode (scrolled back up) → respawn ───
 				if (s.hadConverged && !tileIsConverging) {
 					s.hadConverged = false;
 					spawn(s);
 					s.age = 0;
 				}
 
-				// ═══════════════════════════════════════════
 				// FLOAT MODE
-				// ═══════════════════════════════════════════
 				if (!tileIsConverging) {
 					s.x += s.vx * dt;
 					s.y += s.vy * dt;
 					s.age += dt;
 
-					// wrap
 					if (s.x < -tileW * 2) s.x = W + tileW;
 					else if (s.x > W + tileW * 2) s.x = -tileW;
 					if (s.y < -tileH * 2) s.y = H + tileH;
 					else if (s.y > H + tileH * 2) s.y = -tileH;
 
-					// fade envelope (fade-in 0.8s, fade-out 1.2s before life end)
 					const fadeIn = Math.min(1, s.age / 0.8);
 					const fadeOut = s.age > s.life - 1.2 ? Math.max(0, (s.life - s.age) / 1.2) : 1;
 					let alpha = fadeIn * fadeOut;
 
-					// respawn cycle (out → spawn → in)
 					if (s.age >= s.life || s.respawn) {
 						if (!s.respawn) s.respawn = { phase: 'out', start: now, fromAlpha: alpha };
 						const r = s.respawn;
@@ -134,7 +136,6 @@ export function useFloatImages(
 						}
 					}
 
-					// tilt: drift direction + mouse
 					const speed = Math.hypot(s.vx, s.vy) || 1;
 					const tiltY = -(s.vx / speed) * 8;
 					const tiltX = (s.vy / speed) * 5;
@@ -147,7 +148,6 @@ export function useFloatImages(
 					s.rotY += (0.3 * tiltY + 14 * nx * 0.7 - s.rotY) * 0.06;
 					s.rotX += (0.3 * tiltX + -(10 * ny * 0.7) - s.rotX) * 0.06;
 
-					// write
 					s.el.style.transform = `translate3d(${s.x}px,${s.y}px,0) scale(${s.scale.toFixed(3)}) perspective(600px) rotateY(${s.rotY.toFixed(2)}deg) rotateX(${s.rotX.toFixed(2)}deg)`;
 					const a = Math.round(alpha * 1000) / 1000;
 					if (s.lastA !== a) {
@@ -163,9 +163,7 @@ export function useFloatImages(
 					continue;
 				}
 
-				// ═══════════════════════════════════════════
 				// CONVERGE MODE
-				// ═══════════════════════════════════════════
 				if (!s.hadConverged) {
 					s.startX = s.x;
 					s.startY = s.y;
@@ -173,10 +171,9 @@ export function useFloatImages(
 					s.hadConverged = true;
 				}
 
-				const targetX = W / 2 - tileW / 2;
-                const targetY = H / 2 - SHRINK_SHIFT_UP - tileH / 2;
-
-				// const targetY = H / 2 - tileH / 2;
+				// Target = logo center + small downward offset
+				const targetX = logoCx - tileW / 2;
+				const targetY = logoCy + SHRINK_SHIFT_UP - tileH / 2;
 
 				const eased = localProgress * localProgress * (3 - 2 * localProgress);
 				const x = s.startX + (targetX - s.startX) * eased;
@@ -184,14 +181,13 @@ export function useFloatImages(
 				const targetScale = s.startScale * 0.08;
 				const scale = s.startScale + (targetScale - s.startScale) * eased;
 
-				// tilt toward vanishing point
-				const vx = (x + tileW / 2 - W / 2) / (W / 2);
-				const vy = (y + tileH / 2 - H / 2) / (H / 2);
+				// Tilt toward logo center (not viewport center)
+				const vx = (x + tileW / 2 - logoCx) / (W / 2);
+				const vy = (y + tileH / 2 - logoCy) / (H / 2);
 				s.rotY += (-32 * vx * 0.4 - s.rotY) * 0.1;
 				s.rotX += (22 * vy * 0.4 - s.rotX) * 0.1;
 
-				// alpha fades to 10% at full convergence
-				const alpha = 1 - eased * 0.9;
+				const alpha = 1 - eased;
 
 				s.el.style.transform = `translate3d(${x}px,${y}px,0) scale(${Math.max(0.01, scale).toFixed(3)}) perspective(600px) rotateY(${s.rotY.toFixed(2)}deg) rotateX(${s.rotX.toFixed(2)}deg)`;
 				const a = Math.round(alpha * 1000) / 1000;
@@ -218,7 +214,6 @@ function spawn(s: FloatState) {
 	const TW = s.el.offsetWidth || 170;
 	const TH = s.el.offsetHeight || 114;
 
-	// ring around center (keeps text area clear)
 	const MIN_RADIUS = Math.min(W, H) * 0.32;
 	const MAX_RADIUS = Math.min(W, H) * 0.62;
 	const angle = Math.random() * Math.PI * 2;
@@ -235,6 +230,7 @@ function spawn(s: FloatState) {
 	s.age = 0;
 	s.life = 6 + 6 * Math.random();
 }
+
 // 'use client';
 
 // import { useEffect, useRef } from 'react';

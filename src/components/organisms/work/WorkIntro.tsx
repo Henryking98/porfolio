@@ -2,13 +2,14 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useFloatImages } from '@/hooks/useFloatImages';
 import { useLogoBands } from '@/hooks/useLogoBands';
 import { WorkLogo } from './WorkLogo';
+import Link from 'next/link';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,7 +37,7 @@ export function WorkIntro() {
 			const stage = stageRef.current;
 			if (!stage) return;
 
-			// ── 8c-1: SVG entrance slide-in (page load) ──
+			// SVG entrance slide-in ──
 			const t1 = stage.querySelector<SVGElement>('[data-logo="t1"]');
 			const t2 = stage.querySelector<SVGElement>('[data-logo="t2"]');
 			const t3 = stage.querySelector<SVGElement>('[data-logo="t3"]');
@@ -75,7 +76,7 @@ export function WorkIntro() {
 				});
 			}
 
-			// ── 8c-2: Stroke draw-in ──
+			// ── Stroke draw-in ──
 			const drawPaths = stage.querySelectorAll<SVGPathElement>('path[data-draw]');
 			drawPaths.forEach((path, i) => {
 				const len = path.getTotalLength();
@@ -178,7 +179,8 @@ export function WorkIntro() {
 			</h1>
 
 			<p className="relative z-30 max-w-md text-sm leading-relaxed text-[#FFFFFF8F]">
-				A collection of projects I&apos;ve designed and built end to end.
+				A collection of projects I&apos;ve designed and built end to end. love the work i
+				did here it make the porfolio to look clean and modern
 			</p>
 
 			<div ref={arrowRef} className="absolute bottom-12 left-1/2 z-30 -translate-x-1/2">
@@ -186,6 +188,25 @@ export function WorkIntro() {
 					<ArrowDown size={14} className="animate-bounce text-[#FFFFFF7A]" />
 				</div>
 			</div>
+
+			<p
+				// ref={descriptionRef}
+				className="mb-9 max-w-lg text-[15px] leading-[1.85] tracking-[0.005em] text-[#FFFFFF8F]"
+			>
+				Explore the archive — shipped products, technical deep-dives, and the work behind
+				each decision.
+			</p>
+
+			<Link
+				// ref={ctaRef}
+				href="/work"
+				className="magnetic cursor__hoverable group inline-flex items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-6 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
+			>
+				Explore all projects
+				<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
+					<ArrowUpRight size={18} />
+				</span>
+			</Link>
 		</div>
 	);
 }

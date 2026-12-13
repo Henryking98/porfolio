@@ -56,7 +56,6 @@ export function useFlagwave() {
 			const cw = new CardWave(el, stage);
 			cardsRef.current.push(cw);
 			registerCardWave(el, cw);
-			// NO IntersectionObserver — reveal is line-driven now
 		});
 
 		const loop = () => {
