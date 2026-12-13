@@ -26,17 +26,22 @@ export class CardWave {
 	texReady = false;
 
 	// state machine
-	running = false; // intro playing
-	hover = false; // hovering
-	pointerInside = false; // raw pointer state
-	hoverQueued = false; // hover requested while intro was running
-	settling = false; // transitioning out of hover
+	running = false;
+	hover = false;
+	pointerInside = false;
+	hoverQueued = false;
+	settling = false;
 	settleFrom = 0;
 	settleT = 0;
 	settleStart = 0;
 	startTime = 0;
 	curWAmt = 0;
 	curWaveT = 0;
+
+	// ── NEW: line-driven reveal ──
+	revealed = false;
+	alphaCurrent = 0;
+	alphaTarget = 0;
 
 	private _onEnter: () => void;
 	private _onLeave: () => void;
@@ -85,7 +90,7 @@ export class CardWave {
 		const material = new THREE.ShaderMaterial({
 			uniforms: {
 				map: { value: texture },
-				alpha: { value: 1 },
+				alpha: { value: 0 }, // ← start invisible
 				uSize: { value: new THREE.Vector2(w, h) },
 				uRadius: { value: 8 },
 			},
@@ -100,6 +105,12 @@ export class CardWave {
 		this.mesh = new THREE.Mesh(geo, material);
 		this.stage.scene.add(this.mesh);
 		this.updatePosition();
+	}
+
+	// ── NEW: called from LineCanvas when line reaches/retreats past dot ──
+	setRevealed(value: boolean) {
+		this.revealed = value;
+		this.alphaTarget = value ? 1 : 0;
 	}
 
 	bindHover() {
@@ -138,10 +149,7 @@ export class CardWave {
 	}
 
 	runIntro() {
-		if (!this.texReady) {
-			// wait until texture loads; try again next frame
-			return;
-		}
+		if (!this.texReady) return;
 		this.hover = false;
 		this.settling = false;
 		this.running = true;
@@ -151,13 +159,10 @@ export class CardWave {
 	startHover() {
 		this.pointerInside = true;
 		if (!this.texReady) return;
-
 		if (this.running && !this.hover) {
-			// intro is still playing — queue hover for when it finishes
 			this.hoverQueued = true;
 			return;
 		}
-
 		this.hoverQueued = false;
 		this.hover = true;
 		this.settling = false;
@@ -168,10 +173,8 @@ export class CardWave {
 	stopHover() {
 		this.pointerInside = false;
 		this.hoverQueued = false;
-
 		if (!this.mesh || !this.texReady) return;
-		if (this.running && !this.hover) return; // intro finishing on its own
-
+		if (this.running && !this.hover) return;
 		this.hover = false;
 		this.running = false;
 		this.settling = true;
@@ -183,11 +186,22 @@ export class CardWave {
 	tick(now: number): boolean {
 		if (!this.mesh || !this.texReady) return false;
 
+		// ── NEW: smoothly drive alpha toward target ──
+		let alphaChanged = false;
+		if (Math.abs(this.alphaCurrent - this.alphaTarget) > 0.001) {
+			this.alphaCurrent += (this.alphaTarget - this.alphaCurrent) * 0.08;
+			if (Math.abs(this.alphaCurrent - this.alphaTarget) <= 0.001) {
+				this.alphaCurrent = this.alphaTarget;
+			}
+			const mat = this.mesh.material as THREE.ShaderMaterial;
+			mat.uniforms.alpha.value = this.alphaCurrent;
+			alphaChanged = true;
+		}
+
 		if (this.running) {
 			const elapsed = now - this.startTime;
 
 			if (this.hover) {
-				// hover mode: continuous small wave, 3s loop
 				const p = (elapsed % 3000) / 3000;
 				const amt = 0.18 * Math.sin(Math.PI * p);
 				const phase = p * Math.PI * 2;
@@ -197,7 +211,6 @@ export class CardWave {
 				return true;
 			}
 
-			// intro mode
 			const p = Math.min(elapsed / 3000, 1);
 			const amt = easeInOutCubic(Math.sin(Math.PI * p));
 			const phase = p * Math.PI * 2.2;
@@ -210,7 +223,6 @@ export class CardWave {
 				this.curWAmt = 0;
 				this.curWaveT = 0;
 
-				// transition: hover if queued, else settle to flat
 				if (this.hoverQueued && this.pointerInside) {
 					this.hoverQueued = false;
 					this.hover = true;
@@ -243,7 +255,7 @@ export class CardWave {
 			return true;
 		}
 
-		return false;
+		return alphaChanged;
 	}
 
 	dispose() {

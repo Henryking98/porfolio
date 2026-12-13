@@ -279,16 +279,6 @@ button {
 	border: 0;
 }
 
-/* ─── Project card reveal ─── */
-/* .project-card {
-	opacity: 0;
-	transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card.card-revealed {
-	opacity: 1;
-} */
-
 #header-dot {
 	clip-path: circle(50%);
 	background: #080808;
@@ -306,6 +296,17 @@ button {
 	left: 0;
 	transform: translate(-50%, -50%);
 }
+
+/* Card image wrapper — hidden until line reaches its dot */
+.card-image-wrap {
+	opacity: 0;
+	transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-image-wrap.is-revealed {
+	opacity: 1;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
 	.project-card {

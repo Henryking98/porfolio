@@ -3,13 +3,17 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { CardWave, type Stage } from '@/lib/flagwave/CardWave';
+import {
+	registerCardWave,
+	unregisterCardWave,
+	clearAllCardWaves,
+} from '@/lib/flagwave/cardWaveRegistry';
 
 export function useFlagwave() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const stageRef = useRef<Stage | null>(null);
 	const cardsRef = useRef<CardWave[]>([]);
 	const rafIdRef = useRef(0);
-	const observersRef = useRef<IntersectionObserver[]>([]);
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -46,25 +50,13 @@ export function useFlagwave() {
 		const stage: Stage = { renderer, scene, camera, canvas };
 		stageRef.current = stage;
 
-		// ── Step 7: all cards ──
+		// ── Build CardWave for each card, register in the shared map ──
 		const cardEls = document.querySelectorAll<HTMLElement>('.project-card');
 		cardEls.forEach((el) => {
 			const cw = new CardWave(el, stage);
 			cardsRef.current.push(cw);
-
-			const io = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						if (entry.isIntersecting) {
-							cw.runIntro();
-							io.unobserve(entry.target);
-						}
-					}
-				},
-				{ threshold: 0.14, rootMargin: '0px 0px -5% 0px' },
-			);
-			io.observe(el);
-			observersRef.current.push(io);
+			registerCardWave(el, cw);
+			// NO IntersectionObserver — reveal is line-driven now
 		});
 
 		const loop = () => {
@@ -87,10 +79,12 @@ export function useFlagwave() {
 		return () => {
 			window.removeEventListener('resize', onResize);
 			cancelAnimationFrame(rafIdRef.current);
-			for (const io of observersRef.current) io.disconnect();
-			observersRef.current = [];
-			for (const cw of cardsRef.current) cw.dispose();
+			for (const cw of cardsRef.current) {
+				unregisterCardWave(cw['cardEl'] as HTMLElement);
+				cw.dispose();
+			}
 			cardsRef.current = [];
+			clearAllCardWaves();
 			renderer.dispose();
 			stageRef.current = null;
 		};
