@@ -60,6 +60,7 @@ export function buildLinePoints(
 			const before = anchors[Math.max(0, index - 1)];
 			const after = anchors[Math.min(anchors.length - 1, index + 1)];
 			const dy = after.dotY - before.dotY;
+            // return Math.abs(dy) > 0.001 ? ((after.dotX - before.dotX) / dy) * 0.5 : 0;
 			return Math.abs(dy) > 0.001 ? (after.dotX - before.dotX) / dy : 0;
 		};
 

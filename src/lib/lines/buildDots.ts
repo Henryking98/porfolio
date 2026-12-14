@@ -9,6 +9,9 @@
  * responsive: clamp(280px, 32vw, 460px)).
  */
 
+import { LINE_ORIGIN_OFFSET_Y } from "../constants/logoOrigin";
+
+
 // Percentage from the top of the card thumb where the dot sits.
 // 0.12 = 12% of the thumb's height down from the top edge.
 const DOT_TOP_PERCENT = 0;
@@ -85,8 +88,12 @@ export function buildDots(): LineLayout | null {
 		x: logoRect.left + logoRect.width / 2 + scrollX,
 		y:
 			pinStagePageTop !== null && pinStage && pinStageRect
-				? pinStagePageTop + pinStage.offsetHeight + (logoRect.top - pinStageRect.top) + 180
-				: logoRect.top + 180 + scrollY,
+				? pinStagePageTop +
+					pinStage.offsetHeight +
+					(logoRect.top - pinStageRect.top) +
+					logoRect.height / 2 +
+					LINE_ORIGIN_OFFSET_Y
+				: logoRect.top + logoRect.height / 2 + LINE_ORIGIN_OFFSET_Y + scrollY,
 	};
 	// ── Start after the pinned intro releases; finish at the final dot. ──
 	const scrollStart =

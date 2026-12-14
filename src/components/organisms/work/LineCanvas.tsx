@@ -11,13 +11,16 @@ import { getCardWave } from '@/lib/flagwave/cardWaveRegistry';
 const lineSeeds = [1.0, 2.3, 3.7] as const;
 
 export function LineCanvas() {
-	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const lineCanvasRef = useRef<HTMLCanvasElement>(null);
+	const dotCanvasRef = useRef<HTMLCanvasElement>(null);
 
 	useEffect(() => {
-		const canvas = canvasRef.current;
-		if (!canvas) return;
-		const ctx = canvas.getContext('2d');
-		if (!ctx) return;
+		const lineCanvas = lineCanvasRef.current;
+		const dotCanvas = dotCanvasRef.current;
+		if (!lineCanvas || !dotCanvas) return;
+		const ctx = lineCanvas.getContext('2d');
+		const dotCtx = dotCanvas.getContext('2d');
+		if (!ctx || !dotCtx) return;
 
 		let raf = 0;
 		let layout: ReturnType<typeof buildDots> = null;
@@ -28,11 +31,18 @@ export function LineCanvas() {
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
 			const w = window.innerWidth;
 			const h = window.innerHeight;
-			canvas.width = w * dpr;
-			canvas.height = h * dpr;
-			canvas.style.width = `${w}px`;
-			canvas.style.height = `${h}px`;
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+			// Size both canvases
+			for (const [c, cctx] of [
+				[lineCanvas, ctx],
+				[dotCanvas, dotCtx],
+			] as const) {
+				c.width = w * dpr;
+				c.height = h * dpr;
+				c.style.width = `${w}px`;
+				c.style.height = `${h}px`;
+				cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			}
 
 			layout = buildDots();
 			lines = layout
@@ -62,7 +72,7 @@ export function LineCanvas() {
 			const scrollY = window.scrollY;
 			const totalDistance = Math.max(1, currentLayout.scrollEnd - currentLayout.origin.y);
 			const scrollSinceRelease = Math.max(0, scrollY - currentLayout.scrollStart);
-			const leadDistance = Math.max(1, H * 0.45);
+			const leadDistance = Math.max(1, H * 0.0);
 			const leadProgress = Math.min(1, scrollSinceRelease / leadDistance);
 			const easedLead = leadDistance * leadProgress * leadProgress * (3 - 2 * leadProgress);
 			const revealY = currentLayout.origin.y + scrollSinceRelease + easedLead;
@@ -82,6 +92,7 @@ export function LineCanvas() {
 				Math.min(1, (maxT - CAP_FADE_START) / (CAP_FADE_END - CAP_FADE_START)),
 			);
 
+			// ── LINE CANVAS (z-5, behind cards) ──
 			ctx.clearRect(0, 0, W, H);
 
 			const warpedLines: ReturnType<typeof warpLine>[] = [];
@@ -133,7 +144,9 @@ export function LineCanvas() {
 				}
 			}
 
-			// Dots appear when their card enters the viewport (not tied to line progress)
+			// ── DOT CANVAS (z-13, on top of cards) ──
+			dotCtx.clearRect(0, 0, W, H);
+
 			const dotPoints = currentLayout.dots.map((dot) => {
 				const rect = dot.el.getBoundingClientRect();
 				const isInViewport = rect.bottom > 0 && rect.top < H;
@@ -144,12 +157,9 @@ export function LineCanvas() {
 				};
 			});
 
-			drawDots(ctx, dotPoints, scrollX, scrollY, W, H);
+			drawDots(dotCtx, dotPoints, scrollX, scrollY, W, H);
 
-			// ── Card image fade-in driven by line progress ──
 			// ── Line-driven WebGL card reveal ──
-			// When the line reaches a card's dot, tell that card's WebGL mesh
-			// to fade its alpha to 1. When the line retreats, fade back to 0.
 			for (let i = 0; i < currentLayout.dots.length; i++) {
 				const dot = currentLayout.dots[i];
 				const dotT = (dot.dotY - currentLayout.origin.y) / totalDistance;
@@ -161,39 +171,7 @@ export function LineCanvas() {
 					cw.setRevealed(shouldReveal);
 				}
 			}
-			// for (let i = 0; i < currentLayout.dots.length; i++) {
-			// 	const dot = currentLayout.dots[i];
-			// 	const dotT = (dot.dotY - currentLayout.origin.y) / totalDistance;
-			// 	const wrapper = dot.el.querySelector<HTMLElement>('.card-image-wrap');
-			// 	if (!wrapper) continue;
-
-			// 	if (maxT >= dotT) {
-			// 		if (!wrapper.classList.contains('is-revealed')) {
-			// 			wrapper.classList.add('is-revealed');
-			// 		}
-			// 	} else if (maxT < dotT - 0.02) {
-			// 		if (wrapper.classList.contains('is-revealed')) {
-			// 			wrapper.classList.remove('is-revealed');
-			// 		}
-			// 	}
-			// }
-			// for (let i = 0; i < currentLayout.dots.length; i++) {
-			// 	const dot = currentLayout.dots[i];
-			// 	const dotT = (dot.dotY - currentLayout.origin.y) / totalDistance;
-			// 	const wrapper = dot.el.querySelector<HTMLElement>('.card-image');
-			// 	if (!wrapper) continue;
-
-			// 	if (maxT >= dotT) {
-			// 		if (wrapper.style.opacity !== '1') {
-			// 			wrapper.style.opacity = '1';
-			// 		}
-			// 	} else if (maxT < dotT - 0.02) {
-			// 		if (wrapper.style.opacity !== '0') {
-			// 			wrapper.style.opacity = '0';
-			// 		}
-			// 	}
-			// }
-		};;
+		};
 
 		const init = () => {
 			measure();
@@ -211,11 +189,21 @@ export function LineCanvas() {
 	}, []);
 
 	return (
-		<canvas
-			ref={canvasRef}
-			id="line-canvas"
-			className="pointer-events-none fixed inset-0 z-12"
-			aria-hidden
-		/>
+		<>
+			{/* Line canvas — behind cards */}
+			<canvas
+				ref={lineCanvasRef}
+				id="line-canvas"
+				className="pointer-events-none fixed inset-0 z-5"
+				aria-hidden
+			/>
+			{/* Dot canvas — on top of cards */}
+			<canvas
+				ref={dotCanvasRef}
+				id="dot-canvas"
+				className="pointer-events-none fixed inset-0 z-13"
+				aria-hidden
+			/>
+		</>
 	);
 }

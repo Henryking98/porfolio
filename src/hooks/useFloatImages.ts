@@ -1,5 +1,6 @@
 'use client';
 
+import { IMAGE_SHRINK_OFFSET_Y} from '@/lib/constants/logoOrigin';
 import { useEffect, useRef } from 'react';
 
 type FloatState = {
@@ -25,7 +26,7 @@ type FloatState = {
 const FIRST_START = 0.12;// progress when tile 0 leaves
 const LAST_START = 0.7; // progress when last tile leaves
 const DURATION = 0.25;
-const SHRINK_SHIFT_UP = 50;
+const SHRINK_SHIFT_UP = IMAGE_SHRINK_OFFSET_Y;
 
 export function useFloatImages(
 	containerRef: React.RefObject<HTMLDivElement | null>,

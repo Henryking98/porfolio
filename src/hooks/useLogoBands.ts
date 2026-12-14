@@ -48,13 +48,6 @@ export function useLogoBands(progressRef: React.RefObject<number>) {
 				dot.style.transition = '';
 				dot.style.opacity = progress >= 0.999 ? '0' : '1';
 			}
-
-			//  const dot = document.querySelector<HTMLDivElement>('#header-dot');
-			// 	if (dot) {
-			// 		dot.style.visibility = 'visible';
-			// 		dot.style.transition = '';
-			// 		dot.style.opacity = progress >= 0.999 ? '0' : '1';
-			// 	}
 		};
 
 		rafRef.current = requestAnimationFrame(loop);
