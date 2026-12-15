@@ -9,8 +9,7 @@
  * responsive: clamp(280px, 32vw, 460px)).
  */
 
-import { LINE_ORIGIN_OFFSET_Y } from "../constants/logoOrigin";
-
+import { LINE_ORIGIN_OFFSET_Y } from '../constants/logoOrigin';
 
 // Percentage from the top of the card thumb where the dot sits.
 // 0.12 = 12% of the thumb's height down from the top edge.
@@ -33,13 +32,14 @@ export type LineLayout = {
 		x: number;
 		y: number;
 	};
-	lastDotY: number; // last card's dot Y (page coord)
+	lastDotY: number; // last dot's Y (page coord) — outro dot if present
 	scrollStart: number; // scrollY when the pinned intro releases
 	scrollEnd: number; // scrollY when lines finish
 };
 
 /**
  * Build the dots from all `.project-card` elements on the page.
+ * Also adds the outro section as the final target dot.
  * Returns the layout data the drawing loop will consume.
  */
 
@@ -70,6 +70,23 @@ export function buildDots(): LineLayout | null {
 			_touched: false,
 		};
 	});
+
+	// This is not a card — no card-reveal logic applies to it.
+	const outroEl = document.querySelector<HTMLElement>('#work-outro');
+	if (outroEl) {
+		const outroRect = outroEl.getBoundingClientRect();
+		const badgeEl = document.querySelector<HTMLElement>('#work-outro-badge');
+		const badgeRect = badgeEl?.getBoundingClientRect();
+		dots.push({
+			el: outroEl,
+			dotX: outroRect.left + outroRect.width / 2 + scrollX,
+			dotY: (badgeRect ? badgeRect.top : outroRect.top) + scrollY - 12,
+			lineT: 0,
+			opacity: 0,
+			phase: Math.random() * Math.PI * 2,
+			_touched: false,
+		});
+	}
 
 	// ── Store the logo center in page coordinates ──
 	const logoRect = logoEl.getBoundingClientRect();

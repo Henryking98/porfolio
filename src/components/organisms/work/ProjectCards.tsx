@@ -24,11 +24,10 @@ export function ProjectCards() {
 					data-project-id={p.id}
 					className={`project-card w-full ${alignClass[p.pos]}`}
 					style={{
-						// Desktop: exact reference size. Mobile: fluid width.
 						width: 'min(100%, 632px)',
 					}}
 				>
-					<div className="card-thumb relative mb-6 overflow-hidden rounded-sm">
+					<div className="card-thumb relative mb-7 overflow-hidden rounded-lg">
 						<Link
 							href={p.href}
 							aria-label={`Open ${p.title}`}
@@ -68,7 +67,7 @@ export function ProjectCards() {
 
 							<Link
 								href={p.href}
-								className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs uppercase tracking-[0.15em] text-[#FFFFFF8F] transition-colors hover:text-[#00de51]"
+								className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs uppercase tracking-[0.15em] text-[#FFFFFF8F] transition-colors hover:text-[#00de51] hover:underline underline-offset-[6px]"
 							>
 								Explore
 								<ArrowUpRight
