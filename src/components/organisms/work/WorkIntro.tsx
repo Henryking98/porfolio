@@ -151,7 +151,7 @@ export function WorkIntro() {
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
 				{projects.map((src, i) => (
 					<div
-						key={i}
+						key={i}                             
 						className="ft absolute left-0 top-0 h-33.5 w-50 overflow-hidden rounded-lg will-change-transform"
 						style={{ opacity: 0 }}
 					>

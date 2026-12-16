@@ -209,43 +209,43 @@ export function useFloatImages(
 	}, [containerRef, progressRef]);
 }
 
-// function spawn(s: FloatState) {
-// 	const W = window.innerWidth;
-// 	const H = window.innerHeight;
-// 	const TW = s.el.offsetWidth || 170;
-// 	const TH = s.el.offsetHeight || 114;
-
-// 	s.x = Math.random() * (W + TW) - TW;
-// 	s.y = Math.random() * (H + TH) - TH;
-
-// 	const speed = 18 + 28 * Math.random();
-// 	const angle = Math.random() * Math.PI * 2;
-// 	s.vx = Math.cos(angle) * speed;
-// 	s.vy = Math.sin(angle) * speed;
-// 	s.scale = 0.35 + 0.65 * Math.random();
-// 	s.age = 0;
-// 	s.life = 6 + 6 * Math.random();
-// }
-
 function spawn(s: FloatState) {
 	const W = window.innerWidth;
 	const H = window.innerHeight;
 	const TW = s.el.offsetWidth || 170;
 	const TH = s.el.offsetHeight || 114;
 
-	const MIN_RADIUS = Math.min(W, H) * 0.32;
-	const MAX_RADIUS = Math.min(W, H) * 0.62;
-	const angle = Math.random() * Math.PI * 2;
-	const radius = MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS);
-
-	s.x = W / 2 + Math.cos(angle) * radius - TW / 2;
-	s.y = H / 2 + Math.sin(angle) * radius - TH / 2;
+	s.x = Math.random() * (W + TW) - TW;
+	s.y = Math.random() * (H + TH) - TH;
 
 	const speed = 18 + 28 * Math.random();
-	const dir = Math.random() * Math.PI * 2;
-	s.vx = Math.cos(dir) * speed;
-	s.vy = Math.sin(dir) * speed;
+	const angle = Math.random() * Math.PI * 2;
+	s.vx = Math.cos(angle) * speed;
+	s.vy = Math.sin(angle) * speed;
 	s.scale = 0.35 + 0.65 * Math.random();
 	s.age = 0;
 	s.life = 6 + 6 * Math.random();
 }
+
+// function spawn(s: FloatState) {
+// 	const W = window.innerWidth;
+// 	const H = window.innerHeight;
+// 	const TW = s.el.offsetWidth || 170;
+// 	const TH = s.el.offsetHeight || 114;
+
+// 	const MIN_RADIUS = Math.min(W, H) * 0.32;
+// 	const MAX_RADIUS = Math.min(W, H) * 0.62;
+// 	const angle = Math.random() * Math.PI * 2;
+// 	const radius = MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS);
+
+// 	s.x = W / 2 + Math.cos(angle) * radius - TW / 2;
+// 	s.y = H / 2 + Math.sin(angle) * radius - TH / 2;
+
+// 	const speed = 18 + 28 * Math.random();
+// 	const dir = Math.random() * Math.PI * 2;
+// 	s.vx = Math.cos(dir) * speed;
+// 	s.vy = Math.sin(dir) * speed;
+// 	s.scale = 0.35 + 0.65 * Math.random();
+// 	s.age = 0;
+// 	s.life = 6 + 6 * Math.random();
+// }
