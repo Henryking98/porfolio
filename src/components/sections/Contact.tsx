@@ -1,14 +1,17 @@
 'use client';
 
 import { useState, type SyntheticEvent } from 'react';
-import { Send, Mail, Sparkle } from 'lucide-react';
+import { Send, Mail, Copy, Check } from 'lucide-react';
 import { SectionBadge } from '../atom/SectionBadge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
+const EMAIL = 'henixtech@gmail.com';
+
 export function Contact() {
-	const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+	const [status, setStatus] = useState<'idle' | 'opened'>('idle');
+	const [copied, setCopied] = useState(false);
 
 	// Scroll reveal refs
 	const badgeRef = useScrollReveal<HTMLDivElement>({
@@ -50,17 +53,29 @@ export function Contact() {
 		delay: 0.3,
 	});
 
-	async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
+	function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
 		e.preventDefault();
-		const form = e.currentTarget;
-		setStatus('sending');
 
+		const data = new FormData(e.currentTarget);
+		const name = String(data.get('name') ?? '').trim();
+		const email = String(data.get('email') ?? '').trim();
+		const message = String(data.get('message') ?? '').trim();
+
+		const subject = `Portfolio enquiry from ${name}`;
+		const body = `${message}\n\nReply to: ${email}`;
+
+		window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+		setStatus('opened');
+	}
+
+	async function copyEmail() {
 		try {
-			await new Promise((r) => setTimeout(r, 800));
-			setStatus('sent');
-			form.reset();
+			await navigator.clipboard.writeText(EMAIL);
+			setCopied(true);
+			window.setTimeout(() => setCopied(false), 2000);
 		} catch {
-			setStatus('error');
+			setCopied(false);
 		}
 	}
 
@@ -79,23 +94,31 @@ export function Contact() {
 
 			<div className="relative">
 				<div ref={badgeRef}>
-					<SectionBadge label="Contact" icon={Sparkle} iconClassName="text-[#00de51]" />
+					<SectionBadge label="Contact" icon={Send} iconClassName="text-[#00de51]" />
 				</div>
 
 				<h2
 					ref={headingRef}
-					className="font-apfel font-normal tracking-[-0.02em] leading-[1.2] mb-12 text-[#FFFFFFB8] text-[clamp(1.5rem,3vw,2.5rem)] max-w-2xl"
+					className="mb-6 max-w-[17em] text-balance font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 				>
-					If you have a general or project enquiry, please drop me an email or fill the
-					form — available now.
+					Have a project in mind? Let&apos;s talk.
 				</h2>
+
+				<p className="mb-10 max-w-xl text-base leading-relaxed text-[#FFFFFF8F]">
+					Whether you&apos;re building something new, improving an existing product, or
+					exploring an opportunity to work together, I&apos;d be glad to hear from you.
+				</p>
 
 				<form onSubmit={handleSubmit} className="flex flex-col gap-6">
 					<div ref={nameFieldRef}>
+						<label htmlFor="contact-name" className="sr-only">
+							Your name
+						</label>
 						<Input
 							id="contact-name"
 							name="name"
 							type="text"
+							autoComplete="name"
 							required
 							placeholder="Your name"
 							className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
@@ -103,10 +126,14 @@ export function Contact() {
 					</div>
 
 					<div ref={emailFieldRef}>
+						<label htmlFor="contact-email" className="sr-only">
+							Email address
+						</label>
 						<Input
 							id="contact-email"
 							name="email"
 							type="email"
+							autoComplete="email"
 							required
 							placeholder="Email address"
 							className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
@@ -114,62 +141,72 @@ export function Contact() {
 					</div>
 
 					<div ref={messageFieldRef}>
+						<label htmlFor="contact-message" className="sr-only">
+							Your message
+						</label>
 						<Textarea
 							id="contact-message"
 							name="message"
 							required
-							rows={2}
+							rows={3}
 							placeholder="Tell me about your project — what you're building, the timeline, and anything else that matters."
-							className="min-h-20 resize-none rounded-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base leading-relaxed text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
+							className="min-h-24 resize-y rounded-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base leading-relaxed text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
 						/>
 					</div>
 
 					<div
 						ref={ctaRef}
-						className="flex flex-col gap-6 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between pt-5"
+						className="flex flex-col gap-6 pt-5 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between"
 					>
-						<button
-							type="submit"
-							disabled={status === 'sending'}
-							className={`group inline-flex items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:bg-[#00de51]/25 hover:border-[#00de51]/60 disabled:opacity-50 disabled:cursor-not-allowed ${status !== 'sending' ? 'magnetic cursor__hoverable' : ''}`}
-						>
-							{status === 'sending'
-								? 'Sending…'
-								: status === 'sent'
-									? 'Sent ✓'
-									: 'Send message'}
-							<Send
-								size={15}
-								className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-							/>
-						</button>
+						<div className="flex flex-col gap-3">
+							<button
+								type="submit"
+								className="group magnetic cursor__hoverable inline-flex w-fit items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:border-[#00de51]/60 hover:bg-[#00de51]/25"
+							>
+								Write email
+								<Send
+									size={15}
+									className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+								/>
+							</button>
 
-						<div className="flex flex-col gap-1 min-[600px]:items-end min-[600px]:text-right">
+							{status === 'opened' && (
+								<p
+									role="status"
+									className="max-w-sm text-xs leading-relaxed text-white/50"
+								>
+									Your email app should open with your message ready. Press send
+									there to complete your enquiry.
+								</p>
+							)}
+						</div>
+
+						<div className="flex flex-col gap-2 min-[600px]:items-end min-[600px]:text-right">
 							<span className="text-xs uppercase tracking-[0.12em] text-[#FFFFFF5C]">
 								Or email me directly
 							</span>
-							<a
-								href="mailto:henixtech@gmail.com"
-								className="cursor__hoverable group inline-flex items-center gap-1.5 text-sm font-medium text-[#FFFFFFB8] transition-colors duration-200 hover:text-[#00de51]"
-							>
-								<Mail size={15} />
-								<span className="border-b border-current pb-0.5">
-									henixtech@gmail.com
-								</span>
-							</a>
+
+							<div className="flex flex-wrap items-center gap-3">
+								<a
+									href={`mailto:${EMAIL}`}
+									className="cursor__hoverable group inline-flex items-center gap-1.5 text-sm font-medium text-[#FFFFFFB8] transition-colors duration-200 hover:text-[#00de51] cursor-pointer"
+								>
+									<Mail size={15} />
+									<span className="border-b border-current pb-0.5">{EMAIL}</span>
+								</a>
+
+								<button
+									type="button"
+									onClick={copyEmail}
+									aria-label={copied ? 'Email copied' : 'Copy email address'}
+									className="cursor__hoverable inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/65 transition-colors duration-200 hover:border-white/30 hover:bg-white/5 hover:text-white cursor-pointer"
+								>
+									{copied ? <Check size={13} /> : <Copy size={13} />}
+									{copied ? 'Copied' : 'Copy'}
+								</button>
+							</div>
 						</div>
 					</div>
-
-					{status === 'sent' && (
-						<p className="text-sm text-[#00de51]">
-							Thanks — I&apos;ll get back to you within 1–2 business days.
-						</p>
-					)}
-					{status === 'error' && (
-						<p className="text-sm text-red-400">
-							Something went wrong. Try emailing me directly instead.
-						</p>
-					)}
 				</form>
 			</div>
 		</section>

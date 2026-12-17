@@ -5,10 +5,18 @@ import { useTextReveal } from '@/hooks/useTextReveal';
 import { useStaggerReveal } from '@/hooks/useStaggerReveal';
 
 const highlights = [
-	{ value: '7+ years', label: 'Building & shipping products' },
-	{ value: 'Web & Mobile', label: 'Cross-platform development' },
-	{ value: 'API & Data', label: 'Backend integrations' },
-	{ value: 'Real-time', label: 'Live & streaming experiences' },
+	{
+		value: 'Product Engineering',
+		label: 'Architecture, problem-solving and product delivery',
+	},
+	{
+		value: 'Web & Mobile',
+		label: 'Scalable applications and cross-platform experiences',
+	},
+	{
+		value: 'Modern Systems',
+		label: 'Emerging technologies, backend integrations and real-time experiences',
+	},
 ];
 
 export function Hero() {
@@ -22,37 +30,53 @@ export function Hero() {
 		delay: 0.6,
 	});
 
-	const cardsRef = useStaggerReveal<HTMLDivElement>({
-		distance: 60,
-		scale: 0.95,
+	const highlightsRef = useStaggerReveal<HTMLDivElement>({
+		distance: 24,
+		scale: 0.98,
 		stagger: 0.12,
-		delay: 1.0,
+		delay: 1,
 	});
 
 	return (
-		<section id="home" className="relative min-h-svh pt-18 max-[760px]:pt-8">
+		<section id="home" className="relative pt-18 max-[760px]:pt-8">
 			<h1
 				ref={headlineRef}
-				className="mb-8 font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]"
+				className="mb-8 max-w-4xl font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]"
 			>
 				I turn product ideas into dependable web &amp; mobile experiences.
 			</h1>
 
-			<p ref={bioRef} className="mb-16 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
-				I bring interfaces, backend integrations, and real-time functionality together to
-				build intuitive, reliable digital products.
+			<p ref={bioRef} className="mb-14 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
+				I&apos;m a software engineer focused on building and shipping digital products,
+				working across frontend architecture, backend integrations, mobile development and
+				real-time systems. I bring a practical approach to solving complex problems,
+				continuously explore better ways to work, and adapt modern tools and technologies to
+				deliver thoughtful, reliable solutions.
 			</p>
 
-			<div ref={cardsRef} className="grid grid-cols-1 gap-4 min-[700px]:grid-cols-2">
-				{highlights.map((item) => (
+			<div
+				ref={highlightsRef}
+				className="grid grid-cols-1 border-t border-white/15 min-[760px]:grid-cols-3"
+			>
+				{highlights.map((item, index) => (
 					<div
 						key={item.value}
-						className="rounded-[20px] bg-linear-to-b from-white/8 to-white/4 p-6 shadow-[0_0.5px_0.5px_rgba(0,0,0,0.06),0_1px_1px_-0.5px_rgba(0,0,0,0.06),0_3px_3px_-1.5px_rgba(0,0,0,0.06),0_5px_5px_-2.5px_rgba(0,0,0,0.12),inset_0_0.5px_0.5px_rgba(255,255,255,0.08),inset_0_1px_3px_rgba(255,255,255,0.03),inset_0_-4px_12px_rgba(255,255,255,0.04)] backdrop-blur-md transition-colors duration-300 hover:from-white/12 hover:to-white/6"
+						className={`
+              min-w-0 border-b border-white/10 py-6
+              min-[760px]:border-b-0 min-[760px]:px-5
+              min-[760px]:first:pl-0
+              ${index > 0 ? 'min-[760px]:border-l min-[760px]:border-white/10' : ''}
+            `}
 					>
-						<p className="mb-2 font-apfel text-lg font-medium tracking-[-0.01em] text-[#FFFFFFB8]">
+						<span className="mb-4 block h-px w-6 bg-[#00de51]/70" />
+
+						<p className="mb-2 font-apfel text-xl font-medium tracking-tight text-[#FFFFFFD9] min-[900px]:text-2xl">
 							{item.value}
 						</p>
-						<p className="text-sm leading-relaxed text-[#FFFFFF8F]">{item.label}</p>
+
+						<p className="max-w-xs text-xs leading-relaxed text-[#FFFFFF80]">
+							{item.label}
+						</p>
 					</div>
 				))}
 			</div>

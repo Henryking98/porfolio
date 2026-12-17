@@ -8,10 +8,12 @@ import { SideRail } from '@/components/organisms/SideRail';
 import { WorkHighLights } from '@/components/sections/WorkHighLights';
 import { TechStack } from '@/components/sections/TechStack';
 import { Contact } from '@/components/sections/Contact';
-import { VideoBackground } from '@/components/molecules/VideoBackground';
 import { Testimonials } from '@/components/sections/Testimonial';
+import { HomeBackground } from '@/components/home/HomeBackground';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { formatClock } from '@/lib/format-date';
+import './homepage.css';
+import { Footer } from '@/components/sections/Footer';
 
 export default function Home() {
 	const now = useCurrentTime();
@@ -19,7 +21,7 @@ export default function Home() {
 
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip pb-18">
-			<VideoBackground />
+			<HomeBackground />
 			<div className="fixed left-0 top-0 z-40 h-svh w-[min(40vw,520px)] p-5 py-7.5 max-[1200px]:w-[42vw] max-[760px]:static max-[760px]:h-150 max-[760px]:w-full max-[760px]:p-0 max-[760px]:mb-6">
 				<ProfileCard />
 			</div>
@@ -50,6 +52,7 @@ export default function Home() {
 					<TechStack />
 					<Testimonials />
 					<Contact />
+                    <Footer />
 				</div>
 			</div>
 		</main>

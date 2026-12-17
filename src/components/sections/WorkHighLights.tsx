@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Sparkle } from 'lucide-react';
+import { BriefcaseBusiness } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -155,20 +155,16 @@ export function WorkHighLights() {
 							<div ref={badgeRef}>
 								<SectionBadge
 									label="Selected Work"
-									icon={Sparkle}
+									icon={BriefcaseBusiness}
 									iconClassName="text-[#00de51]"
 								/>
 							</div>
 							<h2
 								ref={headingRef}
-								className="font-apfel font-normal tracking-[-0.02em] leading-[1.2] mb-8 text-[#FFFFFFB8] text-[clamp(1.75rem,3.5vw,2.5rem)]"
-
-								// className="mt-5 max-w-2xl font-apfel text-[clamp(1.5rem,3vw,2rem)] font-normal leading-[1.2] tracking-[-0.02em] text-[#FFFFFFB8]"
+								className="mb-8 max-w-[17em] font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 							>
-								Different stacks, different problems — one principle: interfaces
-								should feel effortless.
-								{/* Three products. Different stacks. One standard — every interface has
-								to feel effortless. */}
+								Different challenges, different technologies — one goal: building
+								software that works.
 							</h2>
 						</div>
 					</div>

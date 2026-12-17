@@ -5,6 +5,24 @@ import { SectionBadge } from '../atom/SectionBadge';
 import { useTextReveal } from '@/hooks/useTextReveal';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
+const facts = [
+	{
+		term: 'Location',
+		value: 'Nigeria — Remote worldwide',
+		icon: MapPin,
+	},
+	{
+		term: 'Current focus',
+		value: 'Web & mobile product engineering',
+		icon: Target,
+	},
+	{
+		term: 'Availability',
+		value: 'Open to new opportunities',
+		icon: CircleDot,
+	},
+];
+
 export function About() {
 	const headingRef = useTextReveal<HTMLHeadingElement>();
 
@@ -13,99 +31,95 @@ export function About() {
 		start: 'top 96%',
 	});
 
-	const p1Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0 });
-	const p2Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.05 });
-	const p3Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.1 });
-	const p4Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.15 });
-	const p5Ref = useScrollReveal<HTMLParagraphElement>({ direction: 'bottom', delay: 0.2 });
+	const leadRef = useScrollReveal<HTMLParagraphElement>({
+		direction: 'bottom',
+		delay: 0,
+	});
 
-	const dlRef = useScrollReveal<HTMLDListElement>({ direction: 'bottom', delay: 0.25 });
+	const p2Ref = useScrollReveal<HTMLParagraphElement>({
+		direction: 'bottom',
+		delay: 0.05,
+	});
+
+	const p3Ref = useScrollReveal<HTMLParagraphElement>({
+		direction: 'bottom',
+		delay: 0.1,
+	});
+
+	const closingRef = useScrollReveal<HTMLParagraphElement>({
+		direction: 'bottom',
+		delay: 0.15,
+	});
+
+	const dlRef = useScrollReveal<HTMLDListElement>({
+		direction: 'bottom',
+		delay: 0.2,
+	});
 
 	return (
-		<div id="about" className="relative pt-5">
-			<div>
-				<div ref={badgeRef}>
-					<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
-				</div>
-
-				<h4
-					ref={headingRef}
-					className="font-apfel font-normal tracking-[-0.02em] leading-[1.2] mb-8 text-[#FFFFFFB8] text-[clamp(1.75rem,3.5vw,2.5rem)]"
-				>
-					I engineer digital experiences that work beyond the interface.
-				</h4>
-
-				<div className="text-[#FFFFFF8F] space-y-6 leading-relaxed">
-					<p ref={p1Ref}>
-						I approach frontend engineering as more than turning designs into functional
-						screens. I care about what happens behind every interaction — how data moves
-						through an application, how different parts of a system communicate, and how
-						the experience holds up when real users depend on it.
-					</p>
-
-					<p ref={p2Ref}>
-						Building a property rental mobile app that connects tenants, landlords,
-						agents, and lawyers means bringing multiple parts of the rental journey into
-						one product. Property discovery, map integration, rental requests,
-						messaging, voice and video calls, and digital document signing all have to
-						feel like a single coherent flow — not a stack of features stitched
-						together.
-					</p>
-
-					<p ref={p3Ref}>
-						I&apos;m drawn to products where state has to stay coherent under real
-						conditions — building a structured learning platform where lessons unlock
-						only after the previous one is completed, integrating an AI that evaluates
-						submitted answers as users progress, and wiring an AI-powered business
-						advisory chat that streams responses over SSE and draws on each user&apos;s
-						business context so the conversation feels ongoing rather than generic.
-					</p>
-
-					<p ref={p4Ref}>
-						My focus is on building maintainable, reliable, and intuitive products. I
-						pay attention to API integration, state management, asynchronous operations,
-						error handling, performance, and the small interactions that make software
-						feel dependable.
-					</p>
-
-					<p ref={p5Ref}>
-						I enjoy working with teams that value thoughtful engineering, clear
-						communication, maintainable code, and products built to solve meaningful
-						problems.
-					</p>
-				</div>
-
-				<dl ref={dlRef} className="mt-12 flex flex-col gap-6">
-					<div>
-						<dt className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FFFFFF5C] mb-2">
-							<MapPin size={12} aria-hidden="true" />
-							Location
-						</dt>
-						<dd className="text-base text-[#FFFFFFB8]">Nigeria — Remote worldwide</dd>
-					</div>
-
-					<div>
-						<dt className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FFFFFF5C] mb-2">
-							<Target size={12} aria-hidden="true" />
-							Current focus
-						</dt>
-						<dd className="text-base text-[#FFFFFFB8]">
-							Web & mobile product engineering
-						</dd>
-					</div>
-
-					<div>
-						<dt className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#FFFFFF5C] mb-2">
-							<CircleDot size={12} aria-hidden="true" />
-							Availability
-						</dt>
-						<dd className="inline-flex items-center gap-2 rounded-full bg-[#00de51]/10 border border-[#00de51]/30 px-3 py-1.5 text-sm font-medium text-[#00de51] mt-1">
-							<span className="relative size-2 rounded-full bg-[#00de51] after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-[#00de51] after:animate-[rippleFade_1.8s_ease-out_infinite]" />
-							Open to new opportunities
-						</dd>
-					</div>
-				</dl>
+		<div id="about" className="@container relative pt-16">
+			<div ref={badgeRef}>
+				<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
 			</div>
+
+			<h2
+				ref={headingRef}
+				className="mb-6 max-w-[17em] font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
+			>
+				I engineer digital experiences that work beyond the interface.
+			</h2>
+
+			<div className="space-y-6 text-base leading-relaxed text-[#FFFFFF8F]">
+				<p ref={leadRef}>
+					I see software engineering as more than writing code. It involves understanding
+					problems, thinking through different possibilities, and making decisions that
+					bring a system together in a meaningful way. I&apos;m interested in how technology
+					can be applied to solve practical problems and how good engineering can make
+					software more useful and dependable.
+				</p>
+
+				<p ref={p2Ref}>
+					I&apos;ve worked on products that involve different user roles, interconnected
+					workflows and real-time interactions. From property rental experiences that
+					bring multiple parties together to learning platforms with structured
+					progression and business applications with contextual conversations, I enjoy
+					working through the engineering challenges that make these products function as
+					complete experiences.
+				</p>
+
+				<p ref={p3Ref}>
+					In building these products, I pay attention to maintainable architecture,
+					thoughtful state management, reliable API integrations, asynchronous operations,
+					error handling and performance. I also value clear communication, continuous
+					learning and working with teams that care about writing good software and
+					solving meaningful problems.
+				</p>
+			</div>
+
+			<p
+				ref={closingRef}
+				className="mt-8 border-t border-white/10 pt-6 text-base leading-relaxed text-[#FFFFFF8F]"
+			>
+				I believe good engineering is about more than getting things working. It&apos;s
+				about making thoughtful decisions, building with purpose and creating products
+				people can depend on.
+			</p>
+
+			<dl
+				ref={dlRef}
+				className="mt-8 grid gap-6 rounded-xl border border-white/10 bg-[#121412] p-5 @min-[560px]:grid-cols-3"
+			>
+				{facts.map(({ term, value, icon: Icon }) => (
+					<div key={term} className="min-w-0">
+						<dt className="mb-2 flex items-center gap-2 text-xs text-white/45">
+							<Icon size={13} aria-hidden="true" />
+							{term}
+						</dt>
+
+						<dd className="text-sm leading-relaxed text-white/85">{value}</dd>
+					</div>
+				))}
+			</dl>
 		</div>
 	);
 }

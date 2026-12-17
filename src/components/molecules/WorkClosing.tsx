@@ -1,6 +1,7 @@
+
 'use client';
 
-import Link from "next/link";
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, forwardRef } from 'react';
 import gsap from 'gsap';
@@ -11,11 +12,12 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 	const labelRef = useRef<HTMLDivElement>(null);
 	const headingLinesRef = useRef<HTMLSpanElement[]>([]);
 	const descriptionRef = useRef<HTMLParagraphElement>(null);
-	const ctaRef = useRef<HTMLAnchorElement>(null);
+	const ctaRef = useRef<HTMLDivElement>(null);
 
 	// Bridge the forwarded ref to internal ref
 	const setRefs = (node: HTMLElement | null) => {
 		innerRef.current = node;
+
 		if (typeof ref === 'function') ref(node);
 		else if (ref) ref.current = node;
 	};
@@ -89,7 +91,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 				</div>
 
 				<h3 className="mb-6 font-apfel text-[clamp(2.75rem,6vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.055em] text-[#FFFFFFE0]">
-					<span className="block overflow-hidden pb-1">
+					<span className="block pb-1">
 						<span
 							ref={(el) => {
 								if (el) headingLinesRef.current[0] = el;
@@ -99,14 +101,15 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 							There&apos;s more to
 						</span>
 					</span>
-					<span className="block overflow-hidden pb-1">
+
+					<span className="block pb-1">
 						<span
 							ref={(el) => {
 								if (el) headingLinesRef.current[1] = el;
 							}}
 							className="block text-[#00de51]"
 						>
-							what I build.
+							what I build. See it in motion.
 						</span>
 					</span>
 				</h3>
@@ -115,20 +118,21 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 					ref={descriptionRef}
 					className="mb-9 max-w-lg text-[15px] leading-[1.85] tracking-[0.005em] text-[#FFFFFF8F]"
 				>
-					Explore the archive — shipped products, technical deep-dives, and the work
-					behind each decision.
+					Go beyond the screenshots. Explore the products, the details, and
+					the engineering behind the work in an interactive showcase.
 				</p>
 
-				<Link
-					ref={ctaRef}
-					href="/work"
-					className="magnetic cursor__hoverable group inline-flex items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-6 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
-				>
-					Explore all projects
-					<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
-						<ArrowUpRight size={18} />
-					</span>
-				</Link>
+				<div ref={ctaRef}>
+					<Link
+						href="/work"
+						className="magnetic cursor__hoverable group inline-flex items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-6 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
+					>
+						Enter the showcase
+						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
+							<ArrowUpRight size={18} />
+						</span>
+					</Link>
+				</div>
 			</div>
 		</article>
 	);

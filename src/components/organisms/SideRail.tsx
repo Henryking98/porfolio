@@ -34,10 +34,9 @@ interface LinkItem {
 }
 
 const railItem =
-	'cursor__hoverable grid h-10 w-10 place-items-center rounded-full border-0 bg-[#1c1c1c] text-[#696969] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#333]';
+	'cursor__hoverable grid h-10 w-10 place-items-center rounded-full bg-white/5 text-[#696969] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10';
 
-const glassSurface =
-	'bg-linear-to-b from-white/8 to-white/4 backdrop-blur-md shadow-[0px_0.5px_0.5px_0px_rgba(0,0,0,0.0588235294),0px_1px_1px_-0.5px_rgba(0,0,0,0.0588235294),0px_3px_3px_-1.5px_rgba(0,0,0,0.0588235294),0px_5px_5px_-2.5px_rgba(0,0,0,0.1215686275),0px_0.5px_0.5px_0px_rgba(255,255,255,0.0784313725)_inset,0px_1px_3px_0px_rgba(255,255,255,0.031372549)_inset,0px_-4px_12px_0px_rgba(255,255,255,0.0392156863)_inset]';
+const glassSurface = 'bg-white/5 backdrop-blur-md border border-white/10';
 
 export function SideRail({ links = railLinks }: SideRailProps) {
 	const theme = useThemeStore((s) => s.theme);
@@ -113,7 +112,11 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 				})}
 			</ul>
 
-			<a className={`${railItem} to-top magnetic`} href="#home" aria-label="Back to top">
+			<a
+				className={`${railItem} group to-top`}
+				href="#home"
+				aria-label="Back to top"
+			>
 				<ArrowUp
 					size={15}
 					className="text-[#FFFFFF5C] transition-colors duration-200 group-hover:text-[#00de51]"

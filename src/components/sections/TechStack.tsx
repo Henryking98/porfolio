@@ -1,8 +1,8 @@
 'use client';
 
 import type { ComponentType } from 'react';
-import { Sparkle } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { Radio, PenLine, Sparkles, Box, Layers } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
 	SiReact,
@@ -14,7 +14,8 @@ import {
 	SiPostgresql,
 	SiAppwrite,
 	SiStripe,
-	SiGit,
+	SiSocketdotio,
+	SiMapbox,
 } from 'react-icons/si';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -26,44 +27,74 @@ interface Tool {
 
 interface StackGroup {
 	category: string;
-	tools: Tool[];
 	summary: string;
+	tools: Tool[];
 }
 
 const stack: StackGroup[] = [
 	{
-		category: 'Frontend',
-		summary: 'Design systems, real-time UIs, performance-critical interfaces.',
+		category: 'Web & interfaces',
+		summary: 'Application architecture, interfaces, state management and performance.',
 		tools: [
 			{ name: 'React', Icon: SiReact },
 			{ name: 'Next.js', Icon: SiNextdotjs },
 			{ name: 'TypeScript', Icon: SiTypescript },
 			{ name: 'Tailwind', Icon: SiTailwindcss },
+			{ name: 'Zustand', Icon: Box },
 		],
 	},
 	{
 		category: 'Mobile',
-		summary: 'Cross-platform apps with native modules and real-time features.',
+		summary: 'Cross-platform applications and native capabilities.',
 		tools: [
 			{ name: 'React Native', Icon: SiReact },
 			{ name: 'Expo', Icon: SiExpo },
 		],
 	},
 	{
-		category: 'Backend & Tooling',
-		summary: 'APIs, real-time data, authentication, payments, and deployment.',
+		category: 'Backend & data',
+		summary: 'APIs, databases, authentication and application services.',
 		tools: [
 			{ name: 'Node.js', Icon: SiNodedotjs },
-			{ name: 'Postgres', Icon: SiPostgresql },
+			{ name: 'PostgreSQL', Icon: SiPostgresql },
 			{ name: 'Appwrite', Icon: SiAppwrite },
+		],
+	},
+	{
+		category: 'Real-time & integrations',
+		summary: 'Live communication, streaming, maps, payments and AI integrations.',
+		tools: [
+			{ name: 'SSE', Icon: Radio },
+			{ name: 'Socket.io', Icon: SiSocketdotio },
+			{ name: 'Mapbox', Icon: SiMapbox },
+			{ name: 'DocuSign', Icon: PenLine },
+			{ name: 'OpenAI', Icon: Sparkles },
 			{ name: 'Stripe', Icon: SiStripe },
-			{ name: 'Git', Icon: SiGit },
 		],
 	},
 ];
 
+// Technologies used in the selected projects.
+const projects = [
+	{
+		name: 'Property Rental',
+		tech: ['React Native', 'TypeScript', 'SSE', 'Socket.io', 'Mapbox', 'DocuSign'],
+	},
+	{
+		name: 'Course Platform',
+		tech: ['React', 'Next.js', 'TypeScript', 'SSE', 'OpenAI', 'Tailwind'],
+	},
+	{
+		name: 'Business Advisor',
+		tech: ['React', 'SSE', 'OpenAI', 'Tailwind', 'Zustand'],
+	},
+];
+
 export function TechStack() {
-	const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+	const [selected, setSelected] = useState<string | null>(null);
+	const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+	const used = projects.find((project) => project.name === selected)?.tech;
 
 	const badgeRef = useScrollReveal<HTMLDivElement>({
 		mode: 'toggle',
@@ -76,54 +107,50 @@ export function TechStack() {
 		delay: 0.1,
 	});
 
+	const descriptionRef = useScrollReveal<HTMLParagraphElement>({
+		mode: 'toggle',
+		start: 'top 96%',
+		delay: 0.2,
+	});
+
 	useEffect(() => {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		const ctx = gsap.context(() => {
-			cardRefs.current.forEach((card) => {
-				if (!card) return;
+			rowRefs.current.forEach((row) => {
+				if (!row) return;
 
-				const chips = card.querySelectorAll('[data-chip]');
-				const summary = card.querySelector('[data-summary]');
+				const chips = row.querySelectorAll('[data-chip]');
 
 				const tl = gsap.timeline({
 					scrollTrigger: {
-						trigger: card,
+						trigger: row,
 						start: 'top 85%',
 						toggleActions: 'play none none reverse',
 					},
 				});
 
 				tl.fromTo(
-					card,
-					{ opacity: 0, y: 40 },
-					{ opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+					row,
+					{ opacity: 0, y: 24 },
+					{
+						opacity: 1,
+						y: 0,
+						duration: 0.5,
+						ease: 'power3.out',
+					},
+				).fromTo(
+					chips,
+					{ opacity: 0, y: 8 },
+					{
+						opacity: 1,
+						y: 0,
+						duration: 0.35,
+						ease: 'power2.out',
+						stagger: 0.04,
+					},
+					'<0.15',
 				);
-
-				if (chips.length > 0) {
-					tl.fromTo(
-						chips,
-						{ opacity: 0, y: 8, scale: 0.9 },
-						{
-							opacity: 1,
-							y: 0,
-							scale: 1,
-							duration: 0.35,
-							ease: 'power2.out',
-							stagger: 0.04,
-						},
-						'<0.15',
-					);
-				}
-
-				if (summary) {
-					tl.fromTo(
-						summary,
-						{ opacity: 0, y: 8 },
-						{ opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-						'<0.1',
-					);
-				}
 			});
 		});
 
@@ -131,63 +158,98 @@ export function TechStack() {
 	}, []);
 
 	return (
-		<section id="tech-stack" className="relative">
+		<section id="tech-stack" className="@container relative">
 			<div className="pt-18">
 				<div ref={badgeRef}>
-					<SectionBadge
-						label="Tech Stack"
-						icon={Sparkle}
-						iconClassName="text-[#00de51]"
-					/>
+					<SectionBadge label="Tech Stack" icon={Layers} iconClassName="text-[#00de51]" />
 				</div>
 
 				<h2
 					ref={headingRef}
-					className="font-apfel font-medium text-[clamp(2rem,4vw,2.75rem)] leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8] mt-6 mb-12 text-balance"
+					className="mb-6 max-w-[17em] text-balance font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 				>
-					The tools behind the work.
+					The technology behind what I build.
 				</h2>
 
-				<div className="flex flex-col gap-6">
-					{stack.map((group, index) => (
-						<div
-							key={group.category}
-							ref={(el) => {
-								cardRefs.current[index] = el;
-							}}
-							className="rounded-[24px] bg-linear-to-b from-white/8 to-white/4 p-6 shadow-[0_0.5px_0.5px_rgba(0,0,0,0.06),0_1px_1px_-0.5px_rgba(0,0,0,0.06),0_3px_3px_-1.5px_rgba(0,0,0,0.06),0_5px_5px_-2.5px_rgba(0,0,0,0.12),inset_0_0.5px_0.5px_rgba(255,255,255,0.08),inset_0_1px_3px_rgba(255,255,255,0.03),inset_0_-4px_12px_rgba(255,255,255,0.04)] backdrop-blur-md"
-						>
-							<p className="text-xs font-medium uppercase tracking-[0.12em] text-[#FFFFFF5C] mb-4">
+				<p ref={descriptionRef} className="mb-5 text-base leading-relaxed text-[#FFFFFF8F]">
+					A closer look at the technologies used to bring these products to life.
+				</p>
+
+				<div className="mb-10 flex flex-wrap gap-2">
+					{projects.map(({ name }) => {
+						const isSelected = selected === name;
+
+						return (
+							<button
+								key={name}
+								type="button"
+								aria-pressed={isSelected}
+								onClick={() => setSelected(isSelected ? null : name)}
+								className={`cursor__hoverable rounded-full border px-4 py-2 text-sm transition-all duration-200 ${
+									isSelected
+										? 'border-[#00de51]/50 bg-[#00de51]/10 text-white'
+										: 'border-white/15 text-white/70 hover:border-white/30 hover:bg-white/5 hover:text-white'
+								}`}
+							>
+								{name}
+							</button>
+						);
+					})}
+				</div>
+
+				<div aria-live="polite" className="sr-only">
+					{selected
+						? `Showing technologies used in ${selected}.`
+						: 'Showing all technologies.'}
+				</div>
+
+				{stack.map((group, index) => (
+					<div
+						key={group.category}
+						ref={(el) => {
+							rowRefs.current[index] = el;
+						}}
+						className="grid gap-4 border-t border-white/10 py-7 @min-[560px]:grid-cols-[13rem_1fr] @min-[560px]:gap-8"
+					>
+						<div>
+							<h3 className="mb-2 font-apfel text-xl font-medium text-[#FFFFFFD9]">
 								{group.category}
-							</p>
+							</h3>
 
-							<div className="flex flex-wrap gap-2 mb-4">
-								{group.tools.map((tool) => {
-									const Icon = tool.Icon;
-									return (
-										<div
-											key={tool.name}
-											data-chip
-											className="group flex items-center gap-2 rounded-full bg-white/4 border border-white/8 px-3 py-1.5 transition-colors duration-200 hover:bg-white/8 hover:border-[#00de51]/30"
-										>
-											<Icon
-												size={16}
-												className="text-[#FFFFFF8F] opacity-80 group-hover:opacity-100 group-hover:text-[#00de51] transition-all duration-200"
-											/>
-											<span className="text-sm text-[#FFFFFFB8]">
-												{tool.name}
-											</span>
-										</div>
-									);
-								})}
-							</div>
-
-							<p data-summary className="text-sm text-[#FFFFFF8F] leading-relaxed">
+							<p className="max-w-xs text-sm leading-relaxed text-white/50">
 								{group.summary}
 							</p>
 						</div>
-					))}
-				</div>
+
+						<ul className="flex flex-wrap content-start gap-2">
+							{group.tools.map(({ name, Icon }) => {
+								const isUsed = used?.includes(name);
+								const isDimmed = Boolean(used && !isUsed);
+
+								return (
+									<li key={name} data-chip>
+										<span
+											className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all duration-300 ${
+												isUsed
+													? 'border-[#00de51]/50 bg-[#00de51]/10 text-white'
+													: 'border-white/10 text-white/75'
+											} ${isDimmed ? 'opacity-30' : 'opacity-100'}`}
+										>
+											<Icon
+												size={15}
+												className={
+													isUsed ? 'text-[#00de51]' : 'text-white/50'
+												}
+											/>
+
+											{name}
+										</span>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				))}
 			</div>
 		</section>
 	);

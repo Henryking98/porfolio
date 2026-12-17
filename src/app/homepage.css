@@ -1,0 +1,48 @@
+/* Homepage-only styles. Isolated from globals.css (shared with the /work showroom). */
+
+/* Film grain overlay */
+.hp-grain {
+	position: fixed;
+	inset: 0;
+	z-index: 9990;
+	pointer-events: none;
+	opacity: 0.05;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* Ambient glow blobs (slow drift) */
+.hp-glow {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(60px);
+	will-change: transform;
+}
+
+.hp-glow-top {
+	top: -15%;
+	left: -10%;
+	width: 55vw;
+	height: 55vw;
+	background: radial-gradient(circle, rgba(0, 222, 81, 0.055) 0%, transparent 70%);
+	animation: hp-drift 24s ease-in-out infinite;
+}
+
+.hp-glow-bottom {
+	bottom: -20%;
+	right: -15%;
+	width: 50vw;
+	height: 50vw;
+	background: radial-gradient(circle, rgba(120, 130, 145, 0.05) 0%, transparent 70%);
+	animation: hp-drift 28s ease-in-out infinite reverse;
+}
+
+@keyframes hp-drift {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	50% {
+		transform: translate3d(2%, -2%, 0) scale(1.05);
+	}
+}
+

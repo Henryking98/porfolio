@@ -14,8 +14,8 @@ export function useMagneticEffects(_ref: RefObject<HTMLElement | null>) {
 
 			const rect = target.getBoundingClientRect();
 			gsap.to(target, {
-				x: ((e.clientX - rect.left) / target.offsetWidth - 0.5) * 30,
-				y: ((e.clientY - rect.top) / target.offsetHeight - 0.5) * 30,
+				x: ((e.clientX - rect.left) / target.offsetWidth - 0.5) * 16,
+				y: ((e.clientY - rect.top) / target.offsetHeight - 0.5) * 16,
 				duration: 0.4,
 				ease: 'power2.out',
 			});
