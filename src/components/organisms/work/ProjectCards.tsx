@@ -68,13 +68,13 @@ export function ProjectCards() {
 
 							<Link
 								href={p.href}
-								aria-label={`Explore ${p.title}`}
-								className="cursor__hoverable group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.035] py-2 pl-4 pr-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#FFFFFFA6] transition-colors hover:text-[#00de51] underline-offset-[6px]"
+								aria-label={`View ${p.title}`}
+								className="cursor__hoverable group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.035] py-1.5 pl-3.5 pr-2 text-[10px] font-medium uppercase tracking-[0.08em] text-[#FFFFFFA6] transition-colors hover:text-[#00de51]"
 							>
-								Explore
-								<span className="grid size-7 place-items-center rounded-full border border-white/12 bg-white/4.5">
+								View Project
+								<span className="grid size-6 place-items-center rounded-full border border-white/12 bg-white/4.5">
 									<ArrowUpRight
-										size={14}
+										size={12}
 										className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
 									/>
 								</span>

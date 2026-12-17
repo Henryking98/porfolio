@@ -7,6 +7,7 @@ import { useWorkStore } from '@/stores/workStore';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Separator } from '../ui/separator';
+import { PillButton } from '../atom/PillButton';
 
 export function ProjectSidebar() {
 	const activeProject = useWorkStore((s) => s.activeProject);
@@ -271,30 +272,18 @@ export function ProjectSidebar() {
 									<Separator className="my-6 h-px bg-[#FFFFFF20]" />
 
 									{/* Actions */}
-									<div className="flex flex-wrap items-center gap-2">
-										<a
-											href={project.href}
-											aria-label={`View ${project.title}`}
-											className="cursor__hoverable group flex aspect-square h-10 items-center justify-center rounded-full bg-[#00de51] transition-transform duration-200 hover:scale-105"
-										>
-											<ArrowUpRight
-												size={18}
-												className="text-[#0F0F0F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-											/>
-										</a>
-
-										<a
-											href={project.href}
-											className="magnetic cursor__hoverable flex h-10 items-center justify-center rounded-[28px] bg-[#00de51] px-5 text-sm font-medium text-[#0F0F0F]! transition-all duration-200 hover:bg-[#00de51]/90"
-										>
-											Read Case Study
-										</a>
+									<div className="flex flex-wrap items-center gap-5">
+										<PillButton href={project.href}>View Projects</PillButton>
 
 										<a
 											href="#contact"
-											className="cursor__hoverable ml-3.5 flex items-center gap-3 text-sm text-[#b8c5cf] transition-colors duration-200 hover:text-white"
+											className="cursor__hoverable group inline-flex items-center gap-2 text-sm text-[#b8c5cf] transition-colors duration-300 hover:text-white"
 										>
 											Let&apos;s talk
+											<ArrowUpRight
+												size={14}
+												className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+											/>
 										</a>
 									</div>
 								</div>
