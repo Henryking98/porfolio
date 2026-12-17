@@ -15,7 +15,7 @@ export function ProjectCards() {
 	return (
 		<main
 			id="projects-grid"
-			className="relative z-10 mx-auto flex w-full max-w-[1540px] flex-col gap-20 px-[4%] py-20 pb-40 lg:py-28"
+			className="relative z-10 mx-auto flex w-full max-w-[1540px] flex-col gap-24 px-[5%] py-24 pb-40 sm:gap-28 sm:px-[6%] lg:gap-36 lg:py-32 lg:pb-48"
 		>
 			{projects.map((p) => (
 				<article
@@ -27,7 +27,7 @@ export function ProjectCards() {
 						width: 'min(100%, 632px)',
 					}}
 				>
-					<div className="card-thumb relative mb-7 overflow-hidden rounded-lg">
+					<div className="card-thumb relative mb-7 overflow-hidden rounded-2xl sm:mb-8">
 						<Link
 							href={p.href}
 							aria-label={`Open ${p.title}`}
@@ -46,6 +46,7 @@ export function ProjectCards() {
 										transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
 									}}
 								/>
+
 								<div className="card-image-wrap absolute inset-0">
 									<Image
 										src={p.image}
@@ -59,25 +60,28 @@ export function ProjectCards() {
 						</Link>
 					</div>
 
-					<div className="card-info flex flex-col gap-4">
-						<div className="flex items-start justify-between gap-6">
-							<h2 className="font-apfel text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-tight tracking-[-0.02em] text-[#FFFFFFB8]">
+					<div className="card-info flex flex-col gap-4 sm:gap-5">
+						<div className="flex items-center justify-between gap-4">
+							<h2 className="font-apfel text-[clamp(1.4rem,2.4vw,1.85rem)] font-medium leading-[1.1] tracking-[-0.035em] text-[#FFFFFFD9]">
 								{p.title}
 							</h2>
 
 							<Link
 								href={p.href}
-								className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs uppercase tracking-[0.15em] text-[#FFFFFF8F] transition-colors hover:text-[#00de51] hover:underline underline-offset-[6px]"
+								aria-label={`Explore ${p.title}`}
+								className="cursor__hoverable group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.035] py-2 pl-4 pr-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#FFFFFFA6] transition-colors hover:text-[#00de51] underline-offset-[6px]"
 							>
 								Explore
-								<ArrowUpRight
-									size={14}
-									className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-								/>
+								<span className="grid size-7 place-items-center rounded-full border border-white/12 bg-white/4.5">
+									<ArrowUpRight
+										size={14}
+										className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+									/>
+								</span>
 							</Link>
 						</div>
 
-						<p className="max-w-xl text-sm leading-relaxed text-[#FFFFFF8F]">
+						<p className="max-w-xl text-[14px] leading-[1.85] tracking-[0.005em] text-[#FFFFFF85] sm:text-[15px]">
 							{p.description}
 						</p>
 					</div>

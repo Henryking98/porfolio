@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { ArrowDown, CircleDot } from 'lucide-react';
+import { ArrowDown, BriefcaseBusiness } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -151,7 +151,7 @@ export function WorkIntro() {
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
 				{projects.map((src, i) => (
 					<div
-						key={i}                             
+						key={i}
 						className="ft absolute left-0 top-0 h-33.5 w-50 overflow-hidden rounded-lg will-change-transform"
 						style={{ opacity: 0 }}
 					>
@@ -173,7 +173,7 @@ export function WorkIntro() {
 			<div className="relative z-30 mt-6 flex justify-center">
 				<SectionBadge
 					label="Selected work"
-					icon={CircleDot}
+					icon={BriefcaseBusiness}
 					iconClassName="text-[#00de51]"
 				/>
 			</div>

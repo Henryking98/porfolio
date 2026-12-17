@@ -8,50 +8,79 @@ export function WorkOutro() {
 	return (
 		<section
 			id="work-outro"
-			className="relative z-10 mx-auto w-full max-w-[1540px] px-[4%] pb-32 pt-40"
+			className="relative z-10 mx-auto w-full max-w-[1540px] px-[4%] pb-24 pt-16 max-[760px]:pb-16 max-[760px]:pt-12"
 		>
-			{/* ── Top: label ── */}
 			<div id="work-outro-badge" className="flex justify-center">
-				<SectionBadge label="The work" icon={CircleDot} iconClassName="text-[#00de51]" />
+				<SectionBadge
+					label="Beyond the projects"
+					icon={CircleDot}
+					iconClassName="text-[#00de51]"
+				/>
 			</div>
 
-			<p className="mx-auto mt-12 max-w-3xl text-center font-apfel text-[clamp(1.75rem,3.5vw,2.5rem)] font-normal leading-[1.2] tracking-[-0.02em] text-[#FFFFFFB8]">
-				Anyone can make something work once. The craft is in what happens the thousandth
-				time — when the data is messy, the network is slow, and the interface has to stay
-				honest.
-			</p>
+			<div className="mx-auto max-w-3xl text-center max-[760px]:mt-10">
+				<h2 className="mb-4 font-apfel text-[clamp(1.5rem,2.5vw,2rem)] font-medium leading-tight tracking-[-0.02em] text-[#FFFFFFB8]">
+					From idea to dependable product.
+				</h2>
 
-			{/* ── Divider ── */}
-			<div className="my-24 flex items-center gap-4">
-				<span aria-hidden className="h-px flex-1 bg-[#FFFFFF14]" />
-				<span aria-hidden className="text-lg leading-none text-[#FFFFFF40]">
-					×
-				</span>
-				<span aria-hidden className="h-px flex-1 bg-[#FFFFFF14]" />
+				<p className="text-base leading-[1.9] text-[#FFFFFF8F] max-[760px]:text-sm">
+					Good ideas deserve more than a working prototype. They deserve thoughtful
+					engineering, careful execution, and the attention needed to become products
+					people can depend on.
+				</p>
 			</div>
 
-			{/* ── CTA ── */}
-			<div className="flex items-end justify-between gap-12 max-[760px]:flex-col max-[760px]:items-start">
-				<div className="max-w-3xl">
-					<p className="mb-6 text-xs uppercase tracking-widest text-[#FFFFFF5C]">
-						Let&apos;s build work that inspires
-					</p>
-					<h2 className="font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
-						Let&apos;s turn the idea into the interface.
-					</h2>
+			<div className="mt-20 border-y border-white/10 py-10 max-[760px]:mt-14 max-[760px]:py-8">
+				<div className="flex items-center justify-between gap-8 max-[760px]:flex-col max-[760px]:items-start">
+					<div className="max-w-2xl">
+						<p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FFFFFF55]">
+							Have a project worth exploring?
+						</p>
+
+						<h2 className="font-apfel text-[clamp(1.8rem,3.5vw,2.75rem)] font-medium leading-tight tracking-tight text-[#FFFFFFB8]">
+							Let&apos;s build something meaningful.
+						</h2>
+
+						<p className="mt-4 max-w-xl text-sm leading-relaxed text-[#FFFFFF80]">
+							I enjoy working through interesting problems and turning ideas into
+							useful, dependable software.
+						</p>
+					</div>
+
+					<Link
+						href="/#contact"
+						className="cursor__hoverable magnetic group inline-flex shrink-0 items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-5 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
+					>
+						Let&apos;s talk about your project
+						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#090A09] transition-transform duration-300 group-hover:rotate-45">
+							<ArrowUpRight size={17} />
+						</span>
+					</Link>
 				</div>
+			</div>
 
-				<div className="flex shrink-0 flex-col items-start gap-4 max-[760px]:pt-4">
+			<div className="flex items-center justify-between border-t border-white/10 pt-6 text-[11px] text-[#FFFFFF55] max-[560px]:flex-wrap max-[560px]:gap-4">
+				<p>Thoughtfully built. Intentionally engineered.</p>
+
+				<div className="flex items-center gap-5">
 					<Link
 						href="/"
-						className="group inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#FFFFFF8F] transition-colors hover:text-[#00de51]"
+						className="transition-colors hover:text-white/80 cursor__hoverable"
 					>
-						Back to home
-						<ArrowUpRight
-							size={14}
-							className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-						/>
+						Back to portfolio <span className="ml-1">↗</span>
 					</Link>
+
+					<button
+						type="button"
+						onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+						aria-label="Back to top"
+						className="cursor__hoverable magnetic group grid size-9 place-items-center rounded-full border border-white/10 bg-white/3 text-[#FFFFFF80] transition-all duration-300 hover:border-[#00de51]/40 hover:bg-[#00de51]/10 hover:text-[#00de51]"
+					>
+						<ArrowUpRight
+							size={15}
+							className="-rotate-45 transition-transform duration-300 group-hover:-translate-y-0.5"
+						/>
+					</button>
 				</div>
 			</div>
 		</section>

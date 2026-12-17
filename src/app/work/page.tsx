@@ -8,10 +8,29 @@ import { WorkOutro } from '@/components/organisms/work/WorkOutro';
 
 export default function WorksPage() {
 	return (
-		<main className="relative min-h-screen w-full overflow-x-clip">
+		<main className="relative min-h-screen w-full overflow-x-clip bg-[#090A09]">
+			{/* Work-specific ambient background */}
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+			>
+				{/* Upper green ambient light */}
+				<div className="absolute top-[-12%] left-[-18%] h-212.5 w-212.5 rounded-full bg-[radial-gradient(circle,rgba(0,222,81,0.025)_0%,rgba(0,222,81,0.008)_42%,transparent_72%)] blur-[100px]" />
+
+				{/* Lower neutral ambient light */}
+				<div className="absolute top-[42%] right-[-25%] h-225 w-225 rounded-full bg-[radial-gradient(circle,rgba(135,145,135,0.025)_0%,rgba(135,145,135,0.007)_45%,transparent_72%)] blur-[110px]" />
+
+				{/* Subtle green light near the lower section */}
+				<div className="absolute bottom-[-5%] left-[-20%] h-175 w-175 rounded-full bg-[radial-gradient(circle,rgba(0,222,81,0.015)_0%,transparent_70%)] blur-[100px]" />
+
+				{/* Overall tonal depth */}
+				<div className="absolute inset-0 bg-linear-to-b from-transparent via-[#090A09]/6 to-[#090A09]/25" />
+			</div>
+
 			<WorkIntro />
 			<ProjectCards />
 			<WorkOutro />
+
 			<CardWaveCanvas />
 			<LineCanvas />
 		</main>

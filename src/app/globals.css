@@ -281,7 +281,7 @@ button {
 
 #header-dot {
 	clip-path: circle(50%);
-	background: #080808;
+	background: #090A09;
 	transform-origin: 50%;
 	z-index: -1;
 	pointer-events: none;
