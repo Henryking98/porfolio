@@ -5,32 +5,16 @@ export type Dot = { dotX: number; dotY: number; el?: HTMLElement };
 export type LinePoint = { x: number; y: number; t: number; nx?: number; ny?: number };
 
 const SEGMENT_STEPS = 16;
+const SPREAD_FACTOR = 0.14;
 
 export function buildLinePoints(
 	dots: Dot[],
 	originX: number,
 	originY: number,
 	canvasWidth: number,
-	viewportLeft = 0,
 	progressStartY = originY,
 	progressEndY = dots[dots.length - 1]?.dotY ?? originY + 1,
 ): [LinePoint[], LinePoint[], LinePoint[]] {
-	const spread = 0.15 + Math.random() * 0.13;
-	const makeTriple = () => {
-		const base = 0.15 + Math.random() * 0.13;
-		const offsets = [
-			base,
-			base + (Math.random() * 2 - 1) * spread,
-			base + (Math.random() * 2 - 1) * spread,
-		].sort((a, b) => a - b);
-
-		for (let i = 1; i < offsets.length; i++) {
-			offsets[i] = Math.max(offsets[i], offsets[i - 1] + 0.12);
-		}
-
-		return offsets;
-	};
-
 	const anchorSets: [Dot[], Dot[], Dot[]] = [
 		[{ dotX: originX, dotY: originY }],
 		[{ dotX: originX, dotY: originY }],
@@ -38,14 +22,17 @@ export function buildLinePoints(
 	];
 	let previousY = originY;
 
-	for (const dot of dots) {
-		const [n1, n2, n3] = makeTriple();
+	for (let dotIndex = 0; dotIndex < dots.length; dotIndex++) {
+		const dot = dots[dotIndex];
 		const midY = previousY + (dot.dotY - previousY) * 0.5;
-		const ratios = [n1, n2, n3];
+		const spreadRange = canvasWidth * SPREAD_FACTOR;
 
 		for (let i = 0; i < anchorSets.length; i++) {
-			const baseX = viewportLeft + canvasWidth * ratios[i];
+			// Spread around the dot for ALL cards (including the last).
+			const offset = (i - 1) * spreadRange;
+			const baseX = dot.dotX + offset;
 			const midX = baseX + (dot.dotX - baseX) * 0.3;
+
 			anchorSets[i].push({ dotX: midX, dotY: midY }, dot);
 		}
 
@@ -60,7 +47,6 @@ export function buildLinePoints(
 			const before = anchors[Math.max(0, index - 1)];
 			const after = anchors[Math.min(anchors.length - 1, index + 1)];
 			const dy = after.dotY - before.dotY;
-            // return Math.abs(dy) > 0.001 ? ((after.dotX - before.dotX) / dy) * 0.5 : 0;
 			return Math.abs(dy) > 0.001 ? (after.dotX - before.dotX) / dy : 0;
 		};
 
@@ -104,9 +90,5 @@ export function buildLinePoints(
 		return points;
 	};
 
-	return [
-		toLinePoints(anchorSets[0]),
-		toLinePoints(anchorSets[1]),
-		toLinePoints(anchorSets[2]),
-	];
+	return [toLinePoints(anchorSets[0]), toLinePoints(anchorSets[1]), toLinePoints(anchorSets[2])];
 }

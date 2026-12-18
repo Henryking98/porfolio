@@ -18,6 +18,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			touchMultiplier: 1.5,
 		});
 
+		// Exposed Lenis globally so other components (e.g. LineCanvas on resize)
+		// can call scrollTo without depending on the provider directly.
+		(window as unknown as { lenis?: Lenis }).lenis = lenis;
+
 		lenis.on('scroll', ScrollTrigger.update);
 
 		const tick = (time: number) => lenis.raf(time * 1000);
@@ -49,7 +53,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			lenis.scrollTo(element as HTMLElement, {
 				offset: -20,
 				duration,
-				easing: (t) => 1 - Math.pow(1 - t, 3), 
+				easing: (t) => 1 - Math.pow(1 - t, 3),
 			});
 		}
 		document.addEventListener('click', handleAnchorClick);
@@ -62,6 +66,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			gsap.ticker.remove(tick);
 			lenis.off('scroll', ScrollTrigger.update);
 			lenis.destroy();
+			delete (window as unknown as { lenis?: Lenis }).lenis;
 		};
 	}, []);
 

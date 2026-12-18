@@ -51,7 +51,7 @@ export function LineCanvas() {
 						layout.origin.x,
 						layout.origin.y,
 						w,
-						window.scrollX,
+						// window.scrollX,
 						layout.origin.y,
 						layout.scrollEnd,
 					)
@@ -178,11 +178,40 @@ export function LineCanvas() {
 			raf = requestAnimationFrame(draw);
 		};
 		const timer = setTimeout(init, 600);
-		const onResize = () => measure();
+
+		// Debounce resize — wait until resize settles, then re-measure
+		// and scroll the user back to the pin release so the reveal replays.
+		let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+		const onResize = () => {
+			if (resizeTimer) clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(() => {
+				measure();
+				if (layout) {
+					const lenis = (
+						window as unknown as {
+							lenis?: {
+								scrollTo: (
+									y: number,
+									opts?: { immediate?: boolean; duration?: number },
+								) => void;
+							};
+						}
+					).lenis;
+					// Scroll all the way to the top — full replay from the intro
+					if (lenis?.scrollTo) {
+						lenis.scrollTo(0, { duration: 1.4 });
+					} else {
+						window.scrollTo({ top: 0, behavior: 'smooth' });
+					}
+				}
+				resizeTimer = null;
+			}, 150);
+		};
 		window.addEventListener('resize', onResize);
 
 		return () => {
 			clearTimeout(timer);
+			if (resizeTimer) clearTimeout(resizeTimer);
 			window.removeEventListener('resize', onResize);
 			cancelAnimationFrame(raf);
 		};
@@ -207,3 +236,4 @@ export function LineCanvas() {
 		</>
 	);
 }
+

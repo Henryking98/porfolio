@@ -38,7 +38,7 @@ export class CardWave {
 	curWAmt = 0;
 	curWaveT = 0;
 
-	// ── NEW: line-driven reveal ──
+	// ──line-driven reveal ──
 	revealed = false;
 	alphaCurrent = 0;
 	alphaTarget = 0;
@@ -90,7 +90,7 @@ export class CardWave {
 		const material = new THREE.ShaderMaterial({
 			uniforms: {
 				map: { value: texture },
-				alpha: { value: 0 }, // ← start invisible
+				alpha: { value: 0 }, // start invisible
 				uSize: { value: new THREE.Vector2(w, h) },
 				uRadius: { value: 8 },
 			},
@@ -107,10 +107,15 @@ export class CardWave {
 		this.updatePosition();
 	}
 
-	// ── NEW: called from LineCanvas when line reaches/retreats past dot ──
+	// ── called from LineCanvas when line reaches/retreats past dot ──
 	setRevealed(value: boolean) {
 		this.revealed = value;
 		this.alphaTarget = value ? 1 : 0;
+
+		// When revealing (line arrives at dot), also start the intro wave.
+		if (value && this.texReady && !this.running && !this.hover) {
+			this.runIntro();
+		}
 	}
 
 	bindHover() {
@@ -186,7 +191,7 @@ export class CardWave {
 	tick(now: number): boolean {
 		if (!this.mesh || !this.texReady) return false;
 
-		// ── NEW: smoothly drive alpha toward target ──
+		// ── smoothly drive alpha toward target ──
 		let alphaChanged = false;
 		if (Math.abs(this.alphaCurrent - this.alphaTarget) > 0.001) {
 			this.alphaCurrent += (this.alphaTarget - this.alphaCurrent) * 0.08;
