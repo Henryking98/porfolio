@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface UseStaggerRevealOptions {
 	distance?: number;
 	scale?: number;
