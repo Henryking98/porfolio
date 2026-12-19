@@ -1,0 +1,341 @@
+'use client';
+
+import { useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { Project } from '@/lib/projects';
+import { Separator } from '@/components/ui/separator';
+import { WorkTabs } from './WorkTabs';
+
+gsap.registerPlugin(ScrollTrigger);
+
+type WorkDetailProps = {
+	project: Project;
+	prev: Project | null;
+	next: Project | null;
+};
+
+function galleryAspect(aspect: string): string {
+	switch (aspect) {
+		case 'portrait':
+			return '3 / 4';
+		case 'landscape':
+			return '16 / 10';
+		case 'square':
+			return '1 / 1';
+		case 'tall':
+			return '9 / 16';
+		case 'wide':
+			return '21 / 9';
+		default:
+			return '4 / 3';
+	}
+}
+
+export function WorkDetail({ project, prev, next }: WorkDetailProps) {
+	const asideRef = useRef<HTMLElement>(null);
+	const galleryRef = useRef<HTMLDivElement>(null);
+
+	useGSAP(() => {
+		const aside = asideRef.current;
+		const gallery = galleryRef.current;
+		if (!aside || !gallery) return;
+
+		// Pin the aside when its bottom reaches the viewport bottom.
+		// Release when the gallery's bottom reaches the viewport bottom.
+		// Desktop only — on mobile the layout stacks vertically.
+		const mm = gsap.matchMedia();
+
+		mm.add('(min-width: 901px)', () => {
+			const st = ScrollTrigger.create({
+				trigger: aside,
+				start: 'bottom bottom',
+				endTrigger: gallery,
+				end: 'bottom bottom',
+				pin: aside,
+				pinSpacing: false,
+				anticipatePin: 1,
+				invalidateOnRefresh: true,
+			});
+
+			return () => {
+				st.kill();
+			};
+		});
+
+		return () => {
+			mm.revert();
+		};
+	}, []);
+
+	return (
+		<main className="relative isolate min-h-screen w-full bg-[#090A09]">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+			>
+				<div className="absolute top-[-12%] left-[-18%] h-212.5 w-212.5 rounded-full bg-[radial-gradient(circle,rgba(0,222,81,0.025)_0%,rgba(0,222,81,0.008)_42%,transparent_72%)] blur-[100px]" />
+
+				<div className="absolute top-[42%] right-[-25%] h-225 w-225 rounded-full bg-[radial-gradient(circle,rgba(135,145,135,0.025)_0%,rgba(135,145,135,0.007)_45%,transparent_72%)] blur-[110px]" />
+
+				<div className="absolute bottom-[-5%] left-[-20%] h-175 w-175 rounded-full bg-[radial-gradient(circle,rgba(0,222,81,0.015)_0%,transparent_70%)] blur-[100px]" />
+
+				<div className="absolute inset-0 bg-linear-to-b from-transparent via-[#090A09]/6 to-[#090A09]/25" />
+			</div>
+
+			{/* Main two-column layout */}
+			<div className="relative z-10 mx-auto grid w-full max-w-[1700px] grid-cols-[minmax(300px,0.36fr)_minmax(0,0.64fr)] items-start gap-10 px-8 max-[1100px]:gap-7 max-[900px]:grid-cols-1 max-[900px]:gap-10">
+				<aside
+					ref={asideRef}
+					className="flex flex-col justify-between py-10 max-[900px]:static max-[900px]:h-auto max-[900px]:py-8"
+				>
+					<div className="pr-2">
+						{/* Header */}
+						<div className="flex flex-col items-start gap-8">
+							<Link
+								href="/"
+								aria-label="Back to portfolio"
+								className="inline-flex cursor__hoverable"
+							>
+								<Image
+									src="/assets/images/logo2.png"
+									alt="Portfolio"
+									width={42}
+									height={42}
+									priority
+									className="h-9 w-auto object-contain"
+								/>
+							</Link>
+
+							<Link
+								href="/work"
+								className="group inline-flex cursor__hoverable items-center gap-2 text-xs! font-normal uppercase tracking-[0.08em] text-[#FFFFFF70] transition-colors duration-300 hover:text-[#00de51]"
+							>
+								<ArrowLeft
+									size={12}
+									strokeWidth={1.5}
+									className="transition-transform duration-300 group-hover:-translate-x-1"
+								/>
+								Back to work
+							</Link>
+
+							<Separator className="w-full bg-white/15" />
+						</div>
+
+						{/* Project identity */}
+						<div className="mt-12">
+							<h1 className="font-apfel text-[clamp(2rem,3.5vw,3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
+								{project.title}
+							</h1>
+
+							<p className="mt-3 max-w-md text-sm leading-relaxed text-[#FFFFFF8F]">
+								{project.tagline}
+							</p>
+						</div>
+
+						{project.websiteUrl && (
+							<a
+								href={project.websiteUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group mt-6 inline-flex cursor__hoverable items-center gap-2 rounded-full border border-white/15 bg-white/3 px-4 py-2.5 text-xs font-medium text-[#FFFFFFB8] transition-all duration-300 hover:border-[#00de51]/40 hover:bg-[#00de51]/6 hover:text-white"
+							>
+								Visit Website
+								<ArrowUpRight
+									size={14}
+									strokeWidth={1.5}
+									className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+								/>
+							</a>
+						)}
+
+						{/* Role and contributions */}
+						{project.role.length > 0 && (
+							<div className="mt-9">
+								<p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
+									ROLE & CONTRIBUTIONS
+								</p>
+
+								<ul className="space-y-2">
+									{project.role.map((role) => (
+										<li
+											key={role}
+											className="cursor__hoverable flex items-center gap-2 text-xs text-[#FFFFFF8F]"
+										>
+											<span className="h-1 w-1 shrink-0 rounded-full bg-[#00de51]/60" />
+											{role}
+										</li>
+									))}
+								</ul>
+							</div>
+						)}
+
+						{/* Technology stack */}
+						{project.techStack.length > 0 && (
+							<div className="mt-8">
+								<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
+									TECHNOLOGY STACK
+								</p>
+
+								<div className="flex flex-wrap gap-2">
+									{project.techStack.map((technology) => (
+										<span
+											key={technology}
+											className="rounded-md border border-white/10 bg-white/2.5 px-2.5 py-1.5 text-[11px] text-[#FFFFFF8F] transition-colors duration-300 hover:border-[#00de51]/30 hover:text-[#FFFFFFB8]"
+										>
+											{technology}
+										</span>
+									))}
+								</div>
+							</div>
+						)}
+
+						<Separator className="my-9 bg-white/15" />
+
+						{/* Project breakdown */}
+						<WorkTabs sections={project.sections} />
+					</div>
+
+					{/* Previous / Next navigation */}
+					<div className="mt-10 border-t border-[#FFFFFF14] pt-5">
+						<p className="mb-5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
+							Explore More Projects
+						</p>
+
+						<div className="flex flex-col gap-5">
+							{/* Previous project */}
+							{prev ? (
+								<Link
+									href={prev.href}
+									className="group flex cursor__hoverable items-center justify-between gap-4"
+								>
+									<div className="flex min-w-0 items-center gap-3">
+										<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
+											<ArrowLeft
+												size={13}
+												strokeWidth={1.5}
+												className="transition-transform duration-300 group-hover:-translate-x-0.5"
+											/>
+										</span>
+
+										<div className="min-w-0">
+											<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+												Previous Project
+											</p>
+
+											<p className="truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-[#FFFFFFC7]">
+												{prev.title}
+											</p>
+										</div>
+									</div>
+								</Link>
+							) : (
+								<div className="flex items-center gap-3 opacity-30">
+									<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
+										<ArrowLeft size={13} strokeWidth={1.5} />
+									</span>
+
+									<div>
+										<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+											Previous Project
+										</p>
+										<p className="text-xs text-[#FFFFFF70]">
+											No previous project
+										</p>
+									</div>
+								</div>
+							)}
+
+							{/* Next project */}
+							{next ? (
+								<Link
+									href={next.href}
+									className="group flex cursor__hoverable items-center justify-between gap-4"
+								>
+									<div className="flex min-w-0 items-center gap-3">
+										<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
+											<ArrowRight
+												size={13}
+												strokeWidth={1.5}
+												className="transition-transform duration-300 group-hover:translate-x-0.5"
+											/>
+										</span>
+
+										<div className="min-w-0">
+											<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+												Next Project
+											</p>
+
+											<p className="truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-[#FFFFFFC7]">
+												{next.title}
+											</p>
+										</div>
+									</div>
+								</Link>
+							) : (
+								<div className="flex items-center gap-3 opacity-30">
+									<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
+										<ArrowRight size={13} strokeWidth={1.5} />
+									</span>
+
+									<div>
+										<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+											Next Project
+										</p>
+										<p className="text-xs text-[#FFFFFF70]">No next project</p>
+									</div>
+								</div>
+							)}
+						</div>
+					</div>
+				</aside>
+
+				{/* RIGHT: project gallery */}
+				<div ref={galleryRef} className="min-w-0 py-10 max-[900px]:py-4">
+					<div className="flex flex-col gap-7">
+						{project.gallery.map((img, index) => (
+							<div
+								key={`${img.src}-${index}`}
+								className={`relative isolate w-full overflow-hidden rounded-xs ${
+									index === 0
+										? 'bg-[#0D100E] shadow-[0_24px_80px_rgba(0,0,0,0.28)]'
+										: ''
+								}`}
+								style={{ aspectRatio: galleryAspect(img.aspect) }}
+							>
+								{index === 0 && (
+									<>
+										<div
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,222,81,0.10)_0%,rgba(0,222,81,0.035)_38%,transparent_72%)]"
+										/>
+										<div
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_90%,rgba(255,255,255,0.045),transparent_45%)]"
+										/>
+									</>
+								)}
+
+								<Image
+									src={img.src}
+									alt={img.alt}
+									fill
+									sizes="(max-width: 900px) 100vw, 64vw"
+									className={
+										img.withBg
+											? 'object-contain p-8 sm:p-12 lg:p-16'
+											: 'object-cover'
+									}
+								/>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</main>
+	);
+}
