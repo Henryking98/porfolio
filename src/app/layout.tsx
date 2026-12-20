@@ -59,6 +59,7 @@
 // 		</html>
 // 	);
 // }
+
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import '@fontsource/apfel-grotezk/400.css';
