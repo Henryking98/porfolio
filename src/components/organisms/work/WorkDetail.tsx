@@ -10,6 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Project } from '@/lib/projects';
 import { Separator } from '@/components/ui/separator';
 import { WorkTabs } from './WorkTabs';
+import { WorkDetailFooter } from './WorkDetailsFooter';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,7 @@ function galleryAspect(aspect: string): string {
 		case 'square':
 			return '1 / 1';
 		case 'tall':
-			return '9 / 16';
+			return '2 / 3';
 		case 'wide':
 			return '21 / 9';
 		default:
@@ -39,15 +40,19 @@ function galleryAspect(aspect: string): string {
 export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 	const asideRef = useRef<HTMLElement>(null);
 	const galleryRef = useRef<HTMLDivElement>(null);
+	const headerRef = useRef<HTMLDivElement>(null);
+	const identityRef = useRef<HTMLDivElement>(null);
+	const roleRef = useRef<HTMLDivElement>(null);
+	const stackRef = useRef<HTMLDivElement>(null);
+	const tabsRef = useRef<HTMLDivElement>(null);
+	const navRef = useRef<HTMLDivElement>(null);
 
 	useGSAP(() => {
 		const aside = asideRef.current;
 		const gallery = galleryRef.current;
 		if (!aside || !gallery) return;
 
-		// Pin the aside when its bottom reaches the viewport bottom.
-		// Release when the gallery's bottom reaches the viewport bottom.
-		// Desktop only — on mobile the layout stacks vertically.
+		// ── Pin ──
 		const mm = gsap.matchMedia();
 
 		mm.add('(min-width: 901px)', () => {
@@ -65,6 +70,63 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 			return () => {
 				st.kill();
 			};
+		});
+
+		// ── Entrance — aside blocks animate individually as they scroll into view ──
+		const asideBlocks: Array<{
+			ref: React.RefObject<HTMLElement | null>;
+			y: number;
+			duration: number;
+		}> = [
+			{ ref: headerRef, y: -12, duration: 0.5 },
+			{ ref: identityRef, y: 16, duration: 0.6 },
+			{ ref: roleRef, y: 14, duration: 0.5 },
+			{ ref: stackRef, y: 14, duration: 0.5 },
+			{ ref: tabsRef, y: 16, duration: 0.6 },
+			{ ref: navRef, y: 14, duration: 0.5 },
+		];
+
+		asideBlocks.forEach(({ ref, y, duration }) => {
+			const el = ref.current;
+			if (!el) return;
+
+			gsap.fromTo(
+				el,
+				{ opacity: 0, y },
+				{
+					opacity: 1,
+					y: 0,
+					duration,
+					ease: 'power3.out',
+					scrollTrigger: {
+						trigger: el,
+						start: 'top 88%',
+						toggleActions: 'play none none reverse',
+					},
+				},
+			);
+		});
+
+		// ── Entrance — each gallery image has its own ScrollTrigger ──
+		const imageEls = gallery.querySelectorAll<HTMLElement>('.gallery-item');
+
+		imageEls.forEach((el) => {
+			gsap.fromTo(
+				el,
+				{ opacity: 0, y: 28, scale: 0.97 },
+				{
+					opacity: 1,
+					y: 0,
+					scale: 1,
+					duration: 0.8,
+					ease: 'power3.out',
+					scrollTrigger: {
+						trigger: el,
+						start: 'top 85%',
+						toggleActions: 'play none none reverse',
+					},
+				},
+			);
 		});
 
 		return () => {
@@ -95,7 +157,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 				>
 					<div className="pr-2">
 						{/* Header */}
-						<div className="flex flex-col items-start gap-8">
+						<div ref={headerRef} className="flex flex-col items-start gap-8">
 							<Link
 								href="/"
 								aria-label="Back to portfolio"
@@ -127,7 +189,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 						</div>
 
 						{/* Project identity */}
-						<div className="mt-12">
+						<div ref={identityRef} className="mt-12">
 							<h1 className="font-apfel text-[clamp(2rem,3.5vw,3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
 								{project.title}
 							</h1>
@@ -155,7 +217,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 
 						{/* Role and contributions */}
 						{project.role.length > 0 && (
-							<div className="mt-9">
+							<div ref={roleRef} className="mt-9">
 								<p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
 									ROLE & CONTRIBUTIONS
 								</p>
@@ -176,7 +238,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 
 						{/* Technology stack */}
 						{project.techStack.length > 0 && (
-							<div className="mt-8">
+							<div ref={stackRef} className="mt-8">
 								<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
 									TECHNOLOGY STACK
 								</p>
@@ -197,11 +259,13 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 						<Separator className="my-9 bg-white/15" />
 
 						{/* Project breakdown */}
-						<WorkTabs sections={project.sections} />
+						<div ref={tabsRef}>
+							<WorkTabs sections={project.sections} />
+						</div>
 					</div>
 
 					{/* Previous / Next navigation */}
-					<div className="mt-10 border-t border-[#FFFFFF14] pt-5">
+					<div ref={navRef} className="mt-10 border-t border-[#FFFFFF14] pt-5">
 						<p className="mb-5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
 							Explore More Projects
 						</p>
@@ -300,14 +364,14 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 						{project.gallery.map((img, index) => (
 							<div
 								key={`${img.src}-${index}`}
-								className={`relative isolate w-full overflow-hidden rounded-xs ${
-									index === 0
+								className={`gallery-item relative isolate w-full overflow-hidden rounded-xs ${
+									img.withBg
 										? 'bg-[#0D100E] shadow-[0_24px_80px_rgba(0,0,0,0.28)]'
 										: ''
 								}`}
 								style={{ aspectRatio: galleryAspect(img.aspect) }}
 							>
-								{index === 0 && (
+								{img.withBg && (
 									<>
 										<div
 											aria-hidden="true"
@@ -336,6 +400,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 					</div>
 				</div>
 			</div>
+			<WorkDetailFooter />
 		</main>
 	);
 }
