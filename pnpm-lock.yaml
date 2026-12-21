@@ -17,6 +17,9 @@ importers:
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.1)
+      '@sanity/client':
+        specifier: 8.18.0
+        version: 8.18.0
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0

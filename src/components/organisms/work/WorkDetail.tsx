@@ -194,9 +194,11 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 								{project.title}
 							</h1>
 
-							<p className="mt-3 max-w-md text-sm leading-relaxed text-[#FFFFFF8F]">
-								{project.tagline}
-							</p>
+							{project.tagline && (
+								<p className="mt-3 max-w-md text-sm leading-relaxed text-[#FFFFFF8F]">
+									{project.tagline}
+								</p>
+							)}
 						</div>
 
 						{project.websiteUrl && (
@@ -259,9 +261,11 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 						<Separator className="my-9 bg-white/15" />
 
 						{/* Project breakdown */}
-						<div ref={tabsRef}>
-							<WorkTabs sections={project.sections} />
-						</div>
+						{project.sections.length > 0 && (
+							<div ref={tabsRef}>
+								<WorkTabs sections={project.sections} />
+							</div>
+						)}
 					</div>
 
 					{/* Previous / Next navigation */}
@@ -360,44 +364,46 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 
 				{/* RIGHT: project gallery */}
 				<div ref={galleryRef} className="min-w-0 py-10 max-[900px]:py-4">
-					<div className="flex flex-col gap-7">
-						{project.gallery.map((img, index) => (
-							<div
-								key={`${img.src}-${index}`}
-								className={`gallery-item relative isolate w-full overflow-hidden rounded-xs ${
-									img.withBg
-										? 'bg-[#0D100E] shadow-[0_24px_80px_rgba(0,0,0,0.28)]'
-										: ''
-								}`}
-								style={{ aspectRatio: galleryAspect(img.aspect) }}
-							>
-								{img.withBg && (
-									<>
-										<div
-											aria-hidden="true"
-											className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,222,81,0.10)_0%,rgba(0,222,81,0.035)_38%,transparent_72%)]"
-										/>
-										<div
-											aria-hidden="true"
-											className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_90%,rgba(255,255,255,0.045),transparent_45%)]"
-										/>
-									</>
-								)}
-
-								<Image
-									src={img.src}
-									alt={img.alt}
-									fill
-									sizes="(max-width: 900px) 100vw, 64vw"
-									className={
+					{project.gallery.length > 0 && (
+						<div className="flex flex-col gap-7">
+							{project.gallery.map((img, index) => (
+								<div
+									key={`${img.src}-${index}`}
+									className={`gallery-item relative isolate w-full overflow-hidden rounded-xs ${
 										img.withBg
-											? 'object-contain p-8 sm:p-12 lg:p-16'
-											: 'object-cover'
-									}
-								/>
-							</div>
-						))}
-					</div>
+											? 'bg-[#0D100E] shadow-[0_24px_80px_rgba(0,0,0,0.28)]'
+											: ''
+									}`}
+									style={{ aspectRatio: galleryAspect(img.aspect) }}
+								>
+									{img.withBg && (
+										<>
+											<div
+												aria-hidden="true"
+												className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,222,81,0.10)_0%,rgba(0,222,81,0.035)_38%,transparent_72%)]"
+											/>
+											<div
+												aria-hidden="true"
+												className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_90%,rgba(255,255,255,0.045),transparent_45%)]"
+											/>
+										</>
+									)}
+
+									<Image
+										src={img.src}
+										alt={img.alt}
+										fill
+										sizes="(max-width: 900px) 100vw, 64vw"
+										className={
+											img.withBg
+												? 'object-contain p-8 sm:p-12 lg:p-16'
+												: 'object-cover'
+										}
+									/>
+								</div>
+							))}
+						</div>
+					)}
 				</div>
 			</div>
 			<WorkDetailFooter />
