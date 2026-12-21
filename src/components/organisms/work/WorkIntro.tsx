@@ -10,6 +10,7 @@ import { useFloatImages } from '@/hooks/useFloatImages';
 import { useLogoBands } from '@/hooks/useLogoBands';
 import { WorkLogo } from './WorkLogo';
 import { SectionBadge } from '@/components/atom/SectionBadge';
+import type { WorkPageContent } from '@/sanity/lib/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,10 +25,20 @@ const projects = [
 	'/assets/images/work-2.webp',
 ];
 
-export function WorkIntro() {
+type WorkIntroProps = {
+	intro?: WorkPageContent['intro'] | null;
+};
+
+export function WorkIntro({ intro }: WorkIntroProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
 	const arrowRef = useRef<HTMLDivElement>(null);
 	const progressRef = useRef(0);
+	const heading = intro?.heading.trim()
+		? intro.heading
+		: 'Built to Be Used.';
+	const supportingText = intro?.supportingText.trim()
+		? intro.supportingText
+		: 'A curated set of projects where product thinking meets real engineering — interfaces, integrations, and everything in between.';
 
 	useFloatImages(stageRef, progressRef);
 	useLogoBands(progressRef);
@@ -179,12 +190,11 @@ export function WorkIntro() {
 			</div>
 
 			<h1 className="relative z-30 mt-4 mb-5 font-apfel text-[clamp(2.25rem,4vw,3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
-				Built to Be Used.
+				{heading}
 			</h1>
 
 			<p className="relative z-30 max-w-lg text-base leading-relaxed text-[#FFFFFF8F]">
-				A curated set of projects where product thinking meets real engineering —
-				interfaces, integrations, and everything in between.
+				{supportingText}
 			</p>
 
 			<div ref={arrowRef} className="absolute bottom-12 left-1/2 z-30 -translate-x-1/2">

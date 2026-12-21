@@ -109,7 +109,7 @@ function mapProject(project: ProjectResult): ContentProject {
     image:
       imageUrl(project.thumbnail, 1600) ??
       legacyProject?.image ??
-      fallbackProjects[0].image,
+      "",
     href: `/work/${project.slug}`,
     pos: project.cardPosition ?? legacyProject?.pos ?? "center",
     tagline: project.tagline ?? "",
@@ -152,7 +152,7 @@ function mapHomeProject(
     image:
       imageUrl(project.thumbnail, 1400) ??
       legacyProject?.image ??
-      fallbackProjects[0].image,
+      "",
     href: `/work/${project.slug}`,
     tech: project.technologies ?? [],
   };

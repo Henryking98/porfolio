@@ -3,8 +3,29 @@
 import Link from 'next/link';
 import { ArrowUpRight, CircleDot } from 'lucide-react';
 import { SectionBadge } from '@/components/atom/SectionBadge';
+import type { WorkPageContent } from '@/sanity/lib/content';
 
-export function WorkOutro() {
+type WorkOutroProps = {
+	closing?: WorkPageContent['closing'] | null;
+};
+
+export function WorkOutro({ closing }: WorkOutroProps) {
+	const heading = closing?.heading.trim()
+		? closing.heading
+		: 'From idea to dependable product.';
+	const description = closing?.description.trim()
+		? closing.description
+		: 'Good ideas deserve more than a working prototype. They deserve thoughtful engineering, careful execution, and the attention needed to become products people can depend on.';
+	const ctaHeading = closing?.cta?.heading?.trim()
+		? closing.cta.heading
+		: "Let's build something meaningful.";
+	const ctaDescription = closing?.cta?.description?.trim()
+		? closing.cta.description
+		: 'I enjoy working through interesting problems and turning ideas into useful, dependable software.';
+	const ctaText = closing?.cta?.text?.trim()
+		? closing.cta.text
+		: "Let's talk about your project";
+
 	return (
 		<section
 			id="work-outro"
@@ -20,13 +41,11 @@ export function WorkOutro() {
 
 			<div className="mx-auto max-w-3xl text-center max-[760px]:mt-10">
 				<h2 className="mb-4 font-apfel text-[clamp(1.5rem,2.5vw,2rem)] font-medium leading-tight tracking-[-0.02em] text-[#FFFFFFB8]">
-					From idea to dependable product.
+					{heading}
 				</h2>
 
 				<p className="text-base leading-[1.9] text-[#FFFFFF8F] max-[760px]:text-sm">
-					Good ideas deserve more than a working prototype. They deserve thoughtful
-					engineering, careful execution, and the attention needed to become products
-					people can depend on.
+					{description}
 				</p>
 			</div>
 
@@ -38,12 +57,11 @@ export function WorkOutro() {
 						</p>
 
 						<h2 className="font-apfel text-[clamp(1.8rem,3.5vw,2.75rem)] font-medium leading-tight tracking-tight text-[#FFFFFFB8]">
-							Let&apos;s build something meaningful.
+							{ctaHeading}
 						</h2>
 
 						<p className="mt-4 max-w-xl text-sm leading-relaxed text-[#FFFFFF80]">
-							I enjoy working through interesting problems and turning ideas into
-							useful, dependable software.
+							{ctaDescription}
 						</p>
 					</div>
 
@@ -51,7 +69,7 @@ export function WorkOutro() {
 						href="/#contact"
 						className="cursor__hoverable magnetic group inline-flex shrink-0 items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-5 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
 					>
-						Let&apos;s talk about your project
+						{ctaText}
 						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#090A09] transition-transform duration-300 group-hover:rotate-45">
 							<ArrowUpRight size={17} />
 						</span>

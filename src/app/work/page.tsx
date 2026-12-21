@@ -1,12 +1,28 @@
-'use client';
-
 import { CardWaveCanvas } from '@/components/organisms/work/CardWaveCanvas';
 import { ProjectCards } from '@/components/organisms/work/ProjectCards';
 import { WorkIntro } from '@/components/organisms/work/WorkIntro';
 import { LineCanvas } from '@/components/organisms/work/LineCanvas';
 import { WorkOutro } from '@/components/organisms/work/WorkOutro';
+import { projects as fallbackProjects } from '@/lib/projects';
+import { getWorkPageContent } from '@/sanity/lib/content';
 
-export default function WorksPage() {
+export default async function WorksPage() {
+	const workPage = await getWorkPageContent();
+	const cardProjects = workPage?.projects.length
+		? workPage.projects.map((project) => {
+				const fallbackProject = fallbackProjects.find(
+					({ id }) => id === project.id,
+				);
+
+				return {
+					...project,
+					description: project.description.trim()
+						? project.description
+						: (fallbackProject?.description ?? ''),
+				};
+			})
+		: fallbackProjects;
+
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip bg-[#090A09]">
 			{/* Work-specific ambient background */}
@@ -27,9 +43,9 @@ export default function WorksPage() {
 				<div className="absolute inset-0 bg-linear-to-b from-transparent via-[#090A09]/6 to-[#090A09]/25" />
 			</div>
 
-			<WorkIntro />
-			<ProjectCards />
-			<WorkOutro />
+			<WorkIntro intro={workPage?.intro} />
+			<ProjectCards projects={cardProjects} />
+			<WorkOutro closing={workPage?.closing} />
 
 			<CardWaveCanvas />
 			<LineCanvas />

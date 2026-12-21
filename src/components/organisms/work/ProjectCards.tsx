@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { projects, type ProjectPos } from '@/lib/projects';
+import type { Project, ProjectPos } from '@/lib/projects';
 
 const alignClass: Record<ProjectPos, string> = {
 	left: 'mr-auto',
@@ -11,7 +11,11 @@ const alignClass: Record<ProjectPos, string> = {
 	center: 'mx-auto',
 };
 
-export function ProjectCards() {
+type ProjectCardsProps = {
+	projects: Project[];
+};
+
+export function ProjectCards({ projects }: ProjectCardsProps) {
 	return (
 		<main
 			id="projects-grid"
@@ -48,13 +52,15 @@ export function ProjectCards() {
 								/>
 
 								<div className="card-image-wrap absolute inset-0">
-									<Image
-										src={p.image}
-										alt={p.title}
-										fill
-										sizes="(max-width: 768px) 100vw, 632px"
-										className="object-cover"
-									/>
+									{p.image && (
+										<Image
+											src={p.image}
+											alt={p.title}
+											fill
+											sizes="(max-width: 768px) 100vw, 632px"
+											className="object-cover"
+										/>
+									)}
 								</div>
 							</div>
 						</Link>
