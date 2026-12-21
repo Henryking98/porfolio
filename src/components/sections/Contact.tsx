@@ -6,10 +6,15 @@ import { SectionBadge } from '../atom/SectionBadge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import type { HomePageContent } from '@/sanity/lib/content';
 
 const EMAIL = 'henixtech@gmail.com';
 
-export function Contact() {
+type ContactProps = {
+	content?: HomePageContent['contact'] | null;
+};
+
+export function Contact({ content }: ContactProps) {
 	const [status, setStatus] = useState<'idle' | 'opened'>('idle');
 	const [copied, setCopied] = useState(false);
 
@@ -101,12 +106,15 @@ export function Contact() {
 					ref={headingRef}
 					className="mb-6 max-w-[17em] text-balance font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 				>
-					Have a project in mind? Let&apos;s talk.
+					{content?.heading.trim()
+						? content.heading
+						: "Have a project in mind? Let's talk."}
 				</h2>
 
 				<p className="mb-10 max-w-xl text-base leading-relaxed text-[#FFFFFF8F]">
-					Whether you&apos;re building something new, improving an existing product, or
-					exploring an opportunity to work together, I&apos;d be glad to hear from you.
+					{content?.paragraph.trim()
+						? content.paragraph
+						: "Whether you're building something new, improving an existing product, or exploring an opportunity to work together, I'd be glad to hear from you."}
 				</p>
 
 				<form onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -163,7 +171,7 @@ export function Contact() {
 								type="submit"
 								className="group magnetic cursor__hoverable inline-flex w-fit items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:border-[#00de51]/60 hover:bg-[#00de51]/25"
 							>
-								Write email
+								{content?.ctaText.trim() ? content.ctaText : 'Write email'}
 								<Send
 									size={15}
 									className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

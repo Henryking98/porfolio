@@ -216,14 +216,16 @@ export function ProjectSidebar() {
 								className="absolute inset-0 will-change-transform"
 								style={{ filter: 'blur(0px)' }}
 							>
-								<Image
-									src={project.image}
-									alt={project.title}
-									fill
-									priority
-									sizes="(max-width: 760px) 100vw, 36vw"
-									className="scale-110 object-cover blur-[3px]"
-								/>
+								{project.image && (
+									<Image
+										src={project.image}
+										alt={project.title}
+										fill
+										priority
+										sizes="(max-width: 760px) 100vw, 36vw"
+										className="scale-110 object-cover blur-[3px]"
+									/>
+								)}
 							</div>
 
 							{/* Dark overlay for text readability */}

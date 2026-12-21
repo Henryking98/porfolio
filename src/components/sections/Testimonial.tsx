@@ -6,27 +6,52 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import type { HomePageContent } from '@/sanity/lib/content';
 
-const testimonials = [
+type TestimonialEntry = HomePageContent['testimonials']['entries'][number];
+
+type TestimonialsProps = {
+	content?: HomePageContent['testimonials'] | null;
+};
+
+const fallbackTestimonials: TestimonialEntry[] = [
 	{
 		name: 'Daniel Ruiz',
 		role: 'Head of Product, Tempo App',
+		company: '',
 		image: '/assets/images/tes-2.webp',
 		quote: 'Working with Henry was seamless. The website came out fast, modern, and easy to update — exactly what our team needed.',
 	},
 	{
 		name: 'Maya Chen',
 		role: 'Product Designer, Northstar',
+		company: '',
 		image: '/assets/images/tes-3.webp',
 		quote: 'Henry brought clarity to every step and delivered a polished experience that made our product easier to use.',
 	},
 ];
 
-export function Testimonials() {
+export function Testimonials({ content }: TestimonialsProps) {
+	const testimonials = content?.entries.length
+		? content.entries
+		: fallbackTestimonials;
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [direction, setDirection] = useState<'next' | 'prev'>('next');
 
-	const testimonial = testimonials[activeIndex];
+	const currentIndex = activeIndex % testimonials.length;
+	const testimonial = testimonials[currentIndex];
+	const attribution = [testimonial.role, testimonial.company]
+		.map((value) => value.trim())
+		.filter(Boolean)
+		.join(', ');
+	const image = testimonial.image?.trim() ? testimonial.image : undefined;
+
+	const heading = content?.heading.trim()
+		? content.heading
+		: "Words from the people I've worked with.";
+	const description = content?.description.trim()
+		? content.description
+		: "A few thoughts from people I've collaborated with, sharing their experiences of working together and bringing products to life.";
 
 	const quoteRef = useRef<HTMLDivElement>(null);
 	const imageRef = useRef<HTMLDivElement>(null);
@@ -147,7 +172,7 @@ export function Testimonials() {
 		return () => {
 			timeline.kill();
 		};
-	}, [activeIndex, direction]);
+	}, [currentIndex, direction]);
 
 	return (
 		<section
@@ -168,15 +193,14 @@ export function Testimonials() {
 						ref={headingRef}
 						className="max-w-xl text-balance font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 					>
-						Words from the people I&apos;ve worked with.
+						{heading}
 					</h2>
 
 					<p
 						ref={descriptionRef}
 						className="mt-6 max-w-md text-base leading-relaxed text-[#FFFFFF8F]"
 					>
-						A few thoughts from people I&apos;ve collaborated with, sharing their
-						experiences of working together and bringing products to life.
+						{description}
 					</p>
 				</div>
 
@@ -188,14 +212,16 @@ export function Testimonials() {
 						ref={imageRef}
 						className="relative aspect-4/5 overflow-hidden rounded-[24px] bg-[#111820]"
 					>
-						<Image
-							key={testimonial.image}
-							src={testimonial.image}
-							alt={`Portrait for ${testimonial.name}'s testimonial`}
-							fill
-							sizes="(max-width: 600px) 224px, 224px"
-							className="object-cover"
-						/>
+						{image && (
+							<Image
+								key={image}
+								src={image}
+								alt={`Portrait for ${testimonial.name}'s testimonial`}
+								fill
+								sizes="(max-width: 600px) 224px, 224px"
+								className="object-cover"
+							/>
+						)}
 					</div>
 				</div>
 			</div>
@@ -218,9 +244,9 @@ export function Testimonials() {
 
 							<p className="mt-1 text-sm text-[#FFFFFF8F]">
 								<span className="mr-2 text-[#FFFFFFB8]">
-									{activeIndex + 1}/{testimonials.length}
+									{currentIndex + 1}/{testimonials.length}
 								</span>
-								{testimonial.role}
+								{attribution}
 							</p>
 						</div>
 					</div>

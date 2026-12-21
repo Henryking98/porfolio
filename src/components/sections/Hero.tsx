@@ -3,8 +3,13 @@
 import { useMountReveal } from '@/hooks/useMountReveal';
 import { useTextReveal } from '@/hooks/useTextReveal';
 import { useStaggerReveal } from '@/hooks/useStaggerReveal';
+import type { HomePageContent } from '@/sanity/lib/content';
 
-const highlights = [
+type HeroProps = {
+	content?: HomePageContent['hero'] | null;
+};
+
+const fallbackHighlights = [
 	{
 		value: 'Product Engineering',
 		label: 'Architecture, problem-solving and product delivery',
@@ -19,7 +24,22 @@ const highlights = [
 	},
 ];
 
-export function Hero() {
+export function Hero({ content }: HeroProps) {
+	const highlights = content?.highlights.length
+		? content.highlights.map((highlight, index) => {
+				const fallback = fallbackHighlights[index];
+
+				return {
+					value: highlight.heading.trim()
+						? highlight.heading
+						: (fallback?.value ?? ''),
+					label: highlight.description.trim()
+						? highlight.description
+						: (fallback?.label ?? ''),
+				};
+			})
+		: fallbackHighlights;
+
 	const headlineRef = useTextReveal<HTMLHeadingElement>({
 		trigger: 'mount',
 		delay: 0.2,
@@ -43,15 +63,15 @@ export function Hero() {
 				ref={headlineRef}
 				className="mb-8 max-w-4xl font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]"
 			>
-				I turn product ideas into dependable web &amp; mobile experiences.
+				{content?.heading.trim()
+					? content.heading
+					: 'I turn product ideas into dependable web & mobile experiences.'}
 			</h1>
 
 			<p ref={bioRef} className="mb-14 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
-				I&apos;m a software engineer focused on building and shipping digital products,
-				working across frontend architecture, backend integrations, mobile development and
-				real-time systems. I bring a practical approach to solving complex problems,
-				continuously explore better ways to work, and adapt modern tools and technologies to
-				deliver thoughtful, reliable solutions.
+				{content?.introduction.trim()
+					? content.introduction
+					: "I'm a software engineer focused on building and shipping digital products, working across frontend architecture, backend integrations, mobile development and real-time systems. I bring a practical approach to solving complex problems, continuously explore better ways to work, and adapt modern tools and technologies to deliver thoughtful, reliable solutions."}
 			</p>
 
 			<div

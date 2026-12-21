@@ -9,8 +9,13 @@ import { SectionBadge } from '../atom/SectionBadge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useWorkStore, type ActiveProject } from '@/stores/workStore';
 import { WorkClosing } from '../molecules/WorkClosing';
+import type { HomePageContent } from '@/sanity/lib/content';
 
-const projects: ActiveProject[] = [
+type WorkHighlightsProps = {
+	content?: HomePageContent['workHighlights'] | null;
+};
+
+const fallbackProjects: ActiveProject[] = [
 	{
 		id: 'property-rental',
 		title: 'Property Rental App',
@@ -43,7 +48,15 @@ const projects: ActiveProject[] = [
 	},
 ];
 
-export function WorkHighLights() {
+export function WorkHighLights({ content }: WorkHighlightsProps) {
+	const projects = content?.featuredProjects.length
+		? content.featuredProjects
+		: fallbackProjects;
+	const heading = content?.heading.trim()
+		? content.heading
+		: 'Different challenges, different technologies — one goal: building software that works.';
+	const introduction = content?.introduction.trim() ? content.introduction : '';
+
 	const setActiveProject = useWorkStore((s) => s.setActiveProject);
 
 	const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -103,7 +116,7 @@ export function WorkHighLights() {
 			triggers.forEach((trigger) => trigger.kill());
 			setActiveProject(null);
 		};
-	}, [setActiveProject]);
+	}, [projects, setActiveProject]);
 
 	// Header slides up as the closing approaches
 	useEffect(() => {
@@ -144,7 +157,7 @@ export function WorkHighLights() {
 		});
 
 		return () => trigger.kill();
-	}, [setActiveProject]);
+	}, [projects, setActiveProject]);
 
 	return (
 		<section id="work" ref={sectionRef} className="relative">
@@ -161,11 +174,15 @@ export function WorkHighLights() {
 							</div>
 							<h2
 								ref={headingRef}
-								className="mb-8 max-w-[17em] font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
+								className={`${introduction ? 'mb-4' : 'mb-8'} max-w-[17em] font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]`}
 							>
-								Different challenges, different technologies — one goal: building
-								software that works.
+								{heading}
 							</h2>
+							{introduction && (
+								<p className="mb-8 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
+									{introduction}
+								</p>
+							)}
 						</div>
 					</div>
 
@@ -184,13 +201,15 @@ export function WorkHighLights() {
 							>
 								<div className="rounded-[24px] bg-linear-to-b from-white/0 via-white/6 to-white/12 p-1 shadow-[0_0.5px_0.5px_rgba(0,0,0,0.06),0_1px_1px_-0.5px_rgba(0,0,0,0.06),0_3px_3px_-1.5px_rgba(0,0,0,0.06),0_5px_5px_-2.5px_rgba(0,0,0,0.12),inset_0_0.5px_0.5px_rgba(255,255,255,0.08),inset_0_1px_3px_rgba(255,255,255,0.03),inset_0_-4px_12px_rgba(255,255,255,0.04)]">
 									<div className="relative aspect-16/10 w-full overflow-hidden rounded-[20px] bg-[#0f0f0f]">
-										<Image
-											src={project.image}
-											alt={project.title}
-											fill
-											sizes="(max-width: 760px) 100vw, 708px"
-											className="object-cover"
-										/>
+										{project.image && (
+											<Image
+												src={project.image}
+												alt={project.title}
+												fill
+												sizes="(max-width: 760px) 100vw, 708px"
+												className="object-cover"
+											/>
+										)}
 									</div>
 								</div>
 							</article>

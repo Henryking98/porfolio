@@ -4,6 +4,7 @@ import { MapPin, Target, CircleDot, UserCircle } from 'lucide-react';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useTextReveal } from '@/hooks/useTextReveal';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import type { HomePageContent } from '@/sanity/lib/content';
 
 const facts = [
 	{
@@ -23,7 +24,31 @@ const facts = [
 	},
 ];
 
-export function About() {
+type AboutProps = {
+	content?: HomePageContent['about'] | null;
+};
+
+const fallbackBiographyParagraphs = [
+	"I see software engineering as more than writing code. It involves understanding problems, thinking through different possibilities, and making decisions that bring a system together in a meaningful way. I'm interested in how technology can be applied to solve practical problems and how good engineering can make software more useful and dependable.",
+	"I've worked on products that involve different user roles, interconnected workflows and real-time interactions. From property rental experiences that bring multiple parties together to learning platforms with structured progression and business applications with contextual conversations, I enjoy working through the engineering challenges that make these products function as complete experiences.",
+	"In building these products, I pay attention to maintainable architecture, thoughtful state management, reliable API integrations, asynchronous operations, error handling and performance. I also value clear communication, continuous learning and working with teams that care about writing good software and solving meaningful problems.",
+];
+
+const fallbackSupportingDescription =
+	"I believe good engineering is about more than getting things working. It's about making thoughtful decisions, building with purpose and creating products people can depend on.";
+
+export function About({ content }: AboutProps) {
+	const contentBiographyParagraphs =
+		content?.biographyParagraphs.filter((paragraph) => paragraph.trim()) ?? [];
+	const biographyParagraphs = contentBiographyParagraphs.length
+		? contentBiographyParagraphs
+		: fallbackBiographyParagraphs;
+	const contentSupportingDescriptions =
+		content?.supportingDescriptions.filter((description) => description.trim()) ?? [];
+	const supportingDescriptions = contentSupportingDescriptions.length
+		? contentSupportingDescriptions
+		: [fallbackSupportingDescription];
+
 	const headingRef = useTextReveal<HTMLHeadingElement>();
 
 	const badgeRef = useScrollReveal<HTMLDivElement>({
@@ -66,43 +91,42 @@ export function About() {
 				ref={headingRef}
 				className="mb-6 max-w-[17em] font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 			>
-				I engineer digital experiences that work beyond the interface.
+				{content?.heading.trim()
+					? content.heading
+					: 'I engineer digital experiences that work beyond the interface.'}
 			</h2>
 
 			<div className="space-y-6 text-base leading-relaxed text-[#FFFFFF8F]">
-				<p ref={leadRef}>
-					I see software engineering as more than writing code. It involves understanding
-					problems, thinking through different possibilities, and making decisions that
-					bring a system together in a meaningful way. I&apos;m interested in how technology
-					can be applied to solve practical problems and how good engineering can make
-					software more useful and dependable.
-				</p>
-
-				<p ref={p2Ref}>
-					I&apos;ve worked on products that involve different user roles, interconnected
-					workflows and real-time interactions. From property rental experiences that
-					bring multiple parties together to learning platforms with structured
-					progression and business applications with contextual conversations, I enjoy
-					working through the engineering challenges that make these products function as
-					complete experiences.
-				</p>
-
-				<p ref={p3Ref}>
-					In building these products, I pay attention to maintainable architecture,
-					thoughtful state management, reliable API integrations, asynchronous operations,
-					error handling and performance. I also value clear communication, continuous
-					learning and working with teams that care about writing good software and
-					solving meaningful problems.
-				</p>
+				{biographyParagraphs.map((paragraph, index) => (
+					<p
+						key={index}
+						ref={
+							index === 0
+								? leadRef
+								: index === 1
+									? p2Ref
+									: index === 2
+										? p3Ref
+										: undefined
+						}
+					>
+						{paragraph}
+					</p>
+				))}
 			</div>
 
 			<p
 				ref={closingRef}
 				className="mt-8 border-t border-white/10 pt-6 text-base leading-relaxed text-[#FFFFFF8F]"
 			>
-				I believe good engineering is about more than getting things working. It&apos;s
-				about making thoughtful decisions, building with purpose and creating products
-				people can depend on.
+				{supportingDescriptions.map((description, index) => (
+					<span
+						key={index}
+						className={index === 0 ? 'block' : 'mt-6 block'}
+					>
+						{description}
+					</span>
+				))}
 			</p>
 
 			<dl

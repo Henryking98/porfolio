@@ -11,12 +11,16 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { PillButton } from '../atom/PillButton';
 
+type ProfileCardProps = {
+	availabilityText?: string | null;
+};
+
 const socialLinks = [
 	{ name: 'LinkedIn', url: 'https://linkedin.com/in/your-handle', icon: FaLinkedinIn },
 	{ name: 'GitHub', url: 'https://github.com/your-handle', icon: FaGithub },
 ];
 
-export function ProfileCard() {
+export function ProfileCard({ availabilityText }: ProfileCardProps) {
 	const activeProject = useWorkStore((s) => s.activeProject);
 	const containerRef = useRef<HTMLElement>(null);
 
@@ -84,7 +88,7 @@ export function ProfileCard() {
 							className="text-sm font-medium tracking-normal"
 							style={{ writingMode: 'vertical-lr', transform: 'rotate(180deg)' }}
 						>
-							Open to Opportunities
+							{availabilityText?.trim() || 'Open to Opportunities'}
 						</span>
 
 						<span className="relative size-2 rounded-full bg-[#00de51] after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-[#00de51] after:animate-[rippleFade_1.8s_ease-out_infinite]" />

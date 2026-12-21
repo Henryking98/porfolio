@@ -148,7 +148,11 @@ function mapHomeProject(
     id: project.slug,
     title: project.title,
     role: project.roles?.join(", ") ?? "",
-    description: descriptionOverride ?? project.description ?? "",
+    description:
+      (descriptionOverride?.trim() ? descriptionOverride : undefined) ??
+      (project.description?.trim() ? project.description : undefined) ??
+      legacyProject?.description ??
+      "",
     image:
       imageUrl(project.thumbnail, 1400) ??
       legacyProject?.image ??

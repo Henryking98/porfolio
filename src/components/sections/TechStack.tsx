@@ -19,6 +19,8 @@ import {
 } from 'react-icons/si';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import type { HomePageContent } from '@/sanity/lib/content';
+import type { ActiveProject } from '@/stores/workStore';
 
 interface Tool {
 	name: string;
@@ -30,6 +32,11 @@ interface StackGroup {
 	summary: string;
 	tools: Tool[];
 }
+
+type TechStackProps = {
+	content?: HomePageContent['techStack'] | null;
+	featuredProjects?: ActiveProject[] | null;
+};
 
 const stack: StackGroup[] = [
 	{
@@ -74,27 +81,82 @@ const stack: StackGroup[] = [
 	},
 ];
 
+const iconByTechnology: Record<string, Tool['Icon']> = {
+	React: SiReact,
+	'React Native': SiReact,
+	'Next.js': SiNextdotjs,
+	TypeScript: SiTypescript,
+	Tailwind: SiTailwindcss,
+	'Tailwind CSS': SiTailwindcss,
+	Zustand: Box,
+	Expo: SiExpo,
+	'Node.js': SiNodedotjs,
+	PostgreSQL: SiPostgresql,
+	Appwrite: SiAppwrite,
+	Stripe: SiStripe,
+	SSE: Radio,
+	'Server-Sent Events': Radio,
+	'Socket.io': SiSocketdotio,
+	'Socket.IO': SiSocketdotio,
+	Mapbox: SiMapbox,
+	DocuSign: PenLine,
+	OpenAI: Sparkles,
+};
+
 // Technologies used in the selected projects.
-const projects = [
+const fallbackProjects = [
 	{
+		id: 'property-rental',
 		name: 'Property Rental',
 		tech: ['React Native', 'TypeScript', 'SSE', 'Socket.io', 'Mapbox', 'DocuSign'],
 	},
 	{
+		id: 'course-platform',
 		name: 'Course Platform',
 		tech: ['React', 'Next.js', 'TypeScript', 'SSE', 'OpenAI', 'Tailwind'],
 	},
 	{
+		id: 'business-advisor',
 		name: 'Business Advisor',
 		tech: ['React', 'SSE', 'OpenAI', 'Tailwind', 'Zustand'],
 	},
 ];
 
-export function TechStack() {
+export function TechStack({ content, featuredProjects }: TechStackProps) {
 	const [selected, setSelected] = useState<string | null>(null);
 	const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-	const used = projects.find((project) => project.name === selected)?.tech;
+	const projects = featuredProjects?.length
+		? featuredProjects.map((project) => ({
+				id: project.id,
+				name: project.title,
+				tech: project.tech,
+			}))
+		: fallbackProjects;
+	const selectedProject = projects.find((project) => project.id === selected);
+	const used = selectedProject?.tech;
+	const categories = content?.categories.length
+		? content.categories.map((category, index) => {
+				const fallback =
+					stack.find((group) => group.category === category.name) ?? stack[index];
+				const technologies = category.technologies.length
+					? category.technologies
+					: (fallback?.tools.map((tool) => tool.name) ?? []);
+
+				return {
+					category: category.name.trim()
+						? category.name
+						: (fallback?.category ?? ''),
+					summary: category.description.trim()
+						? category.description
+						: (fallback?.summary ?? ''),
+					tools: technologies.map((name) => ({
+						name,
+						Icon: iconByTechnology[name] ?? Box,
+					})),
+				};
+			})
+		: stack;
 
 	const badgeRef = useScrollReveal<HTMLDivElement>({
 		mode: 'toggle',
@@ -168,23 +230,27 @@ export function TechStack() {
 					ref={headingRef}
 					className="mb-6 max-w-[17em] text-balance font-apfel text-[clamp(1.85rem,4.5vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#FFFFFFB8]"
 				>
-					The technology behind what I build.
+					{content?.heading.trim()
+						? content.heading
+						: 'The technology behind what I build.'}
 				</h2>
 
 				<p ref={descriptionRef} className="mb-5 text-base leading-relaxed text-[#FFFFFF8F]">
-					A closer look at the technologies used to bring these products to life.
+					{content?.description.trim()
+						? content.description
+						: 'A closer look at the technologies used to bring these products to life.'}
 				</p>
 
 				<div className="mb-10 flex flex-wrap gap-2">
-					{projects.map(({ name }) => {
-						const isSelected = selected === name;
+					{projects.map(({ id, name }) => {
+						const isSelected = selected === id;
 
 						return (
 							<button
-								key={name}
+								key={id}
 								type="button"
 								aria-pressed={isSelected}
-								onClick={() => setSelected(isSelected ? null : name)}
+								onClick={() => setSelected(isSelected ? null : id)}
 								className={`cursor__hoverable rounded-full border px-4 py-2 text-sm transition-all duration-200 ${
 									isSelected
 										? 'border-[#00de51]/50 bg-[#00de51]/10 text-white'
@@ -198,12 +264,12 @@ export function TechStack() {
 				</div>
 
 				<div aria-live="polite" className="sr-only">
-					{selected
-						? `Showing technologies used in ${selected}.`
+					{selectedProject
+						? `Showing technologies used in ${selectedProject.name}.`
 						: 'Showing all technologies.'}
 				</div>
 
-				{stack.map((group, index) => (
+				{categories.map((group, index) => (
 					<div
 						key={group.category}
 						ref={(el) => {
