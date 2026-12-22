@@ -10,13 +10,11 @@ export default async function WorksPage() {
 	const workPage = await getWorkPageContent();
 	const cardProjects = workPage?.projects.length
 		? workPage.projects.map((project) => {
-				const fallbackProject = fallbackProjects.find(
-					({ id }) => id === project.id,
-				);
+				const fallbackProject = fallbackProjects.find(({ id }) => id === project.id);
 
 				return {
 					...project,
-					description: project.description.trim()
+					description: project.description?.trim()
 						? project.description
 						: (fallbackProject?.description ?? ''),
 				};
@@ -43,7 +41,10 @@ export default async function WorksPage() {
 				<div className="absolute inset-0 bg-linear-to-b from-transparent via-[#090A09]/6 to-[#090A09]/25" />
 			</div>
 
-			<WorkIntro intro={workPage?.intro} />
+			<WorkIntro
+				intro={workPage?.intro}
+				images={cardProjects.map((project) => project.image).filter(Boolean)}
+			/>
 			<ProjectCards projects={cardProjects} />
 			<WorkOutro closing={workPage?.closing} />
 

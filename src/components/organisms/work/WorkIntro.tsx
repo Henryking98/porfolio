@@ -14,7 +14,7 @@ import type { WorkPageContent } from '@/sanity/lib/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
+const FALLBACK_IMAGES = [
 	'/assets/images/work-1.webp',
 	'/assets/images/work-2.webp',
 	'/assets/images/work-3.png',
@@ -27,18 +27,19 @@ const projects = [
 
 type WorkIntroProps = {
 	intro?: WorkPageContent['intro'] | null;
+	images?: string[];
 };
 
-export function WorkIntro({ intro }: WorkIntroProps) {
+export function WorkIntro({ intro, images }: WorkIntroProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
 	const arrowRef = useRef<HTMLDivElement>(null);
 	const progressRef = useRef(0);
-	const heading = intro?.heading.trim()
-		? intro.heading
-		: 'Built to Be Used.';
+	const heading = intro?.heading.trim() ? intro.heading : 'Built to Be Used.';
 	const supportingText = intro?.supportingText.trim()
 		? intro.supportingText
 		: 'A curated set of projects where product thinking meets real engineering — interfaces, integrations, and everything in between.';
+
+	const floatingImages = images && images.length > 0 ? images : FALLBACK_IMAGES;
 
 	useFloatImages(stageRef, progressRef);
 	useLogoBands(progressRef);
@@ -160,7 +161,7 @@ export function WorkIntro({ intro }: WorkIntroProps) {
 			<div id="header-dot" />
 
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
-				{projects.map((src, i) => (
+				{floatingImages.map((src, i) => (
 					<div
 						key={i}
 						className="ft absolute left-0 top-0 h-33.5 w-50 overflow-hidden rounded-lg will-change-transform"

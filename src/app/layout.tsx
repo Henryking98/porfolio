@@ -68,6 +68,7 @@ import './globals.css';
 import CustomScrollbar from '@/components/molecules/CustomScrollbar';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { Cursor, SmokeCursor } from '@/components/cursor';
+import { SanityLive } from '@/sanity/lib/live';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 				<Cursor />
 				<CustomScrollbar />
 				<SmoothScrollProvider>{children}</SmoothScrollProvider>
+				<SanityLive />
 			</body>
 		</html>
 	);
