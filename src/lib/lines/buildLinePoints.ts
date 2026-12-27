@@ -5,6 +5,7 @@ export type Dot = { dotX: number; dotY: number; el?: HTMLElement };
 export type LinePoint = { x: number; y: number; t: number; nx?: number; ny?: number };
 
 const SEGMENT_STEPS = 16;
+const MAX_SAMPLE_SPACING = 12;
 const SPREAD_FACTOR = 0.14;
 
 export function buildLinePoints(
@@ -57,9 +58,13 @@ export function buildLinePoints(
 			const startSlope = slopeAt(segment);
 			const endSlope = slopeAt(segment + 1);
 			const firstStep = segment === 0 ? 0 : 1;
+			const segmentSteps = Math.max(
+				SEGMENT_STEPS,
+				Math.ceil(Math.hypot(end.dotX - start.dotX, dy) / MAX_SAMPLE_SPACING),
+			);
 
-			for (let step = firstStep; step <= SEGMENT_STEPS; step++) {
-				const u = step / SEGMENT_STEPS;
+			for (let step = firstStep; step <= segmentSteps; step++) {
+				const u = step / segmentSteps;
 				const u2 = u * u;
 				const u3 = u2 * u;
 				const x =

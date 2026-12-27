@@ -12,6 +12,10 @@
 
 export type WarpPoint = { x: number; y: number; t: number; nx?: number; ny?: number };
 
+const WAVE_CYCLES_PER_GATE_SPACING = 0.26;
+const GATE_RADIUS_PER_SPACING = 0.296;
+const EDGE_RADIUS_PER_SPACING = 0.423;
+
 export function warpLine(
 	points: WarpPoint[],
 	canvasWidth: number,
@@ -20,8 +24,26 @@ export function warpLine(
 	gates: number[] = [],
 ): WarpPoint[] {
 	const amplitude = Math.min(canvasWidth * 0.022, 24);
-	const gateRadius = 0.035;
-	const edgeRadius = 0.05;
+	const startY = points[0]?.y ?? 0;
+	const endY = points[points.length - 1]?.y ?? startY;
+	const pathDistance = Math.max(1, endY - startY);
+	const gatePositions = gates
+		.map((gate) => startY + gate * pathDistance)
+		.sort((a, b) => a - b);
+	const gateSpacings = gatePositions
+		.slice(1)
+		.map((position, index) => position - gatePositions[index])
+		.filter((spacing) => spacing > 0);
+	const sortedSpacings = gateSpacings.sort((a, b) => a - b);
+	const middleSpacing = Math.floor(sortedSpacings.length / 2);
+	const medianGateSpacing =
+		sortedSpacings.length === 0
+			? pathDistance
+			: sortedSpacings.length % 2 === 0
+				? (sortedSpacings[middleSpacing - 1] + sortedSpacings[middleSpacing]) / 2
+				: sortedSpacings[middleSpacing];
+	const gateRadius = medianGateSpacing * GATE_RADIUS_PER_SPACING;
+	const edgeRadius = medianGateSpacing * EDGE_RADIUS_PER_SPACING;
 	const smoothstep = (value: number) => {
 		const t = Math.max(0, Math.min(1, value));
 		return t * t * (3 - 2 * t);
@@ -31,18 +53,24 @@ export function warpLine(
 		if (index === 0) return { ...p };
 
 		let gateScale = 1;
-		for (let i = 0; i < gates.length; i++) {
-			const dist = Math.abs(p.t - gates[i]);
+		for (let i = 0; i < gatePositions.length; i++) {
+			const dist = Math.abs(p.y - gatePositions[i]);
 			if (dist < gateRadius) {
 				gateScale = Math.min(gateScale, smoothstep(dist / gateRadius));
 			}
 		}
 
 		const edgeScale = Math.min(
-			smoothstep(p.t / edgeRadius),
-			smoothstep((1 - p.t) / edgeRadius),
+			smoothstep((p.y - startY) / edgeRadius),
+			smoothstep((endY - p.y) / edgeRadius),
 		);
-		const phase = p.t * Math.PI * 2 * 2.2 + seed + time * 0.45;
+		const phase =
+			((p.y - startY) / medianGateSpacing) *
+				Math.PI *
+				2 *
+				WAVE_CYCLES_PER_GATE_SPACING +
+			seed +
+			time * 0.45;
 		const displacement = Math.sin(phase) * amplitude * gateScale * edgeScale;
 		const nx = p.nx ?? 0;
 		const ny = p.ny ?? 1;

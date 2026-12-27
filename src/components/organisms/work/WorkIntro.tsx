@@ -164,18 +164,35 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 				{floatingImages.map((src, i) => (
 					<div
 						key={i}
-						className="ft absolute left-0 top-0 h-33.5 w-50 overflow-hidden rounded-lg will-change-transform"
+						className="ft absolute left-0 top-0 h-33.5 w-53.5 overflow-hidden rounded-md will-change-transform"
 						style={{ opacity: 0 }}
 					>
 						<Image
 							src={src}
 							alt=""
-							width={170}
-							height={114}
-							className="h-full w-full object-cover"
+							width={800}
+							height={500}
+							sizes="(max-width: 768px) 50vw, 214px"
+							className="h-full w-full rounded-md object-cover"
 						/>
 					</div>
 				))}
+				{/* {floatingImages.map((src, i) => (
+					<div
+						key={i}
+						className="ft absolute left-0 top-0 flex h-33.5 w-50 items-center justify-center overflow-hidden rounded-sm will-change-transform"
+						style={{ opacity: 0 }}
+					>
+						<Image
+							src={src}
+							alt=""
+							width={800}
+							height={536}
+							sizes="(max-width: 768px) 50vw, 200px"
+							className="max-h-full max-w-full rounded-md object-contain"
+						/>
+					</div>
+				))} */}
 			</div>
 
 			<div className="relative z-20">
