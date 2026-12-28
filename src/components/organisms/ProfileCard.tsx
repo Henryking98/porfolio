@@ -10,6 +10,7 @@ import { useWorkStore } from '@/stores/workStore';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { PillButton } from '../atom/PillButton';
+import { Logo } from '../atom/Logo';
 
 type ProfileCardProps = {
 	availabilityText?: string | null;
@@ -98,7 +99,7 @@ export function ProfileCard({ availabilityText }: ProfileCardProps) {
 				{/* Logo */}
 				<div className="absolute top-9.5 left-9.5">
 					<Link href="/" aria-label="Home" className="cursor__hoverable">
-						<Image src="/assets/images/logo.svg" alt="" width={40} height={40} />
+						<Logo alt="logo"/>
 					</Link>
 				</div>
 
