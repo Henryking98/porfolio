@@ -277,7 +277,7 @@ export function ProjectCards({ projects }: ProjectCardsProps) {
 
 					<div className="card-info flex flex-col gap-3 sm:gap-4">
 						<div className="flex items-start justify-between gap-4">
-							<h2 className="font-apfel text-[clamp(1.15rem,1.7vw,1.35rem)] font-medium leading-[1.2] tracking-tight text-[#FFFFFFD9]">
+							<h2 className="font-apfel text-[clamp(1.15rem,1.7vw,1.35rem)] font-medium leading-[1.2] tracking-tight text-[#FFFFFFD9] uppercase">
 								{p.title}
 							</h2>
 

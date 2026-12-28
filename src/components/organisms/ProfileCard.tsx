@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { Separator } from '../ui/separator';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { StatusLine } from '../atom/StatusLine';
 import { useWorkStore } from '@/stores/workStore';
 import { useEffect, useRef } from 'react';
@@ -81,7 +81,7 @@ export function ProfileCard({ availabilityText }: ProfileCardProps) {
 
 				{/* Vertical availability status */}
 				<div className="absolute top-1/2 left-0 z-2 flex -translate-y-1/2 items-center">
-					<StatusLine height={260} width={32} className="grayscale" />
+					<StatusLine height={280} width={32} className="grayscale" />
 
 					<p className="pointer-events-none absolute inset-0 z-3 inline-flex flex-col items-center justify-center gap-2 text-[rgba(255,255,255,0.72)]">
 						<span
@@ -98,7 +98,7 @@ export function ProfileCard({ availabilityText }: ProfileCardProps) {
 				{/* Logo */}
 				<div className="absolute top-9.5 left-9.5">
 					<Link href="/" aria-label="Home" className="cursor__hoverable">
-						<Image src="/assets/images/logo2.png" alt="" width={40} height={40} />
+						<Image src="/assets/images/logo.svg" alt="" width={40} height={40} />
 					</Link>
 				</div>
 

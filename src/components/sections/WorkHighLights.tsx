@@ -132,7 +132,7 @@ export function WorkHighLights({ content }: WorkHighlightsProps) {
 				scrollTrigger: {
 					trigger: closingEl,
 					start: 'top bottom',
-					end: 'top 60%',
+					end: 'top 70%',
 					scrub: true,
 				},
 			});
@@ -200,7 +200,10 @@ export function WorkHighLights({ content }: WorkHighlightsProps) {
 								}}
 							>
 								<div className="rounded-[24px] bg-linear-to-b from-white/0 via-white/6 to-white/12 p-1 shadow-[0_0.5px_0.5px_rgba(0,0,0,0.06),0_1px_1px_-0.5px_rgba(0,0,0,0.06),0_3px_3px_-1.5px_rgba(0,0,0,0.06),0_5px_5px_-2.5px_rgba(0,0,0,0.12),inset_0_0.5px_0.5px_rgba(255,255,255,0.08),inset_0_1px_3px_rgba(255,255,255,0.03),inset_0_-4px_12px_rgba(255,255,255,0.04)]">
-									<div className="relative aspect-16/10 w-full overflow-hidden rounded-[20px] bg-[#0f0f0f]">
+									<div
+										className="relative w-full overflow-hidden rounded-[20px] bg-[#0f0f0f]"
+										style={{ aspectRatio: '708 / 465' }}
+									>
 										{project.image && (
 											<Image
 												src={project.image}
