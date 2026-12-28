@@ -102,6 +102,7 @@ export function useFlagwave() {
 
 	return { canvasRef };
 }
+
 // 'use client';
 
 // import { useEffect, useRef } from 'react';

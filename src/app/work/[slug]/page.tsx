@@ -1,16 +1,21 @@
 import { notFound } from 'next/navigation';
-import { projects } from '@/lib/projects';
-import { getProjectBySlug } from '@/sanity/lib/content';
+import { getProjectBySlug, getProjects } from '@/sanity/lib/content';
 import { WorkDetail } from '@/components/organisms/work/WorkDetail';
 
 export default async function WorkDetailPage({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params;
-	const project = await getProjectBySlug(slug);
+
+	// Fetch the current project AND the full list from Sanity in parallel.
+	const [project, allProjects] = await Promise.all([getProjectBySlug(slug), getProjects()]);
+
 	if (!project) notFound();
 
-	const index = projects.findIndex((p) => p.id === slug);
-	const prev = index > 0 ? projects[index - 1] : null;
-	const next = index >= 0 ? projects[index + 1] ?? null : null;
+	// Find the current project in the ordered Sanity list.
+	// `getProjects()` returns projects sorted by title
+	const index = allProjects.findIndex((p) => p.id === slug);
+
+	const prev = index > 0 ? allProjects[index - 1] : null;
+	const next = index >= 0 && index < allProjects.length - 1 ? allProjects[index + 1] : null;
 
 	return <WorkDetail project={project} prev={prev} next={next} />;
 }

@@ -49,6 +49,9 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 
 	useGSAP(() => {
 		const aside = asideRef.current;
+
+        console.log('GALLERY:', project.gallery);
+
 		const gallery = galleryRef.current;
 		if (!aside || !gallery) return;
 
@@ -100,7 +103,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 					ease: 'power3.out',
 					scrollTrigger: {
 						trigger: el,
-						start: 'top 88%',
+						start: 'top 96%',
 						toggleActions: 'play none none reverse',
 					},
 				},
@@ -122,7 +125,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 					ease: 'power3.out',
 					scrollTrigger: {
 						trigger: el,
-						start: 'top 85%',
+						start: 'top 96%',
 						toggleActions: 'play none none reverse',
 					},
 				},
@@ -365,7 +368,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 				{/* RIGHT: project gallery */}
 				<div ref={galleryRef} className="min-w-0 py-10 max-[900px]:py-4">
 					{project.gallery.length > 0 && (
-						<div className="flex flex-col gap-7">
+						<div className="flex flex-col">
 							{project.gallery.map((img, index) => (
 								<div
 									key={`${img.src}-${index}`}
@@ -396,8 +399,8 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 										sizes="(max-width: 900px) 100vw, 64vw"
 										className={
 											img.withBg
-												? 'object-contain p-8 sm:p-12 lg:p-16'
-												: 'object-cover'
+												? 'object-contain px-12 py-4 rounded-xl!'
+												: 'object-contain rounded-xl!'
 										}
 									/>
 								</div>
