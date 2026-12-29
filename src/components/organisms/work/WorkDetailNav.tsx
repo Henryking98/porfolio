@@ -99,7 +99,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 			{/* ── Mobile sticky bottom bar ── */}
 			<nav
 				aria-label="Project navigation"
-				className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#090A09]/85 backdrop-blur-md lg:hidden"
+				className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#090A09] shadow-[0_-12px_40px_rgba(0,0,0,0.6)] lg:hidden"
 				style={{
 					paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
 				}}
