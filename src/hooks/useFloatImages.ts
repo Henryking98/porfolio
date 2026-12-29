@@ -1,6 +1,6 @@
 'use client';
 
-import { IMAGE_SHRINK_OFFSET_Y} from '@/lib/constants/logoOrigin';
+import { IMAGE_SHRINK_FRACTION } from '@/lib/constants/logoOrigin';
 import { useEffect, useRef } from 'react';
 
 type FloatState = {
@@ -23,10 +23,9 @@ type FloatState = {
 	hadConverged: boolean;
 };
 
-const FIRST_START = 0.12;// progress when tile 0 leaves
+const FIRST_START = 0.12; // progress when tile 0 leaves
 const LAST_START = 0.7; // progress when last tile leaves
 const DURATION = 0.25;
-const SHRINK_SHIFT_UP = IMAGE_SHRINK_OFFSET_Y;
 
 export function useFloatImages(
 	containerRef: React.RefObject<HTMLDivElement | null>,
@@ -82,10 +81,12 @@ export function useFloatImages(
 			const logoEl = document.querySelector<HTMLElement>('#logo-circle');
 			let logoCx = W / 2;
 			let logoCy = H / 2;
+			let shrinkShift = 0;
 			if (logoEl) {
 				const r = logoEl.getBoundingClientRect();
 				logoCx = r.left + r.width / 2;
 				logoCy = r.top + r.height / 2;
+				shrinkShift = r.height * IMAGE_SHRINK_FRACTION;
 			}
 
 			for (let i = 0; i < statesRef.current.length; i++) {
@@ -172,9 +173,9 @@ export function useFloatImages(
 					s.hadConverged = true;
 				}
 
-				// Target = logo center + small downward offset
+				// Target = logo center + small downward offset (fraction of logo height)
 				const targetX = logoCx - tileW / 2;
-				const targetY = logoCy + SHRINK_SHIFT_UP - tileH / 2;
+				const targetY = logoCy + shrinkShift - tileH / 2;
 
 				const eased = localProgress * localProgress * (3 - 2 * localProgress);
 				const x = s.startX + (targetX - s.startX) * eased;
@@ -227,25 +228,26 @@ function spawn(s: FloatState) {
 	s.life = 6 + 6 * Math.random();
 }
 
-// function spawn(s: FloatState) {
-// 	const W = window.innerWidth;
-// 	const H = window.innerHeight;
-// 	const TW = s.el.offsetWidth || 170;
-// 	const TH = s.el.offsetHeight || 114;
+// // function spawn(s: FloatState) {
+// // 	const W = window.innerWidth;
+// // 	const H = window.innerHeight;
+// // 	const TW = s.el.offsetWidth || 170;
+// // 	const TH = s.el.offsetHeight || 114;
 
-// 	const MIN_RADIUS = Math.min(W, H) * 0.32;
-// 	const MAX_RADIUS = Math.min(W, H) * 0.62;
-// 	const angle = Math.random() * Math.PI * 2;
-// 	const radius = MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS);
+// // 	const MIN_RADIUS = Math.min(W, H) * 0.32;
+// // 	const MAX_RADIUS = Math.min(W, H) * 0.62;
+// // 	const angle = Math.random() * Math.PI * 2;
+// // 	const radius = MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS);
 
-// 	s.x = W / 2 + Math.cos(angle) * radius - TW / 2;
-// 	s.y = H / 2 + Math.sin(angle) * radius - TH / 2;
+// // 	s.x = W / 2 + Math.cos(angle) * radius - TW / 2;
+// // 	s.y = H / 2 + Math.sin(angle) * radius - TH / 2;
 
-// 	const speed = 18 + 28 * Math.random();
-// 	const dir = Math.random() * Math.PI * 2;
-// 	s.vx = Math.cos(dir) * speed;
-// 	s.vy = Math.sin(dir) * speed;
-// 	s.scale = 0.35 + 0.65 * Math.random();
-// 	s.age = 0;
-// 	s.life = 6 + 6 * Math.random();
-// }
+// // 	const speed = 18 + 28 * Math.random();
+// // 	const dir = Math.random() * Math.PI * 2;
+// // 	s.vx = Math.cos(dir) * speed;
+// // 	s.vy = Math.sin(dir) * speed;
+// // 	s.scale = 0.35 + 0.65 * Math.random();
+// // 	s.age = 0;
+// // 	s.life = 6 + 6 * Math.random();
+// // }
+

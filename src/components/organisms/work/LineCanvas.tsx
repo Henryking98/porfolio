@@ -51,7 +51,6 @@ export function LineCanvas() {
 						layout.origin.x,
 						layout.origin.y,
 						w,
-						// window.scrollX,
 						layout.origin.y,
 						layout.scrollEnd,
 					)
@@ -170,6 +169,11 @@ export function LineCanvas() {
 				if (cw.revealed !== shouldReveal) {
 					cw.setRevealed(shouldReveal);
 				}
+				// Toggle the class on the card element so the card's text
+				// (.card-info) reveals at the same time as the image (CardWave).
+				if (dot.el.classList.contains('is-revealed') !== shouldReveal) {
+					dot.el.classList.toggle('is-revealed', shouldReveal);
+				}
 			}
 		};
 
@@ -236,4 +240,3 @@ export function LineCanvas() {
 		</>
 	);
 }
-

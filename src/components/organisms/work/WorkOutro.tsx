@@ -10,9 +10,7 @@ type WorkOutroProps = {
 };
 
 export function WorkOutro({ closing }: WorkOutroProps) {
-	const heading = closing?.heading.trim()
-		? closing.heading
-		: 'From idea to dependable product.';
+	const heading = closing?.heading.trim() ? closing.heading : 'From idea to dependable product.';
 	const description = closing?.description.trim()
 		? closing.description
 		: 'Good ideas deserve more than a working prototype. They deserve thoughtful engineering, careful execution, and the attention needed to become products people can depend on.';
@@ -22,14 +20,12 @@ export function WorkOutro({ closing }: WorkOutroProps) {
 	const ctaDescription = closing?.cta?.description?.trim()
 		? closing.cta.description
 		: 'I enjoy working through interesting problems and turning ideas into useful, dependable software.';
-	const ctaText = closing?.cta?.text?.trim()
-		? closing.cta.text
-		: "Let's talk about your project";
+	const ctaText = closing?.cta?.text?.trim() ? closing.cta.text : "Let's talk about your project";
 
 	return (
 		<section
 			id="work-outro"
-			className="relative z-10 mx-auto w-full max-w-[1540px] px-[4%] pb-24 pt-16 max-[760px]:pb-16 max-[760px]:pt-12"
+			className="relative z-10 mx-auto w-full max-w-[96.25rem] px-[4%] pb-24 pt-16 max-[760px]:px-[5%] max-[760px]:pb-16 max-[760px]:pt-12"
 		>
 			<div id="work-outro-badge" className="flex justify-center">
 				<SectionBadge
@@ -50,7 +46,7 @@ export function WorkOutro({ closing }: WorkOutroProps) {
 			</div>
 
 			<div className="mt-20 border-y border-white/10 py-10 max-[760px]:mt-14 max-[760px]:py-8">
-				<div className="flex items-center justify-between gap-8 max-[760px]:flex-col max-[760px]:items-start">
+				<div className="flex items-center justify-between gap-8 max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-6">
 					<div className="max-w-2xl">
 						<p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FFFFFF55]">
 							Have a project worth exploring?
@@ -67,17 +63,17 @@ export function WorkOutro({ closing }: WorkOutroProps) {
 
 					<Link
 						href="/#contact"
-						className="cursor__hoverable magnetic group inline-flex shrink-0 items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-5 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
+						className="cursor__hoverable magnetic group inline-flex shrink-0 items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-5 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15 max-[760px]:py-1.5 max-[760px]:pl-4 max-[760px]:pr-1.5"
 					>
 						{ctaText}
-						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#090A09] transition-transform duration-300 group-hover:rotate-45">
-							<ArrowUpRight size={17} />
+						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#090A09] transition-transform duration-300 group-hover:rotate-45 max-[760px]:size-8">
+							<ArrowUpRight className="size-4.25 max-[760px]:size-4" />
 						</span>
 					</Link>
 				</div>
 			</div>
 
-			<div className="flex items-center justify-between border-t border-white/10 pt-6 text-[11px] text-[#FFFFFF55] max-[560px]:flex-wrap max-[560px]:gap-4">
+			<div className="flex items-center justify-between border-t border-white/10 pt-6 text-[0.6875rem] text-[#FFFFFF55] max-[560px]:flex-wrap max-[560px]:gap-4">
 				<p>Thoughtfully built. Intentionally engineered.</p>
 
 				<div className="flex items-center gap-5">
@@ -94,10 +90,7 @@ export function WorkOutro({ closing }: WorkOutroProps) {
 						aria-label="Back to top"
 						className="cursor__hoverable magnetic group grid size-9 place-items-center rounded-full border border-white/10 bg-white/3 text-[#FFFFFF80] transition-all duration-300 hover:border-[#00de51]/40 hover:bg-[#00de51]/10 hover:text-[#00de51]"
 					>
-						<ArrowUpRight
-							size={15}
-							className="-rotate-45 transition-transform duration-300 group-hover:-translate-y-0.5"
-						/>
+						<ArrowUpRight className="size-3.75 -rotate-45 transition-transform duration-300 group-hover:-translate-y-0.5" />
 					</button>
 				</div>
 			</div>

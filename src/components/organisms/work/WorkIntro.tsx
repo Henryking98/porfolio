@@ -156,7 +156,7 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 		<div
 			ref={stageRef}
 			id="page-header-pin"
-			className="relative flex h-svh w-full flex-col items-center justify-center overflow-hidden px-6 text-center"
+			className="relative flex h-svh w-full flex-col items-center justify-center overflow-hidden px-5 text-center sm:px-6"
 		>
 			<div id="header-dot" />
 
@@ -164,7 +164,7 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 				{floatingImages.map((src, i) => (
 					<div
 						key={i}
-						className="ft absolute left-0 top-0 h-33.5 w-53.5 overflow-hidden rounded-md will-change-transform"
+						className="ft absolute left-0 top-0 h-[96px] w-[152px] overflow-hidden rounded-md will-change-transform sm:h-[134px] sm:w-[214px]"
 						style={{ opacity: 0 }}
 					>
 						<Image
@@ -183,7 +183,7 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 				<WorkLogo />
 			</div>
 
-			<div className="relative z-30 mt-6 flex justify-center">
+			<div className="relative z-30 mt-5 flex justify-center sm:mt-6">
 				<SectionBadge
 					label="Selected work"
 					icon={BriefcaseBusiness}
@@ -191,17 +191,20 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 				/>
 			</div>
 
-			<h1 className="relative z-30 mt-4 mb-5 font-apfel text-[clamp(2.25rem,4vw,3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
+			<h1 className="relative z-30 mt-3 mb-4 font-apfel text-[clamp(1.75rem,7vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8] sm:mt-4 sm:mb-5 sm:text-[clamp(2.25rem,4vw,3rem)]">
 				{heading}
 			</h1>
 
-			<p className="relative z-30 max-w-lg text-base leading-relaxed text-[#FFFFFF8F]">
+			<p className="relative z-30 max-w-lg text-sm leading-relaxed text-[#FFFFFF8F] sm:text-base">
 				{supportingText}
 			</p>
 
-			<div ref={arrowRef} className="absolute bottom-12 left-1/2 z-30 -translate-x-1/2">
+			<div
+				ref={arrowRef}
+				className="absolute bottom-10 left-1/2 z-30 -translate-x-1/2 sm:bottom-12"
+			>
 				<div className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-linear-to-b from-white/6 to-white/3 backdrop-blur-md">
-					<ArrowDown size={14} className="animate-bounce text-[#FFFFFF7A]" />
+					<ArrowDown className="size-3.5 animate-bounce text-[#FFFFFF7A]" />
 				</div>
 			</div>
 		</div>

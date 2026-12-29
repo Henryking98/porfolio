@@ -8,7 +8,7 @@
  * seed: per-line phase offset.
  * time: slow drift — pass 0 for static, or an incrementing value for shimmer.
  * gates: array of t values where the warp should be suppressed (at dots).
-  */
+ */
 
 export type WarpPoint = { x: number; y: number; t: number; nx?: number; ny?: number };
 
@@ -23,13 +23,13 @@ export function warpLine(
 	time: number,
 	gates: number[] = [],
 ): WarpPoint[] {
-	const amplitude = Math.min(canvasWidth * 0.022, 24);
+	// Amplitude is a fraction of the canvas width — 24px at 1536 (the 100%
+	// design width) — so it scales proportionally with the fluid root.
+	const amplitude = canvasWidth * 0.015625;
 	const startY = points[0]?.y ?? 0;
 	const endY = points[points.length - 1]?.y ?? startY;
 	const pathDistance = Math.max(1, endY - startY);
-	const gatePositions = gates
-		.map((gate) => startY + gate * pathDistance)
-		.sort((a, b) => a - b);
+	const gatePositions = gates.map((gate) => startY + gate * pathDistance).sort((a, b) => a - b);
 	const gateSpacings = gatePositions
 		.slice(1)
 		.map((position, index) => position - gatePositions[index])
@@ -65,10 +65,7 @@ export function warpLine(
 			smoothstep((endY - p.y) / edgeRadius),
 		);
 		const phase =
-			((p.y - startY) / medianGateSpacing) *
-				Math.PI *
-				2 *
-				WAVE_CYCLES_PER_GATE_SPACING +
+			((p.y - startY) / medianGateSpacing) * Math.PI * 2 * WAVE_CYCLES_PER_GATE_SPACING +
 			seed +
 			time * 0.45;
 		const displacement = Math.sin(phase) * amplitude * gateScale * edgeScale;

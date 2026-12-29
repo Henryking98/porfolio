@@ -1,11 +1,13 @@
 /**
- * Where the float images shrink to — offset from logo center.
- * Positive = below center. Currently 50 
+ * Where the float images shrink to — as a fraction of the logo's height,
+ * measured down from the logo's center. 50px at the 240px design size
+ * (h-60 = 15rem at root 16). 50 / 240 = 0.2083.
  */
-export const IMAGE_SHRINK_OFFSET_Y = 50;
+export const IMAGE_SHRINK_FRACTION = 0.208333;
 
 /**
- * Where the scroll-lines originate — offset from logo center.
- * Must be BELOW the image shrink point (greater than IMAGE_SHRINK_OFFSET_Y).
+ * Where the scroll-lines originate — as a fraction of the logo's height.
+ * Must be greater than IMAGE_SHRINK_FRACTION (so the origin sits below
+ * the shrink point). 58 / 240 = 0.241667.
  */
-export const LINE_ORIGIN_OFFSET_Y = 58;
+export const LINE_ORIGIN_FRACTION = 0.241667;

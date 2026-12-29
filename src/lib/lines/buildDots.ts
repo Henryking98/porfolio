@@ -9,7 +9,7 @@
  * responsive: clamp(280px, 32vw, 460px)).
  */
 
-import { LINE_ORIGIN_OFFSET_Y } from '../constants/logoOrigin';
+import { LINE_ORIGIN_FRACTION } from '../constants/logoOrigin';
 
 // Percentage from the top of the card thumb where the dot sits.
 // 0.12 = 12% of the thumb's height down from the top edge.
@@ -100,6 +100,11 @@ export function buildDots(): LineLayout | null {
 				: pinStageRect.top + scrollY
 			: null;
 
+	// Offset below the logo's center is a fraction of the logo's height — so
+	// it scales with the logo (which is rem-based and grows with the fluid root).
+	// 58px at 240px logo = 0.241667 — identical at 100%.
+	const lineOriginOffset = logoRect.height * LINE_ORIGIN_FRACTION;
+
 	const origin = {
 		el: logoEl,
 		x: logoRect.left + logoRect.width / 2 + scrollX,
@@ -109,8 +114,8 @@ export function buildDots(): LineLayout | null {
 					pinStage.offsetHeight +
 					(logoRect.top - pinStageRect.top) +
 					logoRect.height / 2 +
-					LINE_ORIGIN_OFFSET_Y
-				: logoRect.top + logoRect.height / 2 + LINE_ORIGIN_OFFSET_Y + scrollY,
+					lineOriginOffset
+				: logoRect.top + logoRect.height / 2 + lineOriginOffset + scrollY,
 	};
 	// ── Start after the pinned intro releases; finish at the final dot. ──
 	const scrollStart =
