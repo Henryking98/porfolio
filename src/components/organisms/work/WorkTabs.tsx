@@ -42,8 +42,6 @@ export function WorkTabs({ sections }: WorkTabsProps) {
 		const tabEl = tabRefs.current[activeTab];
 		if (!scrollEl || !tabEl) return;
 
-		// Use getBoundingClientRect relative to the container — robust
-		// regardless of offsetParent.
 		const containerRect = scrollEl.getBoundingClientRect();
 		const tabRect = tabEl.getBoundingClientRect();
 
@@ -59,11 +57,11 @@ export function WorkTabs({ sections }: WorkTabsProps) {
 	return (
 		<div className="mt-7 w-full min-w-0 lg:mt-9">
 			<div className="mb-4 flex items-center justify-between lg:mb-5">
-				<p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
+				<p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
 					PROJECT BREAKDOWN
 				</p>
 
-				<p className="text-[10px] tabular-nums text-[#FFFFFF50]">
+				<p className="text-[0.625rem] tabular-nums text-[#FFFFFF50]">
 					{String(
 						Math.max(sections.findIndex((section) => section.id === activeTab) + 1, 1),
 					).padStart(2, '0')}
@@ -96,7 +94,7 @@ export function WorkTabs({ sections }: WorkTabsProps) {
 								className="group cursor__hoverable relative inline-flex shrink-0 flex-col items-start pb-3 text-left"
 							>
 								<span
-									className={`whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.04em] transition-colors duration-300 ${
+									className={`whitespace-nowrap text-[0.6875rem] font-medium uppercase tracking-[0.04em] transition-colors duration-300 ${
 										isActive
 											? 'text-[#FFFFFFB8]'
 											: 'text-[#FFFFFF50] group-hover:text-[#FFFFFF8F]'
@@ -129,7 +127,7 @@ export function WorkTabs({ sections }: WorkTabsProps) {
 						{activeSection.label}
 					</p>
 
-					<p className="max-w-lg text-[13px] leading-[1.75] text-[#FFFFFF8F] lg:leading-[1.85]">
+					<p className="max-w-lg text-[0.8125rem] leading-[1.75] text-[#FFFFFF8F] lg:leading-[1.85]">
 						{activeSection.content}
 					</p>
 				</div>

@@ -14,7 +14,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 		<>
 			{/* ── Desktop inline nav (unchanged) ── */}
 			<div className="hidden border-t border-[#FFFFFF14] pt-5 lg:block">
-				<p className="mb-5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
+				<p className="mb-5 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
 					Explore More Projects
 				</p>
 
@@ -27,14 +27,13 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 							<div className="flex min-w-0 items-center gap-3">
 								<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
 									<ArrowLeft
-										size={13}
 										strokeWidth={1.5}
-										className="transition-transform duration-300 group-hover:-translate-x-0.5"
+										className="size-[0.8125rem] transition-transform duration-300 group-hover:-translate-x-0.5"
 									/>
 								</span>
 
 								<div className="min-w-0">
-									<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+									<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 										Previous Project
 									</p>
 									<p className="truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-[#FFFFFFC7]">
@@ -46,10 +45,10 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					) : (
 						<div className="flex items-center gap-3 opacity-30">
 							<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowLeft size={13} strokeWidth={1.5} />
+								<ArrowLeft strokeWidth={1.5} className="size-[0.8125rem]" />
 							</span>
 							<div>
-								<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Previous Project
 								</p>
 								<p className="text-xs text-[#FFFFFF70]">No previous project</p>
@@ -65,13 +64,12 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 							<div className="flex min-w-0 items-center gap-3">
 								<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
 									<ArrowRight
-										size={13}
 										strokeWidth={1.5}
-										className="transition-transform duration-300 group-hover:translate-x-0.5"
+										className="size-[0.8125rem] transition-transform duration-300 group-hover:translate-x-0.5"
 									/>
 								</span>
 								<div className="min-w-0">
-									<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+									<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 										Next Project
 									</p>
 									<p className="truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-[#FFFFFFC7]">
@@ -83,10 +81,10 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					) : (
 						<div className="flex items-center gap-3 opacity-30">
 							<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowRight size={13} strokeWidth={1.5} />
+								<ArrowRight strokeWidth={1.5} className="size-[0.8125rem]" />
 							</span>
 							<div>
-								<p className="mb-1 text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Next Project
 								</p>
 								<p className="text-xs text-[#FFFFFF70]">No next project</p>
@@ -104,17 +102,17 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
 				}}
 			>
-				<div className="mx-auto flex max-w-[1700px] items-center justify-between gap-3 px-4 pt-3 sm:px-6">
+				<div className="mx-auto flex max-w-[106.25rem] items-center justify-between gap-3 px-4 pt-3 sm:px-6">
 					{prev ? (
 						<Link
 							href={prev.href}
 							className="group flex min-w-0 flex-1 items-center gap-2 text-left"
 						>
 							<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
-								<ArrowLeft size={12} strokeWidth={1.5} />
+								<ArrowLeft strokeWidth={1.5} className="size-3" />
 							</span>
 							<span className="min-w-0">
-								<span className="block text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<span className="block text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Previous
 								</span>
 								<span className="block truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-white">
@@ -125,10 +123,10 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					) : (
 						<div className="flex min-w-0 flex-1 items-center gap-2 opacity-30">
 							<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowLeft size={12} strokeWidth={1.5} />
+								<ArrowLeft strokeWidth={1.5} className="size-3" />
 							</span>
 							<span className="min-w-0">
-								<span className="block text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<span className="block text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Previous
 								</span>
 								<span className="block truncate text-xs text-[#FFFFFF70]">
@@ -144,7 +142,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 							className="group flex min-w-0 flex-1 items-center justify-end gap-2 text-right"
 						>
 							<span className="min-w-0">
-								<span className="block text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<span className="block text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Next
 								</span>
 								<span className="block truncate text-xs text-[#FFFFFF8F] transition-colors duration-300 group-hover:text-white">
@@ -152,13 +150,13 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 								</span>
 							</span>
 							<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
-								<ArrowRight size={12} strokeWidth={1.5} />
+								<ArrowRight strokeWidth={1.5} className="size-3" />
 							</span>
 						</Link>
 					) : (
 						<div className="flex min-w-0 flex-1 items-center justify-end gap-2 opacity-30">
 							<span className="min-w-0 text-right">
-								<span className="block text-[9px] font-medium uppercase tracking-widest text-[#FFFFFF45]">
+								<span className="block text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
 									Next
 								</span>
 								<span className="block truncate text-xs text-[#FFFFFF70]">
@@ -166,7 +164,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 								</span>
 							</span>
 							<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowRight size={12} strokeWidth={1.5} />
+								<ArrowRight strokeWidth={1.5} className="size-3" />
 							</span>
 						</div>
 					)}

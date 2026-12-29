@@ -160,7 +160,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 								aria-label="Back to portfolio"
 								className="inline-flex cursor__hoverable"
 							>
-								<Logo alt="logo" />
+								<Logo alt="logo" className="h-10 w-10" />
 							</Link>
 
 							<Link
@@ -168,9 +168,8 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 								className="group inline-flex cursor__hoverable items-center gap-2 text-xs! font-normal uppercase tracking-[0.08em] text-[#FFFFFF70] transition-colors duration-300 hover:text-[#00de51]"
 							>
 								<ArrowLeft
-									size={12}
 									strokeWidth={1.5}
-									className="transition-transform duration-300 group-hover:-translate-x-1"
+									className="size-3 transition-transform duration-300 group-hover:-translate-x-1"
 								/>
 								Back to work
 							</Link>
@@ -200,9 +199,8 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 							>
 								Visit Website
 								<ArrowUpRight
-									size={14}
 									strokeWidth={1.5}
-									className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+									className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
 								/>
 							</a>
 						)}

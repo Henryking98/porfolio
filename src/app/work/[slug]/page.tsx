@@ -17,5 +17,14 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
 	const prev = index > 0 ? allProjects[index - 1] : null;
 	const next = index >= 0 && index < allProjects.length - 1 ? allProjects[index + 1] : null;
 
-	return <WorkDetail project={project} prev={prev} next={next} />;
+	return (
+		<>
+			<style>{`
+				@media (min-width: 1280px) {
+					html { font-size: clamp(16px, 1.041667vw, 64px); }
+				}
+			`}</style>
+			<WorkDetail project={project} prev={prev} next={next} />
+		</>
+	);
 }
