@@ -28,7 +28,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 								<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
 									<ArrowLeft
 										strokeWidth={1.5}
-										className="size-[0.8125rem] transition-transform duration-300 group-hover:-translate-x-0.5"
+										className="size-3.25 transition-transform duration-300 group-hover:-translate-x-0.5"
 									/>
 								</span>
 
@@ -45,7 +45,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					) : (
 						<div className="flex items-center gap-3 opacity-30">
 							<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowLeft strokeWidth={1.5} className="size-[0.8125rem]" />
+								<ArrowLeft strokeWidth={1.5} className="size-3.25" />
 							</span>
 							<div>
 								<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
@@ -65,7 +65,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 								<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70] transition-all duration-300 group-hover:border-[#00de51]/40 group-hover:text-[#00de51]">
 									<ArrowRight
 										strokeWidth={1.5}
-										className="size-[0.8125rem] transition-transform duration-300 group-hover:translate-x-0.5"
+										className="size-3.25 transition-transform duration-300 group-hover:translate-x-0.5"
 									/>
 								</span>
 								<div className="min-w-0">
@@ -81,7 +81,7 @@ export function WorkDetailNav({ prev, next }: WorkDetailNavProps) {
 					) : (
 						<div className="flex items-center gap-3 opacity-30">
 							<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FFFFFF70]">
-								<ArrowRight strokeWidth={1.5} className="size-[0.8125rem]" />
+								<ArrowRight strokeWidth={1.5} className="size-3.25" />
 							</span>
 							<div>
 								<p className="mb-1 text-[0.5625rem] font-medium uppercase tracking-widest text-[#FFFFFF45]">
