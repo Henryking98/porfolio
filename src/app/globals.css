@@ -330,8 +330,8 @@ button {
    default classes, and any `[Nrem]` values) scale proportionally.
    Mobile (<1024px) stays at the default 16px root — the responsive design
    works as-is. */
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) {
 	html {
 		font-size: clamp(13px, 0.833333vw, 40px);
 	}
-}
+} */
