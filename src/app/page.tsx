@@ -9,6 +9,7 @@ import { Contact } from '@/components/sections/Contact';
 import { Testimonials } from '@/components/sections/Testimonial';
 import { HomeBackground } from '@/components/home/HomeBackground';
 import { HomeClock } from '@/components/home/HomeClock';
+import { MobileNav } from '@/components/home/MobileNav';
 import { getHomePageContent } from '@/sanity/lib/content';
 import './homepage.css';
 import { Footer } from '@/components/sections/Footer';
@@ -18,6 +19,8 @@ export default async function Home() {
 
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip pb-18">
+			<MobileNav />
+
 			{/* Home-page-only fluid root */}
 			<style>{`
 				@media (min-width: 1280px) {
@@ -32,7 +35,9 @@ export default async function Home() {
 
 			<ProjectSidebar />
 
-			<HomeClock />
+			<div className="max-lg:hidden">
+				<HomeClock />
+			</div>
 
 			<SideRail />
 

@@ -47,7 +47,7 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 
 	return (
 		<nav
-			className="fixed right-4.5 top-1/2 z-50 flex -translate-y-1/2 flex-col items-center gap-2"
+			className="fixed right-4.5 top-1/2 z-50 flex -translate-y-1/2 flex-col items-center gap-2 max-lg:top-auto max-lg:bottom-6 max-lg:right-4 max-lg:translate-y-0"
 			aria-label="Portfolio navigation"
 		>
 			<div className={cn('rounded-full backdrop-blur-md', glassSurface)}>
@@ -65,7 +65,12 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 				</button>
 			</div>
 
-			<ul className={cn('flex flex-col gap-1 rounded-full px-1 py-1', glassSurface)}>
+			<ul
+				className={cn(
+					'flex flex-col gap-1 rounded-full px-1 py-1 max-lg:hidden',
+					glassSurface,
+				)}
+			>
 				{links.map(({ label, href, icon: Icon }) => {
 					const isActive = activeSection === href.replace('#', '');
 
@@ -110,20 +115,14 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 				})}
 			</ul>
 
-			<a
-				className={`${railItem} group to-top`}
-				href="#home"
+			<button
+				type="button"
+				onClick={() => window.lenis?.scrollTo(0, { duration: 1.6 })}
 				aria-label="Back to top"
+				className={`${railItem} group`}
 			>
-				<ArrowUp
-					className="size-3.75 text-[#FFFFFF5C] transition-colors duration-200 group-hover:text-[#00de51]"
-				/>
-			</a>
-
-			<span
-				className="hidden h-0.5 w-6 bg-[#777] shadow-[0_0.4375rem_0_#777,0_0.875rem_0_#777] max-[760px]:block"
-				aria-hidden="true"
-			/>
+				<ArrowUp className="size-3.75 text-[#FFFFFF5C] transition-colors duration-200 group-hover:text-[#00de51]" />
+			</button>
 		</nav>
 	);
 }

@@ -1,5 +1,17 @@
 import type { ComponentType } from 'react';
 
+type LenisInstance = {
+	scrollTo: (
+		target: number | HTMLElement | string,
+		options?: {
+			duration?: number;
+			offset?: number;
+			immediate?: boolean;
+			easing?: (t: number) => number;
+		},
+	) => void;
+};
+
 declare global {
 	type Project = {
 		label: string;
@@ -15,6 +27,7 @@ declare global {
 
 	interface Window {
 		_mouseTilt?: { mx: number; my: number };
+		lenis?: LenisInstance;
 	}
 }
 

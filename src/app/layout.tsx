@@ -12,7 +12,7 @@ import { Toaster } from '@/components/ui/toast';
 const inter = Inter({
 	variable: '--font-inter',
 	subsets: ['latin'],
-	display: 'swap',
+        display: 'swap',
 });
 
 const SITE_URL = 'https://your-domain.vercel.app'; // ← replace 
