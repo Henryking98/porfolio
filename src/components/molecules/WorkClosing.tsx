@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -73,7 +72,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 	return (
 		<article
 			ref={setRefs}
-			className="relative isolate flex items-center justify-center overflow-hidden pt-10 pb-10 text-center"
+			className="relative isolate flex items-center justify-center overflow-hidden pt-10 pb-10 text-center max-[760px]:pt-6 max-[760px]:pb-6"
 		>
 			<div
 				ref={glowRef}
@@ -82,9 +81,12 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 			/>
 
 			<div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center">
-				<div ref={labelRef} className="mb-8 inline-flex items-center gap-3">
+				<div
+					ref={labelRef}
+					className="mb-8 inline-flex items-center gap-3 max-[760px]:mb-5"
+				>
 					<span className="h-px w-8 bg-[#00de51]/50" />
-					<span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00de51]">
+					<span className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-[#00de51]">
 						Beyond the selected work
 					</span>
 					<span className="h-px w-8 bg-[#00de51]/50" />
@@ -116,10 +118,10 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 
 				<p
 					ref={descriptionRef}
-					className="mb-9 max-w-lg text-[15px] leading-[1.85] tracking-[0.005em] text-[#FFFFFF8F]"
+					className="mb-9 max-w-lg text-[0.9375rem] leading-[1.85] tracking-[0.005em] text-[#FFFFFF8F] max-[760px]:mb-6"
 				>
-					Go beyond the screenshots. Explore the products, the details, and
-					the engineering behind the work in an interactive showcase.
+					Go beyond the screenshots. Explore the products, the details, and the
+					engineering behind the work in an interactive showcase.
 				</p>
 
 				<div ref={ctaRef}>
@@ -129,7 +131,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 					>
 						Enter the showcase
 						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
-							<ArrowUpRight size={18} />
+							<ArrowUpRight className="size-4.5" />
 						</span>
 					</Link>
 				</div>

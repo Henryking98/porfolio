@@ -32,9 +32,7 @@ const fallbackTestimonials: TestimonialEntry[] = [
 ];
 
 export function Testimonials({ content }: TestimonialsProps) {
-	const testimonials = content?.entries.length
-		? content.entries
-		: fallbackTestimonials;
+	const testimonials = content?.entries.length ? content.entries : fallbackTestimonials;
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [direction, setDirection] = useState<'next' | 'prev'>('next');
 
@@ -56,7 +54,6 @@ export function Testimonials({ content }: TestimonialsProps) {
 	const quoteRef = useRef<HTMLDivElement>(null);
 	const imageRef = useRef<HTMLDivElement>(null);
 	const authorRef = useRef<HTMLDivElement>(null);
-	// const controlsRef = useRef<HTMLDivElement>(null);
 
 	const badgeRef = useScrollReveal<HTMLDivElement>({
 		mode: 'toggle',
@@ -114,17 +111,13 @@ export function Testimonials({ content }: TestimonialsProps) {
 	};
 
 	useEffect(() => {
-		if (
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches
-		) {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			return;
 		}
 
-		const elements = [
-			quoteRef.current,
-			imageRef.current,
-			authorRef.current,
-		].filter((element) => element !== null);
+		const elements = [quoteRef.current, imageRef.current, authorRef.current].filter(
+			(element) => element !== null,
+		);
 
 		if (elements.length === 0) return;
 
@@ -180,11 +173,7 @@ export function Testimonials({ content }: TestimonialsProps) {
 			className="relative pt-18 pb-24 max-[760px]:pt-10 max-[760px]:pb-16"
 		>
 			<div ref={badgeRef}>
-				<SectionBadge
-					label="Testimonials"
-					icon={Quote}
-					iconClassName="text-[#00de51]"
-				/>
+				<SectionBadge label="Testimonials" icon={Quote} iconClassName="text-[#00de51]" />
 			</div>
 
 			<div className="grid grid-cols-[minmax(0,1fr)_minmax(10rem,14rem)] items-start gap-8 max-[600px]:grid-cols-1 max-[600px]:gap-7">
@@ -210,7 +199,7 @@ export function Testimonials({ content }: TestimonialsProps) {
 				>
 					<div
 						ref={imageRef}
-						className="relative aspect-4/5 overflow-hidden rounded-[24px] bg-[#111820]"
+						className="relative aspect-4/5 overflow-hidden rounded-[1.5rem] bg-[#111820]"
 					>
 						{image && (
 							<Image
@@ -258,7 +247,7 @@ export function Testimonials({ content }: TestimonialsProps) {
 							aria-label="Show previous testimonial"
 							className="cursor__hoverable grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-all duration-300 hover:border-white/15 hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51]"
 						>
-							<ChevronLeft aria-hidden="true" size={18} />
+							<ChevronLeft aria-hidden="true" className="size-4.5" />
 						</button>
 
 						<button
@@ -267,7 +256,7 @@ export function Testimonials({ content }: TestimonialsProps) {
 							aria-label="Show next testimonial"
 							className="cursor__hoverable grid size-12 place-items-center rounded-full border border-white/4 bg-linear-to-b from-white/8 to-white/3 text-[#FFFFFF55] transition-all duration-300 hover:border-white/15 hover:text-[#FFFFFFB8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00de51]"
 						>
-							<ChevronRight aria-hidden="true" size={18} />
+							<ChevronRight aria-hidden="true" className="size-4.5" />
 						</button>
 					</div>
 				</figcaption>

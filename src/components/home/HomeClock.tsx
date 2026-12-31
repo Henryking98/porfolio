@@ -8,7 +8,7 @@ export function HomeClock() {
 	const clock = now ? formatClock(now) : null;
 
 	return (
-		<div className="absolute top-13 right-8 z-10 text-end text-sm font-medium text-[#FFFFFF8F] max-[760px]:hidden">
+		<div className="absolute top-13 right-8 z-10 text-end text-sm font-medium text-[#FFFFFF8F]">
 			{clock ? (
 				<>
 					<p>{clock.date}</p>

@@ -7,13 +7,15 @@ interface StatusLineProps {
 export function StatusLine({ height = 250, width = 32, className }: StatusLineProps) {
 	return (
 		<svg
-			width={width}
-			height={height}
 			viewBox={`0 0 ${width} 227`}
 			preserveAspectRatio="none"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg"
 			className={className}
+			style={{
+				width: `${width / 16}rem`,
+				height: `${height / 16}rem`,
+			}}
 			aria-hidden="true"
 		>
 			<g clipPath="url(#status-line-clip)">
@@ -30,3 +32,4 @@ export function StatusLine({ height = 250, width = 32, className }: StatusLinePr
 		</svg>
 	);
 }
+

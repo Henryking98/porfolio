@@ -42,7 +42,6 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 	const theme = useThemeStore((s) => s.theme);
 	const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
-	// Track the currently-active section
 	const sectionIds = links.map((l) => l.href.replace('#', ''));
 	const activeSection = useActiveSection(sectionIds);
 
@@ -59,9 +58,9 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 					className="cursor__hoverable group relative grid h-10 w-10 place-items-center"
 				>
 					{theme === 'dark' ? (
-						<Sun size={15} className="text-[#00de51]" />
+						<Sun className="size-3.75 text-[#00de51]" />
 					) : (
-						<Moon size={15} className="text-[#00de51]" />
+						<Moon className="size-3.75 text-[#00de51]" />
 					)}
 				</button>
 			</div>
@@ -84,9 +83,8 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 								)}
 							>
 								<Icon
-									size={15}
 									className={cn(
-										'transition-colors duration-200',
+										'size-3.75 transition-colors duration-200',
 										isActive
 											? 'text-[#00de51]'
 											: 'text-[#FFFFFF5C] group-hover:text-[#00de51]',
@@ -95,7 +93,7 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 
 								<span
 									className={cn(
-										'pointer-events-none absolute top-1/2 right-[calc(100%+12px)] -translate-y-1/2',
+										'pointer-events-none absolute top-1/2 right-[calc(100%+0.75rem)] -translate-y-1/2',
 										'flex h-7 items-center justify-center rounded-full px-3 whitespace-nowrap',
 										'text-xs leading-5 tracking-[-0.005em] text-[#FFFFFFB8]',
 										glassSurface,
@@ -118,13 +116,12 @@ export function SideRail({ links = railLinks }: SideRailProps) {
 				aria-label="Back to top"
 			>
 				<ArrowUp
-					size={15}
-					className="text-[#FFFFFF5C] transition-colors duration-200 group-hover:text-[#00de51]"
+					className="size-3.75 text-[#FFFFFF5C] transition-colors duration-200 group-hover:text-[#00de51]"
 				/>
 			</a>
 
 			<span
-				className="hidden h-0.5 w-6 bg-[#777] shadow-[0_7px_0_#777,0_14px_0_#777] max-[760px]:block"
+				className="hidden h-0.5 w-6 bg-[#777] shadow-[0_0.4375rem_0_#777,0_0.875rem_0_#777] max-[760px]:block"
 				aria-hidden="true"
 			/>
 		</nav>

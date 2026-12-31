@@ -30,9 +30,7 @@ export function Hero({ content }: HeroProps) {
 				const fallback = fallbackHighlights[index];
 
 				return {
-					value: highlight.heading.trim()
-						? highlight.heading
-						: (fallback?.value ?? ''),
+					value: highlight.heading.trim() ? highlight.heading : (fallback?.value ?? ''),
 					label: highlight.description.trim()
 						? highlight.description
 						: (fallback?.label ?? ''),
@@ -61,14 +59,17 @@ export function Hero({ content }: HeroProps) {
 		<section id="home" className="relative pt-18 max-[760px]:pt-8">
 			<h1
 				ref={headlineRef}
-				className="mb-8 max-w-4xl font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]"
+				className="mb-8 max-w-4xl font-apfel text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8] max-[760px]:mb-5"
 			>
 				{content?.heading.trim()
 					? content.heading
 					: 'I turn product ideas into dependable web & mobile experiences.'}
 			</h1>
 
-			<p ref={bioRef} className="mb-14 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F]">
+			<p
+				ref={bioRef}
+				className="mb-14 max-w-2xl text-base leading-relaxed text-[#FFFFFF8F] max-[760px]:mb-8"
+			>
 				{content?.introduction.trim()
 					? content.introduction
 					: "I'm a software engineer focused on building and shipping digital products, working across frontend architecture, backend integrations, mobile development and real-time systems. I bring a practical approach to solving complex problems, continuously explore better ways to work, and adapt modern tools and technologies to deliver thoughtful, reliable solutions."}
@@ -82,7 +83,7 @@ export function Hero({ content }: HeroProps) {
 					<div
 						key={item.value}
 						className={`
-              min-w-0 border-b border-white/10 py-6
+              min-w-0 border-b border-white/10 py-6 max-[760px]:py-4
               min-[760px]:border-b-0 min-[760px]:px-5
               min-[760px]:first:pl-0
               ${index > 0 ? 'min-[760px]:border-l min-[760px]:border-white/10' : ''}

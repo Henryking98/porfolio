@@ -18,7 +18,6 @@ export function Contact({ content }: ContactProps) {
 	const [status, setStatus] = useState<'idle' | 'opened'>('idle');
 	const [copied, setCopied] = useState(false);
 
-	// Scroll reveal refs
 	const badgeRef = useScrollReveal<HTMLDivElement>({
 		mode: 'toggle',
 		start: 'top 96%',
@@ -85,14 +84,14 @@ export function Contact({ content }: ContactProps) {
 	}
 
 	return (
-		<section id="contact" className="relative isolate pt-18">
+		<section id="contact" className="relative isolate pt-18 max-[760px]:pt-12">
 			<div
 				aria-hidden="true"
 				className="pointer-events-none absolute -right-40 -top-20 -z-10 size-120 rounded-full max-[760px]:-right-24 max-[760px]:size-70"
 				style={{
 					background:
 						'radial-gradient(circle, rgba(0, 222, 81, 0.08) 0%, transparent 72%)',
-					filter: 'blur(90px)',
+					filter: 'blur(5.625rem)',
 					animation: 'aboutGlowBreathe 24s ease-in-out infinite',
 				}}
 			/>
@@ -111,13 +110,13 @@ export function Contact({ content }: ContactProps) {
 						: "Have a project in mind? Let's talk."}
 				</h2>
 
-				<p className="mb-10 max-w-xl text-base leading-relaxed text-[#FFFFFF8F]">
+				<p className="mb-10 max-w-xl text-base leading-relaxed text-[#FFFFFF8F] max-[760px]:mb-7">
 					{content?.paragraph.trim()
 						? content.paragraph
 						: "Whether you're building something new, improving an existing product, or exploring an opportunity to work together, I'd be glad to hear from you."}
 				</p>
 
-				<form onSubmit={handleSubmit} className="flex flex-col gap-6">
+				<form onSubmit={handleSubmit} className="flex flex-col gap-6 max-[760px]:gap-5">
 					<div ref={nameFieldRef}>
 						<label htmlFor="contact-name" className="sr-only">
 							Your name
@@ -172,10 +171,7 @@ export function Contact({ content }: ContactProps) {
 								className="group magnetic cursor__hoverable inline-flex w-fit items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:border-[#00de51]/60 hover:bg-[#00de51]/25"
 							>
 								{content?.ctaText.trim() ? content.ctaText : 'Write email'}
-								<Send
-									size={15}
-									className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-								/>
+								<Send className="size-3.75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 							</button>
 
 							{status === 'opened' && (
@@ -199,7 +195,7 @@ export function Contact({ content }: ContactProps) {
 									href={`mailto:${EMAIL}`}
 									className="cursor__hoverable group inline-flex items-center gap-1.5 text-sm font-medium text-[#FFFFFFB8] transition-colors duration-200 hover:text-[#00de51] cursor-pointer"
 								>
-									<Mail size={15} />
+									<Mail className="size-3.75" />
 									<span className="border-b border-current pb-0.5">{EMAIL}</span>
 								</a>
 
@@ -209,7 +205,11 @@ export function Contact({ content }: ContactProps) {
 									aria-label={copied ? 'Email copied' : 'Copy email address'}
 									className="cursor__hoverable inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/65 transition-colors duration-200 hover:border-white/30 hover:bg-white/5 hover:text-white cursor-pointer"
 								>
-									{copied ? <Check size={13} /> : <Copy size={13} />}
+									{copied ? (
+										<Check className="size-3.25" />
+									) : (
+										<Copy className="size-3.25" />
+									)}
 									{copied ? 'Copied' : 'Copy'}
 								</button>
 							</div>

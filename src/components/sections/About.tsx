@@ -31,7 +31,7 @@ type AboutProps = {
 const fallbackBiographyParagraphs = [
 	"I see software engineering as more than writing code. It involves understanding problems, thinking through different possibilities, and making decisions that bring a system together in a meaningful way. I'm interested in how technology can be applied to solve practical problems and how good engineering can make software more useful and dependable.",
 	"I've worked on products that involve different user roles, interconnected workflows and real-time interactions. From property rental experiences that bring multiple parties together to learning platforms with structured progression and business applications with contextual conversations, I enjoy working through the engineering challenges that make these products function as complete experiences.",
-	"In building these products, I pay attention to maintainable architecture, thoughtful state management, reliable API integrations, asynchronous operations, error handling and performance. I also value clear communication, continuous learning and working with teams that care about writing good software and solving meaningful problems.",
+	'In building these products, I pay attention to maintainable architecture, thoughtful state management, reliable API integrations, asynchronous operations, error handling and performance. I also value clear communication, continuous learning and working with teams that care about writing good software and solving meaningful problems.',
 ];
 
 const fallbackSupportingDescription =
@@ -82,7 +82,7 @@ export function About({ content }: AboutProps) {
 	});
 
 	return (
-		<div id="about" className="@container relative pt-16">
+		<div id="about" className="@container relative pt-16 max-[760px]:pt-12">
 			<div ref={badgeRef}>
 				<SectionBadge label="About" icon={UserCircle} iconClassName="text-[#00de51]" />
 			</div>
@@ -117,13 +117,10 @@ export function About({ content }: AboutProps) {
 
 			<p
 				ref={closingRef}
-				className="mt-8 border-t border-white/10 pt-6 text-base leading-relaxed text-[#FFFFFF8F]"
+				className="mt-8 border-t border-white/10 pt-6 text-base leading-relaxed text-[#FFFFFF8F] max-[760px]:mt-6"
 			>
 				{supportingDescriptions.map((description, index) => (
-					<span
-						key={index}
-						className={index === 0 ? 'block' : 'mt-6 block'}
-					>
+					<span key={index} className={index === 0 ? 'block' : 'mt-6 block'}>
 						{description}
 					</span>
 				))}
@@ -131,12 +128,12 @@ export function About({ content }: AboutProps) {
 
 			<dl
 				ref={dlRef}
-				className="mt-8 grid gap-6 rounded-xl border border-white/10 bg-[#121412] p-5 @min-[560px]:grid-cols-3"
+				className="mt-8 grid gap-6 rounded-xl border border-white/10 bg-[#121412] p-5 max-[760px]:mt-6 max-[760px]:gap-4 @min-[560px]:grid-cols-3"
 			>
 				{facts.map(({ term, value, icon: Icon }) => (
 					<div key={term} className="min-w-0">
 						<dt className="mb-2 flex items-center gap-2 text-xs text-white/45">
-							<Icon size={13} aria-hidden="true" />
+							<Icon className="size-3.25" aria-hidden="true" />
 							{term}
 						</dt>
 

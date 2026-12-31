@@ -18,8 +18,15 @@ export default async function Home() {
 
 	return (
 		<main className="relative min-h-screen w-full overflow-x-clip pb-18">
+			{/* Home-page-only fluid root */}
+			<style>{`
+				@media (min-width: 1280px) {
+					html { font-size: clamp(16px, 1.041667vw, 64px); }
+				}
+			`}</style>
+
 			<HomeBackground />
-			<div className="fixed left-0 top-0 z-40 h-svh w-[min(40vw,520px)] p-5 py-7.5 max-[1200px]:w-[42vw] max-[760px]:static max-[760px]:h-150 max-[760px]:w-full max-[760px]:p-0 max-[760px]:mb-6">
+			<div className="fixed left-0 top-0 z-40 h-svh w-[min(40vw,32.5rem)] p-5 py-7.5 max-lg:static max-lg:mx-auto max-lg:mt-6 max-lg:mb-8 max-lg:h-auto max-lg:w-102.5 max-lg:max-w-[calc(100%-2rem)] max-lg:aspect-2/3 max-lg:p-0">
 				<ProfileCard availabilityText={content?.hero.availabilityText} />
 			</div>
 
@@ -29,7 +36,7 @@ export default async function Home() {
 
 			<SideRail />
 
-			<div className="ml-[min(40vw,520px)] px-10 pr-24 max-[1200px]:ml-[42vw] max-[760px]:ml-0 max-[760px]:px-4 max-[760px]:pr-4">
+			<div className="ml-[min(40vw,32.5rem)] px-10 pr-24 max-lg:ml-0 max-lg:px-4 max-lg:pr-4">
 				<div className="mx-auto w-full max-w-177">
 					<Hero content={content?.hero} />
 					<About content={content?.about} />

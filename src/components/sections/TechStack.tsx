@@ -1,7 +1,29 @@
 'use client';
 
 import type { ComponentType } from 'react';
-import { Radio, PenLine, Sparkles, Box, Layers } from 'lucide-react';
+import {
+	Radio,
+	PenLine,
+	Sparkles,
+	Box,
+	Layers,
+	Webhook,
+	Hand,
+	Map as MapIcon,
+	Waves,
+	BarChart3,
+} from 'lucide-react';
+// import {
+// 	Radio,
+// 	PenLine,
+// 	Sparkles,
+// 	Box,
+// 	Layers,
+// 	Webhook,
+// 	Hand,
+// 	Map as MapIcon,
+// 	Waves,
+// } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
@@ -16,6 +38,13 @@ import {
 	SiStripe,
 	SiSocketdotio,
 	SiMapbox,
+	SiShadcnui,
+	SiRedux,
+	SiAxios,
+	SiReacthookform,
+	SiZod,
+	SiTanstack,
+	SiLivekit,
 } from 'react-icons/si';
 import { SectionBadge } from '../atom/SectionBadge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -33,6 +62,7 @@ type TechStackProps = {
 };
 
 const iconByTechnology: Record<string, Tool['Icon']> = {
+	// Existing
 	React: SiReact,
 	'React Native': SiReact,
 	'Next.js': SiNextdotjs,
@@ -47,18 +77,51 @@ const iconByTechnology: Record<string, Tool['Icon']> = {
 	Stripe: SiStripe,
 	SSE: Radio,
 	'Server-Sent Events': Radio,
+	'Server-Sent Events (SSE)': Radio,
 	'Socket.io': SiSocketdotio,
 	'Socket.IO': SiSocketdotio,
 	Mapbox: SiMapbox,
 	DocuSign: PenLine,
 	OpenAI: Sparkles,
+
+	// New — UI / component libs
+	'shadcn/ui': SiShadcnui,
+	shadcn: SiShadcnui,
+	Recharts: BarChart3,
+
+	// New — TanStack
+	'TanStack Table': SiTanstack,
+	'TanStack Query': SiTanstack,
+	TanStack: SiTanstack,
+
+	// New — state / forms / validation
+	'Redux Toolkit': SiRedux,
+	Redux: SiRedux,
+	Axios: SiAxios,
+	'React Hook Form': SiReacthookform,
+	Zod: SiZod,
+
+	// New — mobile
+	'Expo Router': SiExpo,
+	NativeWind: SiTailwindcss,
+	NativeBase: Box,
+	'React Native Reanimated': Waves,
+	'React Native Gesture Handler': Hand,
+	'React Native Maps': MapIcon,
+
+	// New — APIs / realtime
+	'REST APIs': Webhook,
+	'REST API': Webhook,
+	REST: Webhook,
+	LiveKit: SiLivekit,
+	Livekit: SiLivekit,
+	livekit: SiLivekit,
 };
 
 export function TechStack({ content, featuredProjects }: TechStackProps) {
 	const [selected, setSelected] = useState<string | null>(null);
 	const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-	// Projects come straight from Sanity `featuredProjects` — no fallback.
 	const projects = (featuredProjects ?? []).map((project) => ({
 		id: project.id,
 		name: project.title,
@@ -68,7 +131,6 @@ export function TechStack({ content, featuredProjects }: TechStackProps) {
 	const selectedProject = projects.find((project) => project.id === selected);
 	const used = selectedProject?.tech;
 
-	// Categories come straight from Sanity `content.categories` — no fallback.
 	const categories = (content?.categories ?? []).map((category) => ({
 		category: category.name,
 		summary: category.description,
@@ -141,7 +203,7 @@ export function TechStack({ content, featuredProjects }: TechStackProps) {
 
 	return (
 		<section id="tech-stack" className="@container relative">
-			<div className="pt-18">
+			<div className="pt-18 max-[760px]:pt-12">
 				<div ref={badgeRef}>
 					<SectionBadge label="Tech Stack" icon={Layers} iconClassName="text-[#00de51]" />
 				</div>
@@ -161,7 +223,7 @@ export function TechStack({ content, featuredProjects }: TechStackProps) {
 						: 'A closer look at the technologies used to bring these products to life.'}
 				</p>
 
-				<div className="mb-10 flex flex-wrap gap-2">
+				<div className="mb-10 flex flex-wrap gap-2 max-[760px]:mb-6">
 					{projects.map(({ id, name }) => {
 						const isSelected = selected === id;
 
@@ -195,7 +257,7 @@ export function TechStack({ content, featuredProjects }: TechStackProps) {
 						ref={(el) => {
 							rowRefs.current[index] = el;
 						}}
-						className="grid gap-4 border-t border-white/10 py-7 @min-[560px]:grid-cols-[13rem_1fr] @min-[560px]:gap-8"
+						className="grid gap-4 border-t border-white/10 py-7 @min-[560px]:grid-cols-[13rem_1fr] @min-[560px]:gap-8 max-[760px]:py-5"
 					>
 						<div>
 							<h3 className="mb-2 font-apfel text-xl font-medium text-[#FFFFFFD9]">
@@ -222,10 +284,9 @@ export function TechStack({ content, featuredProjects }: TechStackProps) {
 											} ${isDimmed ? 'opacity-30' : 'opacity-100'}`}
 										>
 											<Icon
-												size={15}
-												className={
+												className={`size-3.75 ${
 													isUsed ? 'text-[#00de51]' : 'text-white/50'
-												}
+												}`}
 											/>
 
 											{name}

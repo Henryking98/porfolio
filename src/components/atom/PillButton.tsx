@@ -46,16 +46,14 @@ function PillContent({ children }: { children: ReactNode }) {
 			{/* Animated arrow badge */}
 			<span className="relative z-10 flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#00de51] text-[#090d0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
 				<ArrowUpRight
-					size={17}
 					strokeWidth={2.25}
-					className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6"
+					className="size-4.25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6"
 				/>
 
 				<ArrowUpRight
-					size={17}
 					strokeWidth={2.25}
 					aria-hidden="true"
-					className="absolute -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0"
+					className="absolute size-4.25 -translate-x-6 translate-y-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0"
 				/>
 			</span>
 		</>

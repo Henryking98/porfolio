@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,6 +9,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger); 
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+	const pathname = usePathname();
+	const lenisRef = useRef<Lenis | null>(null);
+	const previousPathname = useRef(pathname);
+
 	useEffect(() => {
 		const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (prefersReduced) return;
@@ -19,6 +24,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			wheelMultiplier: 1,
 			touchMultiplier: 1.5,
 		});
+
+		lenisRef.current = lenis;
 
 		// Exposed Lenis globally so other components (e.g. LineCanvas on resize)
 		// can call scrollTo without depending on the provider directly.
@@ -68,9 +75,22 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 			gsap.ticker.remove(tick);
 			lenis.off('scroll', ScrollTrigger.update);
 			lenis.destroy();
+			lenisRef.current = null;
 			delete (window as unknown as { lenis?: Lenis }).lenis;
 		};
 	}, []);
+
+	useEffect(() => {
+		if (previousPathname.current === pathname) return;
+		previousPathname.current = pathname;
+
+		const frame = requestAnimationFrame(() => {
+			ScrollTrigger.refresh();
+			lenisRef.current?.resize();
+		});
+
+		return () => cancelAnimationFrame(frame);
+	}, [pathname]);
 
 	return <>{children}</>;
 }

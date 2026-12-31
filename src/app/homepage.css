@@ -14,7 +14,7 @@
 .hp-glow {
 	position: absolute;
 	border-radius: 50%;
-	filter: blur(60px);
+	filter: blur(3.75rem);
 	will-change: transform;
 }
 
