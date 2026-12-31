@@ -11,6 +11,8 @@ import { useLogoBands } from '@/hooks/useLogoBands';
 import { WorkLogo } from './WorkLogo';
 import { SectionBadge } from '@/components/atom/SectionBadge';
 import type { WorkPageContent } from '@/sanity/lib/content';
+import { useTextReveal } from '@/hooks/useTextReveal';
+import { useMountReveal } from '@/hooks/useMountReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +36,21 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
 	const arrowRef = useRef<HTMLDivElement>(null);
 	const progressRef = useRef(0);
+	const headingRef = useTextReveal<HTMLHeadingElement>({
+		trigger: 'mount',
+		delay: 0.5,
+	});
+
+	const supportRef = useMountReveal<HTMLParagraphElement>({
+		direction: 'top',
+		delay: 0.8,
+	});
+
+	const badgeRef = useMountReveal<HTMLDivElement>({
+		direction: 'top',
+		delay: 0.3,
+	});
+
 	const heading = intro?.heading.trim() ? intro.heading : 'Built to Be Used.';
 	const supportingText = intro?.supportingText.trim()
 		? intro.supportingText
@@ -49,16 +66,15 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 			const stage = stageRef.current;
 			if (!stage) return;
 
-			// SVG entrance slide-in ──
-			const t1 = stage.querySelector<SVGElement>('[data-logo="t1"]');
-			const t2 = stage.querySelector<SVGElement>('[data-logo="t2"]');
-			const t3 = stage.querySelector<SVGElement>('[data-logo="t3"]');
+			const h1 = stage.querySelector<SVGElement>('[data-logo="h1"]');
+			const h2 = stage.querySelector<SVGElement>('[data-logo="h2"]');
+			const h3 = stage.querySelector<SVGElement>('[data-logo="h3"]');
 
-			if (t1 && t2 && t3) {
+			if (h1 && h2 && h3) {
 				const entrance = [
-					{ el: t3, x: -120, y: 0, rotX: 0, rotY: -60, rotZ: 28, delay: 0 },
-					{ el: t1, x: 120, y: 0, rotX: 0, rotY: 60, rotZ: -32, delay: 200 },
-					{ el: t2, x: 0, y: 80, rotX: -50, rotY: 0, rotZ: -24, delay: 400 },
+					{ el: h3, x: -100, y: 20, rotX: 0, rotY: -45, rotZ: 18, delay: 0 },
+					{ el: h1, x: 100, y: 0, rotX: 0, rotY: 45, rotZ: -18, delay: 200 },
+					{ el: h2, x: 0, y: 70, rotX: -35, rotY: 0, rotZ: -15, delay: 400 },
 				];
 
 				entrance.forEach(({ el, x, y, rotX, rotY, rotZ, delay }) => {
@@ -185,17 +201,24 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 
 			<div className="relative z-30 mt-5 flex justify-center sm:mt-6">
 				<SectionBadge
+					ref={badgeRef}
 					label="Selected work"
 					icon={BriefcaseBusiness}
 					iconClassName="text-[#00de51]"
 				/>
 			</div>
 
-			<h1 className="relative z-30 mt-3 mb-4 font-apfel text-[clamp(1.75rem,7vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8] sm:mt-4 sm:mb-5 sm:text-[clamp(2.25rem,4vw,3rem)]">
+			<h1
+				ref={headingRef}
+				className="relative z-30 mt-3 mb-4 font-apfel text-[clamp(1.75rem,7vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8] sm:mt-4 sm:mb-5 sm:text-[clamp(2.25rem,4vw,3rem)]"
+			>
 				{heading}
 			</h1>
 
-			<p className="relative z-30 max-w-lg text-sm leading-relaxed text-[#FFFFFF8F] sm:text-base">
+			<p
+				ref={supportRef}
+				className="relative z-30 max-w-lg text-sm leading-relaxed text-[#FFFFFF8F] sm:text-base"
+			>
 				{supportingText}
 			</p>
 

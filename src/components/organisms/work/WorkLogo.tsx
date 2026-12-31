@@ -2,100 +2,100 @@ export function WorkLogo() {
 	return (
 		<div
 			id="logo-circle"
-			className="relative flex h-60 w-60 items-center justify-center pointer-events-none z-20 shrink-0 will-change-transform"
+			className="relative z-20 flex h-60 w-60 shrink-0 items-center justify-center pointer-events-none will-change-transform"
 		>
-			<div className="absolute inset-0 z-1 h-full w-full pointer-events-none translate-x-[5%]">
+			<div className="absolute inset-0 h-full w-full pointer-events-none">
+				{/* H — left white stroke */}
 				<svg
-					className="logo-t-path absolute inset-0 h-full w-full"
-					id="t1"
-					data-logo="t1"
-					viewBox="0 0 578 586"
+					className="logo-h-path absolute inset-0 h-full w-full"
+					id="h1"
+					data-logo="h1"
+					viewBox="0 0 100 76"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
-					style={{ opacity: 1 }}
 				>
 					<defs>
-						<clipPath id="clip1">
-							<path
-								fillRule="evenodd"
-								clipRule="evenodd"
-								d="M269.431 257.019C268.708 258.271 268.717 259.816 269.455 261.06L286.98 290.611C288.54 293.241 292.355 293.219 293.885 290.57L327.284 232.72C328.825 230.052 332.677 230.054 334.215 232.724L425.279 390.875C425.982 392.095 427.275 392.856 428.682 392.878L463.65 393.434C466.755 393.483 468.73 390.129 467.18 387.438L353.861 190.681C353.148 189.444 353.149 187.921 353.863 186.685L388.264 127.101C388.965 125.885 388.979 124.391 388.299 123.163L371.368 92.5833C369.861 89.8615 365.96 89.8265 364.404 92.5208L269.431 257.019Z"
-							/>
+						<clipPath id="clip-h1">
+							<path d="M18 12 L39 1 L39 29 L28 35 L28 69 L18 74 Z" />
 						</clipPath>
 					</defs>
+
 					<path
 						data-draw
-						fillRule="evenodd"
-						clipRule="evenodd"
-						d="M269.431 257.019C268.708 258.271 268.717 259.816 269.455 261.06L286.98 290.611C288.54 293.241 292.355 293.219 293.885 290.57L327.284 232.72C328.825 230.052 332.677 230.054 334.215 232.724L425.279 390.875C425.982 392.095 427.275 392.856 428.682 392.878L463.65 393.434C466.755 393.483 468.73 390.129 467.18 387.438L353.861 190.681C353.148 189.444 353.149 187.921 353.863 186.685L388.264 127.101C388.965 125.885 388.979 124.391 388.299 123.163L371.368 92.5833C369.861 89.8615 365.96 89.8265 364.404 92.5208L269.431 257.019Z"
-						stroke="#4a5560"
-						strokeWidth="1.5"
-						strokeOpacity="0.9"
+						d="M18 12 L39 1 L39 29 L28 35 L28 69 L18 74 Z"
+						fill="none"
+						stroke="#FFFFFF"
+						strokeWidth="0.8"
+						strokeOpacity="0.85"
+						strokeLinejoin="round"
 					/>
-					<g clipPath="url(#clip1)" id="particles1"></g>
-					<g clipPath="url(#clip1)" id="lightning1"></g>
+
+					<g clipPath="url(#clip-h1)">
+						<g id="particles1" />
+						<g id="lightning1" />
+					</g>
 				</svg>
 
+				{/* H — right green stroke */}
 				<svg
-					className="logo-t-path absolute inset-0 h-full w-full"
-					id="t2"
-					data-logo="t2"
-					viewBox="0 0 578 586"
+					className="logo-h-path absolute inset-0 h-full w-full"
+					id="h2"
+					data-logo="h2"
+					viewBox="0 0 100 76"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
-					style={{ opacity: 1 }}
 				>
 					<defs>
-						<clipPath id="clip2">
-							<path
-								fillRule="evenodd"
-								clipRule="evenodd"
-								d="M316.66 425.547C318.087 425.545 319.406 426.304 320.123 427.537L356.868 490.777C357.572 491.989 358.86 492.744 360.263 492.767L395.242 493.322C398.347 493.372 400.322 490.018 398.773 487.327L304.909 324.268C304.196 323.03 302.878 322.266 301.449 322.263L265.933 322.201C262.846 322.196 260.916 325.543 262.468 328.212L293.454 381.508C295.005 384.176 293.079 387.521 289.993 387.519L107.1 387.384C105.67 387.383 104.348 388.146 103.633 389.384L86.0729 419.792C84.532 422.461 86.4598 425.796 89.5411 425.793L316.66 425.547Z"
-							/>
+						<clipPath id="clip-h2">
+							<path d="M61 5 L82 16 L82 72 L61 61 L61 43 L72 49 L72 28 L61 22 Z" />
 						</clipPath>
 					</defs>
+
 					<path
 						data-draw
-						fillRule="evenodd"
-						clipRule="evenodd"
-						d="M316.66 425.547C318.087 425.545 319.406 426.304 320.123 427.537L356.868 490.777C357.572 491.989 358.86 492.744 360.263 492.767L395.242 493.322C398.347 493.372 400.322 490.018 398.773 487.327L304.909 324.268C304.196 323.03 302.878 322.266 301.449 322.263L265.933 322.201C262.846 322.196 260.916 325.543 262.468 328.212L293.454 381.508C295.005 384.176 293.079 387.521 289.993 387.519L107.1 387.384C105.67 387.383 104.348 388.146 103.633 389.384L86.0729 419.792C84.532 422.461 86.4598 425.796 89.5411 425.793L316.66 425.547Z"
-						stroke="#4a5560"
-						strokeWidth="1.5"
+						d="M61 5 L82 16 L82 72 L61 61 L61 43 L72 49 L72 28 L61 22 Z"
+						fill="none"
+						stroke="#00DE51"
+						strokeWidth="0.8"
 						strokeOpacity="0.9"
+						strokeLinejoin="round"
 					/>
-					<g clipPath="url(#clip2)" id="particles2"></g>
-					<g clipPath="url(#clip2)" id="lightning2"></g>
+
+					<g clipPath="url(#clip-h2)">
+						<g id="particles2" />
+						<g id="lightning2" />
+					</g>
 				</svg>
 
+				{/* H — connecting diagonal */}
 				<svg
-					className="logo-t-path absolute inset-0 h-full w-full"
-					id="t3"
-					data-logo="t3"
-					viewBox="0 0 578 586"
+					className="logo-h-path absolute inset-0 h-full w-full"
+					id="h3"
+					data-logo="h3"
+					viewBox="0 0 100 76"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
-					style={{ opacity: 1 }}
 				>
 					<defs>
-						<clipPath id="clip3">
-							<path
-								fillRule="evenodd"
-								clipRule="evenodd"
-								d="M182.809 283.818C179.736 283.807 177.822 280.479 179.359 277.818L271.364 118.461C272.066 117.245 272.079 115.751 271.399 114.523L254.468 83.9432C252.961 81.2213 249.06 81.1863 247.504 83.8807L133.245 281.783C132.528 283.026 131.2 283.789 129.765 283.783L56.9478 283.499C55.5132 283.494 54.1855 284.257 53.4681 285.499L35.9048 315.92C34.3665 318.584 36.2864 321.915 39.363 321.92L229.336 322.201C230.767 322.203 232.091 321.441 232.806 320.201L250.222 290.036C251.759 287.375 249.845 284.047 246.771 284.036L182.809 283.818Z"
-							/>
+						<clipPath id="clip-h3">
+							<path d="M28 39 L61 22 L72 28 L39 46 Z" />
 						</clipPath>
 					</defs>
+
 					<path
 						data-draw
-						fillRule="evenodd"
-						clipRule="evenodd"
-						d="M182.809 283.818C179.736 283.807 177.822 280.479 179.359 277.818L271.364 118.461C272.066 117.245 272.079 115.751 271.399 114.523L254.468 83.9432C252.961 81.2213 249.06 81.1863 247.504 83.8807L133.245 281.783C132.528 283.026 131.2 283.789 129.765 283.783L56.9478 283.499C55.5132 283.494 54.1855 284.257 53.4681 285.499L35.9048 315.92C34.3665 318.584 36.2864 321.915 39.363 321.92L229.336 322.201C230.767 322.203 232.091 321.441 232.806 320.201L250.222 290.036C251.759 287.375 249.845 284.047 246.771 284.036L182.809 283.818Z"
-						stroke="#4a5560"
-						strokeWidth="1.5"
+						d="M28 39 L61 22 L72 28 L39 46 Z"
+						fill="none"
+						stroke="#00DE51"
+						strokeWidth="0.8"
 						strokeOpacity="0.9"
+						strokeLinejoin="round"
 					/>
-					<g clipPath="url(#clip3)" id="particles3"></g>
-					<g clipPath="url(#clip3)" id="lightning3"></g>
+
+					<g clipPath="url(#clip-h3)">
+						<g id="particles3" />
+						<g id="lightning3" />
+					</g>
 				</svg>
 			</div>
 		</div>

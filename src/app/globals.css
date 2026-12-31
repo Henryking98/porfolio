@@ -144,7 +144,7 @@
 }
 
 /* ==================================================================
-   PORTFOLIO — tokens & resets
+   PORTFOLIO
 ================================================================== */
 
 :root {
@@ -176,14 +176,12 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* html holds the background so the fixed video can show through body */
 html {
-	/* scroll-behavior: smooth; */
 	background: var(--hero-bg);
 }
 body {
 	margin: 0;
-	background: transparent; /* ← was: var(--hero-bg). Now transparent so video shows */
+	background: transparent; 
 	color: var(--hero-fg);
 	font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
