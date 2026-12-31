@@ -166,6 +166,16 @@
 	box-sizing: border-box;
 }
 
+[data-slot="toast"] {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  border-color: rgba(0, 222, 81, 0.4);
+}
+
+[data-slot="toast-description"] {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 /* html holds the background so the fixed video can show through body */
 html {
 	/* scroll-behavior: smooth; */

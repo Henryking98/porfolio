@@ -1,12 +1,14 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
-import { Send, Mail, Copy, Check } from 'lucide-react';
+import { useActionState, useEffect } from 'react';
+import { Send, Mail, Copy, Loader2 } from 'lucide-react';
 import { SectionBadge } from '../atom/SectionBadge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import type { HomePageContent } from '@/sanity/lib/content';
+import { ContactState, submitContact } from '@/actions/contact';
+import { toast } from '@/components/ui/toast';
 
 const EMAIL = 'henixtech@gmail.com';
 
@@ -14,9 +16,26 @@ type ContactProps = {
 	content?: HomePageContent['contact'] | null;
 };
 
+const initialState: ContactState = { success: false };
+
 export function Contact({ content }: ContactProps) {
-	const [status, setStatus] = useState<'idle' | 'opened'>('idle');
-	const [copied, setCopied] = useState(false);
+	const [state, formAction, isPending] = useActionState(submitContact, initialState);
+
+	useEffect(() => {
+		if (!state.message) return;
+
+		if (state.success) {
+			toast.add({
+				title: 'Message sent',
+				description: state.message,
+			});
+		} else {
+			toast.add({
+				title: 'Something went wrong',
+				description: state.message,
+			});
+		}
+	}, [state]);
 
 	const badgeRef = useScrollReveal<HTMLDivElement>({
 		mode: 'toggle',
@@ -57,29 +76,18 @@ export function Contact({ content }: ContactProps) {
 		delay: 0.3,
 	});
 
-	function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
-		e.preventDefault();
-
-		const data = new FormData(e.currentTarget);
-		const name = String(data.get('name') ?? '').trim();
-		const email = String(data.get('email') ?? '').trim();
-		const message = String(data.get('message') ?? '').trim();
-
-		const subject = `Portfolio enquiry from ${name}`;
-		const body = `${message}\n\nReply to: ${email}`;
-
-		window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-		setStatus('opened');
-	}
-
 	async function copyEmail() {
 		try {
 			await navigator.clipboard.writeText(EMAIL);
-			setCopied(true);
-			window.setTimeout(() => setCopied(false), 2000);
+			toast.add({
+				title: 'Email copied',
+				description: EMAIL,
+			});
 		} catch {
-			setCopied(false);
+			toast.add({
+				title: 'Copy failed',
+				description: 'Could not copy the email address.',
+			});
 		}
 	}
 
@@ -116,7 +124,7 @@ export function Contact({ content }: ContactProps) {
 						: "Whether you're building something new, improving an existing product, or exploring an opportunity to work together, I'd be glad to hear from you."}
 				</p>
 
-				<form onSubmit={handleSubmit} className="flex flex-col gap-6 max-[760px]:gap-5">
+				<form action={formAction} className="flex flex-col gap-6 max-[760px]:gap-5">
 					<div ref={nameFieldRef}>
 						<label htmlFor="contact-name" className="sr-only">
 							Your name
@@ -128,8 +136,12 @@ export function Contact({ content }: ContactProps) {
 							autoComplete="name"
 							required
 							placeholder="Your name"
+							aria-invalid={!!state.errors?.name}
 							className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
 						/>
+						{state.errors?.name && (
+							<p className="mt-1.5 text-xs text-red-400">{state.errors.name[0]}</p>
+						)}
 					</div>
 
 					<div ref={emailFieldRef}>
@@ -143,8 +155,12 @@ export function Contact({ content }: ContactProps) {
 							autoComplete="email"
 							required
 							placeholder="Email address"
+							aria-invalid={!!state.errors?.email}
 							className="h-12 rounded-none border-0 border-b border-white/15 bg-transparent px-0 text-base text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
 						/>
+						{state.errors?.email && (
+							<p className="mt-1.5 text-xs text-red-400">{state.errors.email[0]}</p>
+						)}
 					</div>
 
 					<div ref={messageFieldRef}>
@@ -157,8 +173,12 @@ export function Contact({ content }: ContactProps) {
 							required
 							rows={3}
 							placeholder="Tell me about your project — what you're building, the timeline, and anything else that matters."
+							aria-invalid={!!state.errors?.message}
 							className="min-h-24 resize-y rounded-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base leading-relaxed text-[#FFFFFFB8] placeholder:text-[#FFFFFF5C] shadow-none transition-colors duration-200 focus-visible:border-b-[#00de51] focus-visible:ring-0 focus-visible:ring-offset-0"
 						/>
+						{state.errors?.message && (
+							<p className="mt-1.5 text-xs text-red-400">{state.errors.message[0]}</p>
+						)}
 					</div>
 
 					<div
@@ -168,21 +188,21 @@ export function Contact({ content }: ContactProps) {
 						<div className="flex flex-col gap-3">
 							<button
 								type="submit"
-								className="group magnetic cursor__hoverable inline-flex w-fit items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:border-[#00de51]/60 hover:bg-[#00de51]/25"
+								disabled={isPending}
+								aria-busy={isPending}
+								className="group magnetic cursor__hoverable inline-flex w-fit items-center gap-2 rounded-full border border-[#00de51]/40 bg-[#00de51]/15 px-6 py-3 text-sm font-medium text-[#00de51] transition-all duration-200 hover:border-[#00de51]/60 hover:bg-[#00de51]/25 disabled:opacity-50 disabled:cursor-not-allowed"
 							>
-								{content?.ctaText.trim() ? content.ctaText : 'Write email'}
-								<Send className="size-3.75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								{isPending
+									? 'Sending...'
+									: content?.ctaText.trim()
+										? content.ctaText
+										: 'Write email'}
+								{isPending ? (
+									<Loader2 className="size-3.75 animate-spin" />
+								) : (
+									<Send className="size-3.75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								)}
 							</button>
-
-							{status === 'opened' && (
-								<p
-									role="status"
-									className="max-w-sm text-xs leading-relaxed text-white/50"
-								>
-									Your email app should open with your message ready. Press send
-									there to complete your enquiry.
-								</p>
-							)}
 						</div>
 
 						<div className="flex flex-col gap-2 min-[600px]:items-end min-[600px]:text-right">
@@ -202,15 +222,11 @@ export function Contact({ content }: ContactProps) {
 								<button
 									type="button"
 									onClick={copyEmail}
-									aria-label={copied ? 'Email copied' : 'Copy email address'}
+									aria-label="Copy email address"
 									className="cursor__hoverable inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/65 transition-colors duration-200 hover:border-white/30 hover:bg-white/5 hover:text-white cursor-pointer"
 								>
-									{copied ? (
-										<Check className="size-3.25" />
-									) : (
-										<Copy className="size-3.25" />
-									)}
-									{copied ? 'Copied' : 'Copy'}
+									<Copy className="size-3.25" />
+									Copy
 								</button>
 							</div>
 						</div>
