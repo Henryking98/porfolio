@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ReactNode, ButtonHTMLAttributes } from 'react';
+import { TransitionLink } from './TransitionLink';
 
 interface PillButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	children: ReactNode;
@@ -67,11 +67,11 @@ export function PillButton({
 	type = 'button',
 	...props
 }: PillButtonProps) {
-	if (href) {
+    if (href) {
 		return (
-			<Link href={href} className={cn(pillButtonStyles, className)}>
+			<TransitionLink href={href} className={cn(pillButtonStyles, className)}>
 				<PillContent>{children}</PillContent>
-			</Link>
+			</TransitionLink>
 		);
 	}
 

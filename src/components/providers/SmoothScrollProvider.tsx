@@ -85,8 +85,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 		previousPathname.current = pathname;
 
 		const frame = requestAnimationFrame(() => {
-			ScrollTrigger.refresh();
 			lenisRef.current?.resize();
+			ScrollTrigger.refresh();
 		});
 
 		return () => cancelAnimationFrame(frame);

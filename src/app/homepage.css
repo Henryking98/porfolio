@@ -1,6 +1,3 @@
-/* Homepage-only styles. Isolated from globals.css (shared with the /work showroom). */
-
-/* Film grain overlay */
 .hp-grain {
 	position: fixed;
 	inset: 0;

@@ -8,4 +8,4 @@ export const IMAGE_SHRINK_FRACTION = 0;
  * Where outgoing scroll lines originate.
  * Kept below the image convergence point.
  */
-export const LINE_ORIGIN_FRACTION = 0.05;
+export const LINE_ORIGIN_FRACTION = 0.04;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -13,6 +13,7 @@ import { WorkTabs } from './WorkTabs';
 import { WorkDetailFooter } from './WorkDetailsFooter';
 import { Logo } from '@/components/atom/Logo';
 import { WorkDetailNav } from './WorkDetailNav';
+import { usePageTransitionStore } from '@/stores/usePageTransitionStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,9 @@ function galleryAspect(aspect: string): string {
 }
 
 export function WorkDetail({ project, prev, next }: WorkDetailProps) {
+	const setRouteReady = usePageTransitionStore((state) => state.setRouteReady);
+	const curtainOpening = usePageTransitionStore((state) => state.curtainOpening);
+
 	const asideRef = useRef<HTMLElement>(null);
 	const galleryRef = useRef<HTMLDivElement>(null);
 	const headerRef = useRef<HTMLDivElement>(null);
@@ -47,92 +51,175 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 	const roleRef = useRef<HTMLDivElement>(null);
 	const stackRef = useRef<HTMLDivElement>(null);
 	const tabsRef = useRef<HTMLDivElement>(null);
+	const entranceTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
-	useGSAP(() => {
-		const aside = asideRef.current;
-		const gallery = galleryRef.current;
-		if (!aside || !gallery) return;
+	useLayoutEffect(() => {
+		if (curtainOpening) entranceTimelineRef.current?.play(0);
+	}, [curtainOpening]);
 
-		// ── Pin (desktop only) ──
-		const mm = gsap.matchMedia();
+	useGSAP(
+		() => {
+			const aside = asideRef.current;
+			const gallery = galleryRef.current;
 
-		mm.add('(min-width: 1024px)', () => {
-			const st = ScrollTrigger.create({
-				trigger: aside,
-				start: 'bottom bottom',
-				endTrigger: gallery,
-				end: 'bottom bottom',
-				pin: aside,
-				pinSpacing: false,
-				anticipatePin: 1,
-				invalidateOnRefresh: true,
+			if (!aside || !gallery) return;
+
+			entranceTimelineRef.current = null;
+
+			let layoutFrame = 0;
+			let readyFrame = 0;
+			const { phase, pendingHref } = usePageTransitionStore.getState();
+			const destinationPath = pendingHref
+				? new URL(pendingHref, window.location.origin).pathname
+				: null;
+			const isTransitionDestination =
+				phase === 'cover' && destinationPath === window.location.pathname;
+			const entranceTimeline = isTransitionDestination ? gsap.timeline({ paused: true }) : null;
+
+			if (entranceTimeline) entranceTimelineRef.current = entranceTimeline;
+
+			// ── Pin (desktop only) ──
+			const mm = gsap.matchMedia();
+
+			mm.add('(min-width: 1024px)', () => {
+				const st = ScrollTrigger.create({
+					trigger: aside,
+					start: 'bottom bottom',
+					endTrigger: gallery,
+					end: 'bottom bottom',
+					pin: aside,
+					pinSpacing: false,
+					anticipatePin: 1,
+					invalidateOnRefresh: true,
+				});
+
+				return () => {
+					st.kill();
+				};
+			});
+
+			// ── Entrance — aside blocks ──
+			const asideBlocks: Array<{
+				ref: React.RefObject<HTMLElement | null>;
+				y: number;
+				duration: number;
+			}> = [
+				{ ref: headerRef, y: -12, duration: 0.5 },
+				{ ref: identityRef, y: 16, duration: 0.6 },
+				{ ref: roleRef, y: 14, duration: 0.5 },
+				{ ref: stackRef, y: 14, duration: 0.5 },
+				{ ref: tabsRef, y: 16, duration: 0.6 },
+			];
+			const imageEls = gallery.querySelectorAll<HTMLElement>('.gallery-item');
+			const visibleEntranceTargets = new Set<HTMLElement>();
+
+			if (entranceTimeline) {
+				const entranceElements = [
+					...asideBlocks.map(({ ref }) => ref.current),
+					...imageEls,
+				];
+
+				entranceElements.forEach((el) => {
+					if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+						visibleEntranceTargets.add(el);
+					}
+				});
+			}
+
+			const addEntrance = (
+				el: HTMLElement,
+				from: gsap.TweenVars,
+				to: gsap.TweenVars,
+				position: number,
+				animateDuringReveal: boolean,
+			) => {
+				if (entranceTimeline && animateDuringReveal) {
+					entranceTimeline.fromTo(el, from, to, position);
+					return;
+				}
+
+				gsap.fromTo(el, from, {
+					...to,
+					scrollTrigger: {
+						trigger: el,
+						start: 'top 96%',
+						toggleActions: 'play none none reverse',
+					},
+				});
+			};
+
+			asideBlocks.forEach(({ ref, y, duration }, index) => {
+				const el = ref.current;
+				if (!el) return;
+				const animateDuringReveal = visibleEntranceTargets.has(el);
+
+				addEntrance(
+					el,
+					{ opacity: 0, y: animateDuringReveal ? y * 2 : y },
+					{
+						opacity: 1,
+						y: 0,
+						duration: animateDuringReveal ? Math.max(duration, 0.65) : duration,
+						ease: 'power3.out',
+					},
+					index * (animateDuringReveal ? 0.09 : 0.06),
+					animateDuringReveal,
+				);
+			});
+
+			// ── Entrance — gallery images ──
+			imageEls.forEach((el, index) => {
+				const animateDuringReveal = visibleEntranceTargets.has(el);
+
+				addEntrance(
+					el,
+					{
+						opacity: 0,
+						y: animateDuringReveal ? 56 : 28,
+						scale: animateDuringReveal ? 0.94 : 0.97,
+					},
+					{
+						opacity: 1,
+						y: 0,
+						scale: 1,
+						duration: animateDuringReveal ? 0.9 : 0.8,
+						ease: 'power3.out',
+					},
+					0.08 + index * 0.08,
+					animateDuringReveal,
+				);
+			});
+
+			layoutFrame = requestAnimationFrame(() => {
+				readyFrame = requestAnimationFrame(() => {
+					ScrollTrigger.refresh();
+
+					const current = usePageTransitionStore.getState();
+					const currentDestinationPath = current.pendingHref
+						? new URL(current.pendingHref, window.location.origin).pathname
+						: null;
+
+					if (
+						current.phase === 'cover' &&
+						currentDestinationPath === window.location.pathname
+					) {
+						setRouteReady(true);
+					}
+				});
 			});
 
 			return () => {
-				st.kill();
+				cancelAnimationFrame(layoutFrame);
+				cancelAnimationFrame(readyFrame);
+				entranceTimeline?.kill();
+				if (entranceTimelineRef.current === entranceTimeline) {
+					entranceTimelineRef.current = null;
+				}
+				mm.revert();
 			};
-		});
-
-		// ── Entrance — aside blocks ──
-		const asideBlocks: Array<{
-			ref: React.RefObject<HTMLElement | null>;
-			y: number;
-			duration: number;
-		}> = [
-			{ ref: headerRef, y: -12, duration: 0.5 },
-			{ ref: identityRef, y: 16, duration: 0.6 },
-			{ ref: roleRef, y: 14, duration: 0.5 },
-			{ ref: stackRef, y: 14, duration: 0.5 },
-			{ ref: tabsRef, y: 16, duration: 0.6 },
-		];
-
-		asideBlocks.forEach(({ ref, y, duration }) => {
-			const el = ref.current;
-			if (!el) return;
-
-			gsap.fromTo(
-				el,
-				{ opacity: 0, y },
-				{
-					opacity: 1,
-					y: 0,
-					duration,
-					ease: 'power3.out',
-					scrollTrigger: {
-						trigger: el,
-						start: 'top 96%',
-						toggleActions: 'play none none reverse',
-					},
-				},
-			);
-		});
-
-		// ── Entrance — gallery images ──
-		const imageEls = gallery.querySelectorAll<HTMLElement>('.gallery-item');
-
-		imageEls.forEach((el) => {
-			gsap.fromTo(
-				el,
-				{ opacity: 0, y: 28, scale: 0.97 },
-				{
-					opacity: 1,
-					y: 0,
-					scale: 1,
-					duration: 0.8,
-					ease: 'power3.out',
-					scrollTrigger: {
-						trigger: el,
-						start: 'top 96%',
-						toggleActions: 'play none none reverse',
-					},
-				},
-			);
-		});
-
-		return () => {
-			mm.revert();
-		};
-	}, []);
+		},
+		{ dependencies: [project.id, setRouteReady], revertOnUpdate: true },
+	);
 
 	return (
 		<main className="relative isolate min-h-screen w-full bg-[#090A09] pb-24 lg:pb-0">
@@ -149,11 +236,9 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 				<div className="absolute inset-0 bg-linear-to-b from-transparent via-[#090A09]/6 to-[#090A09]/25" />
 			</div>
 
-			{/* Main layout: 2-col grid on ≥1024px; flex column on mobile */}
 			<div className="relative z-10 mx-auto flex w-full max-w-[106.25rem] flex-col gap-0 px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(18.75rem,0.36fr)_minmax(0,0.64fr)] lg:items-start lg:gap-10 lg:px-8">
 				<aside ref={asideRef} className="flex flex-col justify-between py-6 lg:py-10">
 					<div className="min-w-0 lg:pr-2">
-						{/* Header */}
 						<div ref={headerRef} className="flex flex-col items-start gap-6 lg:gap-8">
 							<Link
 								href="/"
@@ -177,7 +262,6 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 							<Separator className="w-full bg-white/15" />
 						</div>
 
-						{/* Project identity */}
 						<div ref={identityRef} className="mt-8 lg:mt-12">
 							<h1 className="font-apfel text-[clamp(1.75rem,5vw,3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#FFFFFFB8]">
 								{project.title}
@@ -205,7 +289,6 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 							</a>
 						)}
 
-						{/* Role and contributions */}
 						{project.role.length > 0 && (
 							<div ref={roleRef} className="mt-7 lg:mt-9">
 								<p className="mb-3 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
@@ -226,7 +309,6 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 							</div>
 						)}
 
-						{/* Technology stack */}
 						{project.techStack.length > 0 && (
 							<div ref={stackRef} className="mt-6 lg:mt-8">
 								<p className="mb-3 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[#FFFFFF50]">
@@ -248,19 +330,18 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 
 						<Separator className="my-7 bg-white/15 lg:my-9" />
 
-						{/* Project breakdown */}
 						{project.sections.length > 0 && (
 							<div ref={tabsRef} className="min-w-0">
 								<WorkTabs sections={project.sections} />
 							</div>
 						)}
 					</div>
+
 					<div className="mt-8 lg:mt-10">
 						<WorkDetailNav prev={prev} next={next} />
 					</div>
 				</aside>
 
-				{/* RIGHT: project gallery */}
 				<div ref={galleryRef} className="min-w-0 pt-2 pb-8 lg:py-10">
 					{project.gallery.length > 0 && (
 						<div className="flex flex-col gap-5 lg:gap-7">
@@ -304,6 +385,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 					)}
 				</div>
 			</div>
+
 			<WorkDetailFooter />
 		</main>
 	);

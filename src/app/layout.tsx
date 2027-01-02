@@ -8,6 +8,8 @@ import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvide
 import { Cursor, SmokeCursor } from '@/components/cursor';
 import { SanityLive } from '@/sanity/lib/live';
 import { Toaster } from '@/components/ui/toast';
+import { Preloader } from '@/components/organisms/Preloader';
+import { PageTransitionProvider } from '@/components/providers/PageTransitionProvider';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -53,10 +55,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
 			<body className="isolate min-h-full flex flex-col">
+				{/* <Preloader /> */}
 				<SmokeCursor />
 				<Cursor />
 				<CustomScrollbar />
-				<SmoothScrollProvider>{children}</SmoothScrollProvider>
+				<PageTransitionProvider>
+					<SmoothScrollProvider>{children}</SmoothScrollProvider>
+				</PageTransitionProvider>
 				<SanityLive />
 				<Toaster />
 			</body>
