@@ -1,6 +1,24 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjects } from '@/sanity/lib/content';
 import { WorkDetail } from '@/components/organisms/work/WorkDetail';
+
+export async function generateMetadata({
+	params,
+}: {
+	params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+	const { slug } = await params;
+	const project = await getProjectBySlug(slug);
+
+	return {
+		title: project?.title ?? 'Project',
+		description:
+			project?.tagline ||
+			project?.description?.slice(0, 160) ||
+			'Selected work by Henry — web & mobile products.',
+	};
+}
 
 export default async function WorkDetailPage({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params;

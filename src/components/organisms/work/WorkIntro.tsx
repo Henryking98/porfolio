@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, BriefcaseBusiness } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
@@ -13,6 +13,7 @@ import { SectionBadge } from '@/components/atom/SectionBadge';
 import type { WorkPageContent } from '@/sanity/lib/content';
 import { useTextReveal } from '@/hooks/useTextReveal';
 import { useMountReveal } from '@/hooks/useMountReveal';
+import { usePageTransitionStore } from '@/stores/usePageTransitionStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,19 +37,30 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
 	const arrowRef = useRef<HTMLDivElement>(null);
 	const progressRef = useRef(0);
+	const [isTransitionEntry] = useState(
+		() => usePageTransitionStore.getState().phase === 'cover',
+	);
 	const headingRef = useTextReveal<HTMLHeadingElement>({
 		trigger: 'mount',
-		delay: 0.5,
+		delay: isTransitionEntry ? 0.1 : 0.5,
+		stagger: isTransitionEntry ? 0.13 : 0.1,
+		duration: isTransitionEntry ? 1.1 : 1,
+		blur: isTransitionEntry ? 14 : 10,
+		y: isTransitionEntry ? 34 : 20,
 	});
 
 	const supportRef = useMountReveal<HTMLParagraphElement>({
 		direction: 'top',
-		delay: 0.8,
+		distance: isTransitionEntry ? 120 : undefined,
+		duration: isTransitionEntry ? 1.05 : 0.8,
+		delay: isTransitionEntry ? 0.14 : 0.8,
 	});
 
 	const badgeRef = useMountReveal<HTMLDivElement>({
 		direction: 'top',
-		delay: 0.3,
+		distance: isTransitionEntry ? 110 : undefined,
+		duration: isTransitionEntry ? 1 : 0.8,
+		delay: isTransitionEntry ? 0.08 : 0.3,
 	});
 
 	const heading = intro?.heading.trim() ? intro.heading : 'Built to Be Used.';
@@ -72,9 +84,33 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 
 			if (h1 && h2 && h3) {
 				const entrance = [
-					{ el: h3, x: -100, y: 20, rotX: 0, rotY: -45, rotZ: 18, delay: 0 },
-					{ el: h1, x: 100, y: 0, rotX: 0, rotY: 45, rotZ: -18, delay: 200 },
-					{ el: h2, x: 0, y: 70, rotX: -35, rotY: 0, rotZ: -15, delay: 400 },
+					{
+						el: h3,
+						x: isTransitionEntry ? -140 : -100,
+						y: isTransitionEntry ? 30 : 20,
+						rotX: 0,
+						rotY: isTransitionEntry ? -60 : -45,
+						rotZ: isTransitionEntry ? 24 : 18,
+						delay: 0,
+					},
+					{
+						el: h1,
+						x: isTransitionEntry ? 140 : 100,
+						y: 0,
+						rotX: 0,
+						rotY: isTransitionEntry ? 60 : 45,
+						rotZ: isTransitionEntry ? -24 : -18,
+						delay: isTransitionEntry ? 180 : 200,
+					},
+					{
+						el: h2,
+						x: 0,
+						y: isTransitionEntry ? 95 : 70,
+						rotX: isTransitionEntry ? -48 : -35,
+						rotY: 0,
+						rotZ: isTransitionEntry ? -20 : -15,
+						delay: isTransitionEntry ? 360 : 400,
+					},
 				];
 
 				entrance.forEach(({ el, x, y, rotX, rotY, rotZ, delay }) => {
@@ -84,7 +120,7 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 						rotationX: rotX,
 						rotationY: rotY,
 						rotation: rotZ,
-						scale: 1.5,
+						scale: isTransitionEntry ? 1.7 : 1.5,
 						autoAlpha: 0,
 						transformOrigin: '50% 50%',
 					});
@@ -97,7 +133,7 @@ export function WorkIntro({ intro, images }: WorkIntroProps) {
 						rotation: 0,
 						scale: 1,
 						autoAlpha: 1,
-						duration: 0.7,
+						duration: isTransitionEntry ? 1 : 0.7,
 						delay: delay / 1000,
 						ease: 'power3.out',
 					});

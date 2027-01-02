@@ -41,7 +41,6 @@ function galleryAspect(aspect: string): string {
 }
 
 export function WorkDetail({ project, prev, next }: WorkDetailProps) {
-	const setRouteReady = usePageTransitionStore((state) => state.setRouteReady);
 	const curtainOpening = usePageTransitionStore((state) => state.curtainOpening);
 
 	const asideRef = useRef<HTMLElement>(null);
@@ -193,18 +192,6 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 			layoutFrame = requestAnimationFrame(() => {
 				readyFrame = requestAnimationFrame(() => {
 					ScrollTrigger.refresh();
-
-					const current = usePageTransitionStore.getState();
-					const currentDestinationPath = current.pendingHref
-						? new URL(current.pendingHref, window.location.origin).pathname
-						: null;
-
-					if (
-						current.phase === 'cover' &&
-						currentDestinationPath === window.location.pathname
-					) {
-						setRouteReady(true);
-					}
 				});
 			});
 
@@ -218,7 +205,7 @@ export function WorkDetail({ project, prev, next }: WorkDetailProps) {
 				mm.revert();
 			};
 		},
-		{ dependencies: [project.id, setRouteReady], revertOnUpdate: true },
+		{ dependencies: [project.id], revertOnUpdate: true },
 	);
 
 	return (

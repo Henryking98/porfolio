@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, forwardRef } from 'react';
 import gsap from 'gsap';
+import { TransitionLink } from '../atom/TransitionLink';
 
 export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, ref) {
 	const innerRef = useRef<HTMLElement>(null);
@@ -125,7 +125,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 				</p>
 
 				<div ref={ctaRef}>
-					<Link
+					<TransitionLink
 						href="/work"
 						className="magnetic cursor__hoverable group inline-flex items-center gap-3 rounded-full border border-[#00de51]/30 bg-[#00de51]/10 py-2 pl-6 pr-2 text-sm font-medium text-[#00de51] transition-all duration-300 hover:border-[#00de51]/60 hover:bg-[#00de51]/15"
 					>
@@ -133,7 +133,7 @@ export const WorkClosing = forwardRef<HTMLElement>(function WorkClosing(_props, 
 						<span className="flex size-9 items-center justify-center rounded-full bg-[#00de51] text-[#0f0f0f] transition-transform duration-300 group-hover:rotate-45">
 							<ArrowUpRight className="size-4.5" />
 						</span>
-					</Link>
+					</TransitionLink>
 				</div>
 			</div>
 		</article>

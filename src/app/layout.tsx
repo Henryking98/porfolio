@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '@fontsource/apfel-grotezk/400.css';
 import '@fontsource/apfel-grotezk/700.css';
@@ -8,42 +8,44 @@ import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvide
 import { Cursor, SmokeCursor } from '@/components/cursor';
 import { SanityLive } from '@/sanity/lib/live';
 import { Toaster } from '@/components/ui/toast';
-import { Preloader } from '@/components/organisms/Preloader';
 import { PageTransitionProvider } from '@/components/providers/PageTransitionProvider';
 
 const inter = Inter({
 	variable: '--font-inter',
 	subsets: ['latin'],
-        display: 'swap',
+	display: 'swap',
 });
 
-const SITE_URL = 'https://your-domain.vercel.app'; // ← replace 
+const SITE_URL = 'https://your-domain.vercel.app'; // ← replace with your real URL
+
+const TITLE = 'Henry — Senior Product Engineer';
+const DESCRIPTION =
+	'Senior product engineer building dependable web & mobile products — frontend architecture, backend integrations, real-time systems, and AI-powered interfaces.';
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: 'Henry — Frontend Engineer',
+		default: TITLE,
 		template: '%s · Henry',
 	},
-	description:
-		'Frontend engineer building dependable web & mobile products — interfaces, integrations, and real-time systems.',
+	description: DESCRIPTION,
 	applicationName: 'Henry',
+	authors: [{ name: 'Henry' }],
 	openGraph: {
-		title: 'Henry — Frontend Engineer',
-		description:
-			'Frontend engineer building dependable web & mobile products — interfaces, integrations, and real-time systems.',
+		title: TITLE,
+		description: DESCRIPTION,
 		url: SITE_URL,
 		siteName: 'Henry',
 		type: 'website',
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Henry — Frontend Engineer',
-		description:
-			'Frontend engineer building dependable web & mobile products — interfaces, integrations, and real-time systems.',
+		title: TITLE,
+		description: DESCRIPTION,
 	},
 	icons: {
 		icon: '/assets/images/logo.svg',
+		apple: '/assets/images/logo.svg',
 	},
 	robots: {
 		index: true,
@@ -51,11 +53,14 @@ export const metadata: Metadata = {
 	},
 };
 
+export const viewport: Viewport = {
+	themeColor: '#090A09',
+};
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
 			<body className="isolate min-h-full flex flex-col">
-				{/* <Preloader /> */}
 				<SmokeCursor />
 				<Cursor />
 				<CustomScrollbar />
